@@ -1,6 +1,6 @@
 {
-  "buildDate": "2026-11-28T15:08:04.721Z",
-  "count": 3850,
+  "buildDate": "2026-11-28T20:13:55.881Z",
+  "count": 3851,
   "entries": [
     {
       "heading": "Scimax VS Code",
@@ -58385,7 +58385,7 @@
       "heading": "Completing and Inserting Hashtags",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1040,
+      "line": 1041,
       "content": "- Type =#= (or =#res=) and press =Tab= to get a completion menu of known hashtags: those in the current file first, most used first, then every hashtag in the database (=scimax.hashtag.complete=). Completions also appear as you type after =#=. - =C-c #= (*Insert Hashtag*, [[cmd:scimax.hashtag.insert]]) picks a hashtag from the same list, or takes a new one, and inserts it at the cursor. If the cursor is right after a partly typed =#ta=, it completes that. In Markdown, the =#= marks of a heading ",
       "path": [
         "Structured Queries",
@@ -58425,7 +58425,7 @@
       "heading": "Hashtag Format",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1053,
+      "line": 1054,
       "content": "A hashtag is =#= followed by a letter and then letters, digits, =_= or =-=, at the start of a line or after a space or =(=. =#web-dev=, =#py3= and =#snake_case= are hashtags; URL fragments (=page.html#intro=), priority cookies (=[#A]=) and numbers (=#42=) are not. Comment lines (=# text=), keyword lines (=#+TITLE:=) and the insides of src, example and export blocks and Markdown code fences are skipped. A line that starts with =#idea= is not an org comment (a comment needs a space after the =#=),",
       "path": [
         "Structured Queries",
@@ -58460,7 +58460,7 @@
       "heading": "File Browser",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1076,
+      "line": 1077,
       "content": "CLOSED: [2026-01-17 Sat 12:04] Browse all indexed files:",
       "path": [
         "Structured Queries"
@@ -58481,7 +58481,7 @@
       "heading": "Command",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1081,
+      "line": 1082,
       "content": "CLOSED: [2026-01-17 Sat 12:04] `Scimax: Browse Indexed Files' (`scimax.db.browseFiles'). [[cmd:scimax.db.browseFiles]]",
       "path": [
         "Structured Queries",
@@ -58507,7 +58507,7 @@
       "heading": "Features",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1086,
+      "line": 1087,
       "content": "CLOSED: [2026-01-17 Sat 12:04] - Lists all files in database - Shows last indexed date - Sorted by most recently indexed - Displays file type (org, md, ipynb)",
       "path": [
         "Structured Queries",
@@ -58539,7 +58539,7 @@
       "heading": "Agenda and Time Management",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 1094,
+      "line": 1095,
       "content": "CLOSED: [2026-01-17 Sat 12:04]",
       "path": [],
       "commands": [],
@@ -58558,7 +58558,7 @@
       "heading": "Agenda View",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1097,
+      "line": 1098,
       "content": "CLOSED: [2026-01-17 Sat 12:04] The agenda shows scheduled items and deadlines:",
       "path": [
         "Agenda and Time Management"
@@ -58582,7 +58582,7 @@
       "heading": "Command",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1102,
+      "line": 1103,
       "content": "CLOSED: [2026-01-17 Sat 12:05] `Scimax: Show Agenda' (`scimax.db.agenda'). [[cmd:scimax.db.agenda]]",
       "path": [
         "Agenda and Time Management",
@@ -58608,7 +58608,7 @@
       "heading": "Time Periods",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1107,
+      "line": 1108,
       "content": "CLOSED: [2026-01-17 Sat 12:05] - Next 2 weeks (default) - Next month - Next 3 months - All items (no time limit)",
       "path": [
         "Agenda and Time Management",
@@ -58636,7 +58636,7 @@
       "heading": "Options",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1115,
+      "line": 1116,
       "content": "CLOSED: [2026-01-17 Sat 12:05] - Include unscheduled TODOs - Filter by time range - Sorted by urgency (overdue first)",
       "path": [
         "Agenda and Time Management",
@@ -58666,7 +58666,7 @@
       "heading": "Item Types",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1122,
+      "line": 1123,
       "content": "CLOSED: [2026-01-17 Sat 12:05]",
       "path": [
         "Agenda and Time Management",
@@ -58687,7 +58687,7 @@
       "heading": "Deadline",
       "level": 4,
       "file": "18-database-search.org",
-      "line": 1125,
+      "line": 1126,
       "content": "CLOSED: [2026-01-17 Sat 12:05] Items with DEADLINE timestamps: #+BEGIN_SRC org ,* TODO Submit report DEADLINE: <2026-01-20 Mon> #+END_SRC",
       "path": [
         "Agenda and Time Management",
@@ -58718,7 +58718,7 @@
       "heading": "Scheduled",
       "level": 4,
       "file": "18-database-search.org",
-      "line": 1133,
+      "line": 1134,
       "content": "CLOSED: [2026-01-17 Sat 12:05] Items with SCHEDULED timestamps: #+BEGIN_SRC org ,* TODO Team meeting SCHEDULED: <2026-01-15 Wed 14:00> #+END_SRC",
       "path": [
         "Agenda and Time Management",
@@ -58750,7 +58750,7 @@
       "heading": "Unscheduled TODOs",
       "level": 4,
       "file": "18-database-search.org",
-      "line": 1142,
+      "line": 1143,
       "content": "CLOSED: [2026-01-17 Sat 12:06] Items with TODO state but no scheduling",
       "path": [
         "Agenda and Time Management",
@@ -58776,7 +58776,7 @@
       "heading": "Deadline View",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1147,
+      "line": 1148,
       "content": "CLOSED: [2026-01-17 Sat 12:06] Show only upcoming deadlines:",
       "path": [
         "Agenda and Time Management"
@@ -58799,7 +58799,7 @@
       "heading": "Command",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1152,
+      "line": 1153,
       "content": "`Scimax: Show Deadlines' (`scimax.db.deadlines'). [[cmd:scimax.db.deadlines]]",
       "path": [
         "Agenda and Time Management",
@@ -58821,7 +58821,7 @@
       "heading": "Features",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1155,
+      "line": 1156,
       "content": "CLOSED: [2026-01-17 Sat 12:06] - Next 2 weeks of deadlines - Overdue items highlighted - Shows days until deadline - Excludes DONE and CANCELLED",
       "path": [
         "Agenda and Time Management",
@@ -58854,7 +58854,7 @@
       "heading": "Display Format",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1163,
+      "line": 1164,
       "content": "#+BEGIN_SRC org ⚠️  Overdue: Submit TPS Report (3 days ago) 🔔 Today: Code Review 🔔 Tomorrow: Documentation Update 🔔 In 5 days: Project Demo #+END_SRC",
       "path": [
         "Agenda and Time Management",
@@ -58888,7 +58888,7 @@
       "heading": "Date Formats",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1171,
+      "line": 1172,
       "content": "",
       "path": [
         "Agenda and Time Management"
@@ -58904,7 +58904,7 @@
       "heading": "Scheduling in Org Files",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1173,
+      "line": 1174,
       "content": "#+BEGIN_SRC org # Simple date SCHEDULED: <2026-01-20> # Date with time SCHEDULED: <2026-01-20 Mon 14:00> # Date with time range SCHEDULED: <2026-01-20 Mon 14:00-16:00> # Deadline with warning period DEADLINE: <2026-01-20 Mon -3d> # Closed timestamp CLOSED: [2026-01-13 Mon 10:30] #+END_SRC",
       "path": [
         "Agenda and Time Management",
@@ -58939,7 +58939,7 @@
       "heading": "Relative Dates",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1191,
+      "line": 1192,
       "content": "#+BEGIN_SRC org +2w    # 2 weeks from now +1m    # 1 month from now +3d    # 3 days from now +1y    # 1 year from now #+END_SRC",
       "path": [
         "Agenda and Time Management",
@@ -58964,7 +58964,7 @@
       "heading": "Search Scope",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 1199,
+      "line": 1200,
       "content": "Limit searches to specific directories:",
       "path": [],
       "commands": [],
@@ -58982,7 +58982,7 @@
       "heading": "Commands",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1203,
+      "line": 1204,
       "content": "`Scimax: Set Search Scope' (`scimax.db.setScope')",
       "path": [
         "Search Scope"
@@ -59003,7 +59003,7 @@
       "heading": "Scope Types",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1206,
+      "line": 1207,
       "content": "",
       "path": [
         "Search Scope"
@@ -59019,7 +59019,7 @@
       "heading": "All Files (Default)",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1208,
+      "line": 1209,
       "content": "- Searches entire indexed database - Includes all workspace folders - Includes additional configured directories",
       "path": [
         "Search Scope",
@@ -59045,7 +59045,7 @@
       "heading": "Current Directory",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1213,
+      "line": 1214,
       "content": "- Limits to active file's directory - Includes subdirectories - Useful for project-focused searches",
       "path": [
         "Search Scope",
@@ -59069,7 +59069,7 @@
       "heading": "Current Scope Indicator",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1218,
+      "line": 1219,
       "content": "The current scope is shown when setting scope: #+BEGIN_SRC org Search scope: all Search scope: directory (my-project) #+END_SRC",
       "path": [
         "Search Scope"
@@ -59094,7 +59094,7 @@
       "heading": "Database View",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 1225,
+      "line": 1226,
       "content": "=C-c d i= ([[cmd:scimax.db.view]], =Scimax: Database View=) opens a page about the database. The Database panel in the sidebar has buttons for it and for the Search View.",
       "path": [],
       "commands": [
@@ -59122,7 +59122,7 @@
       "heading": "Overview",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1231,
+      "line": 1232,
       "content": "Cards show the number of files (org and Markdown), headings, source blocks, chunks, the size of the database file, when a file was last indexed, whether semantic search is on (and how far the embedding queue has got), the search scope and the schema version. The path of the database file is below them, with =Reveal= to show it in the Finder or Explorer. The numbers update while a sync or the embedding queue runs; =Refresh= reads them again.",
       "path": [
         "Database View"
@@ -59156,7 +59156,7 @@
       "heading": "Actions",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1240,
+      "line": 1241,
       "content": "Buttons run the database commands: sync, remove files outside the indexed folders, cancel sync, rebuild, optimize, verify, back up, restore and clear (rebuild and clear ask first), and open the Search View, the file browser, the search scope picker and the embedding setup.",
       "path": [
         "Database View"
@@ -59190,7 +59190,7 @@
       "heading": "Folders and Recent Files",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1247,
+      "line": 1248,
       "content": "=Folders with the most files= lists the 15 folders with the most indexed files. =Exclude= adds a folder to =scimax.db.exclude= and offers to remove its files from the index now. =Recently changed files= opens a file on click.",
       "path": [
         "Database View"
@@ -59221,7 +59221,7 @@
       "heading": "Settings",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1253,
+      "line": 1254,
       "content": "Every =scimax.db.*= and =scimax.search.*= setting is listed by section (what gets indexed, embeddings, syncing, limits, search), with its description and a control: a checkbox, number or text field, a menu, or a list of entries with =Add= (and =Browse…= for =scimax.db.include=). Changes save as you make them, to the workspace settings when the setting is set there and to your user settings otherwise. A changed setting has a bar at its left and a =Reset= link; ⚙ opens it in VS Code's Settings edi",
       "path": [
         "Database View"
@@ -59259,7 +59259,7 @@
       "heading": "Database Management",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 1265,
+      "line": 1266,
       "content": "",
       "path": [],
       "commands": [],
@@ -59273,7 +59273,7 @@
       "heading": "Refreshing the Index",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1267,
+      "line": 1268,
       "content": "",
       "path": [
         "Database Management"
@@ -59289,7 +59289,7 @@
       "heading": "Sync Files (daily use)",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1269,
+      "line": 1270,
       "content": "Command: `Scimax: Sync Files' (`scimax.db.reindex'). [[cmd:scimax.db.reindex]] - Scans all configured directories (=scimax.db.includeJournal=, =includeWorkspace=, =includeProjects=, plus =scimax.db.include=) - Checks file modification times against the database - Only re-indexes changed files - This is the everyday command for picking up edits, especially when syncing across machines via Dropbox. - =scimax.db.refresh= is the canonical implementation; =scimax.db.reindex= is the user-facing alias.",
       "path": [
         "Database Management",
@@ -59329,7 +59329,7 @@
       "heading": "Full Rebuild",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1280,
+      "line": 1281,
       "content": "Command: `Scimax: Rebuild Database (from scratch)' (`scimax.db.rebuild'). [[cmd:scimax.db.rebuild]] - Wipes the database and re-indexes everything - Use after schema changes or to recover from corruption",
       "path": [
         "Database Management",
@@ -59361,7 +59361,7 @@
       "heading": "Auto-Indexing",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1286,
+      "line": 1287,
       "content": "CLOSED: [2026-01-17 Sat 12:08] #+BEGIN_SRC json { \"scimax.db.autoIndex\": true } #+END_SRC Warning: Disable for very large workspaces (>10,000 files) to prevent memory issues.",
       "path": [
         "Database Management",
@@ -59395,7 +59395,7 @@
       "heading": "Indexing Sources",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1297,
+      "line": 1298,
       "content": "CLOSED: [2026-01-22 Thu 21:43] By default, the database indexes: - Journal directory (=scimax.db.includeJournal: true=) - Workspace folders (=scimax.db.includeWorkspace: true=) - Scimax projects (=scimax.db.includeProjects: true=) Add additional directories (or individual =.org=/=.md= files) with =scimax.db.include=: #+BEGIN_SRC json { \"scimax.db.include\": [ \"/home/user/research\", \"/home/user/notes\", \"/home/user/notes/inbox.org\", \"~/Documents/org\" ] } #+END_SRC The =Scimax: Configure Agenda File",
       "path": [
         "Database Management",
@@ -59435,7 +59435,7 @@
       "heading": "Optimization",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1323,
+      "line": 1324,
       "content": "",
       "path": [
         "Database Management"
@@ -59450,7 +59450,7 @@
       "heading": "Command",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1325,
+      "line": 1326,
       "content": "CLOSED: [2026-01-17 Sat 12:08] `Scimax: Optimize Database' (`scimax.db.optimize'). [[cmd:scimax.db.optimize]]",
       "path": [
         "Database Management",
@@ -59476,7 +59476,7 @@
       "heading": "Operations",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1330,
+      "line": 1331,
       "content": "- Removes entries for deleted files - Runs VACUUM to reclaim space - Reports the file size before and after, for example =Database optimized: 47.0 GB -> 1.9 GB= Earlier versions kept a vector index on the embeddings that semantic search never used. It could grow to tens of gigabytes and made semantic search take over a minute. The database now drops it when it is opened, which can take a few minutes once on a large database; run optimize afterwards to give the space back. - Should be run periodi",
       "path": [
         "Database Management",
@@ -59511,7 +59511,7 @@
       "heading": "Link indexes",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1347,
+      "line": 1348,
       "content": "Migration 8 adds indexes on the link targets, so back-link lookups (the CodeLens counts and Find All References) use an index instead of scanning every link. It runs automatically on startup.",
       "path": [
         "Database Management",
@@ -59543,7 +59543,7 @@
       "heading": "Clearing Database",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1352,
+      "line": 1353,
       "content": "",
       "path": [
         "Database Management"
@@ -59559,7 +59559,7 @@
       "heading": "Command",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1354,
+      "line": 1355,
       "content": "`Scimax: Clear Database' (`scimax.db.clear')",
       "path": [
         "Database Management",
@@ -59580,7 +59580,7 @@
       "heading": "Warning",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1357,
+      "line": 1358,
       "content": "This is destructive and requires confirmation: - Removes all indexed data - Clears embeddings - Resets statistics - Requires full reindex to restore",
       "path": [
         "Database Management",
@@ -59609,7 +59609,7 @@
       "heading": "When to Clear",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1364,
+      "line": 1365,
       "content": "- Database corruption - Major schema changes - Troubleshooting issues - Fresh start needed",
       "path": [
         "Database Management",
@@ -59635,7 +59635,7 @@
       "heading": "Statistics",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1370,
+      "line": 1371,
       "content": "",
       "path": [
         "Database Management"
@@ -59650,7 +59650,7 @@
       "heading": "Command",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1372,
+      "line": 1373,
       "content": "`Scimax: Show Database Stats' (`scimax.db.stats')",
       "path": [
         "Database Management",
@@ -59672,7 +59672,7 @@
       "heading": "Information Displayed",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1375,
+      "line": 1376,
       "content": "#+BEGIN_SRC org Scimax DB: 127 files (98 org, 23 md, 6 ipynb), 1,234 headings, 456 code blocks, 789 links. Semantic search: Enabled (243 chunks). Last indexed: 2026-01-13 14:30:00 #+END_SRC",
       "path": [
         "Database Management",
@@ -59707,7 +59707,7 @@
       "heading": "Stats Include",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1383,
+      "line": 1384,
       "content": "- File count by type - Heading count - Code block count - Link count - Chunk count (for semantic search) - Embedding status - Last index timestamp",
       "path": [
         "Database Management",
@@ -59738,7 +59738,7 @@
       "heading": "Performance Considerations",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 1392,
+      "line": 1393,
       "content": "",
       "path": [],
       "commands": [],
@@ -59752,7 +59752,7 @@
       "heading": "Indexing Performance",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1394,
+      "line": 1395,
       "content": "",
       "path": [
         "Performance Considerations"
@@ -59768,7 +59768,7 @@
       "heading": "File Size",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1396,
+      "line": 1397,
       "content": "- Small files (<100KB): ~10-50ms - Medium files (100KB-1MB): ~50-200ms - Large files (>1MB): ~200ms-1s",
       "path": [
         "Performance Considerations",
@@ -59793,7 +59793,7 @@
       "heading": "Batch Indexing",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1401,
+      "line": 1402,
       "content": "- 100 small files: ~2-5 seconds - 1,000 small files: ~20-60 seconds - With embeddings: 2-5x slower",
       "path": [
         "Performance Considerations",
@@ -59819,7 +59819,7 @@
       "heading": "Optimization Tips",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1406,
+      "line": 1407,
       "content": "1. Use ignore patterns for large non-content directories 2. Disable auto-indexing for huge workspaces 3. Index incrementally (only changed files) 4. Run optimization monthly",
       "path": [
         "Performance Considerations",
@@ -59850,7 +59850,7 @@
       "heading": "Search Performance",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1412,
+      "line": 1413,
       "content": "",
       "path": [
         "Performance Considerations"
@@ -59866,7 +59866,7 @@
       "heading": "Full-Text Search (FTS5)",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1414,
+      "line": 1415,
       "content": "- Query time: 10-50ms (typical) - Scales well to 10,000+ files - BM25 scoring is highly optimized - Results returned in rank order",
       "path": [
         "Performance Considerations",
@@ -59899,7 +59899,7 @@
       "heading": "Semantic Search",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1420,
+      "line": 1421,
       "content": "- Query time: 50-500ms depending on provider - Local embeddings: slower but private - Ollama: moderate speed - OpenAI: fastest but requires network",
       "path": [
         "Performance Considerations",
@@ -59932,7 +59932,7 @@
       "heading": "Hybrid Search",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1426,
+      "line": 1427,
       "content": "- Query time: Combined FTS + vector time - Typically 100-600ms - Runs searches in parallel - RRF fusion adds ~10ms",
       "path": [
         "Performance Considerations",
@@ -59963,7 +59963,7 @@
       "heading": "Database Size",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1432,
+      "line": 1433,
       "content": "",
       "path": [
         "Performance Considerations"
@@ -59979,7 +59979,7 @@
       "heading": "Typical Sizes",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1434,
+      "line": 1435,
       "content": "#+BEGIN_SRC org 100 files:      ~5-10 MB 1,000 files:    ~50-100 MB 10,000 files:   ~500 MB-1 GB #+END_SRC",
       "path": [
         "Performance Considerations",
@@ -60006,7 +60006,7 @@
       "heading": "With Embeddings",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1441,
+      "line": 1442,
       "content": "#+BEGIN_SRC org +50-100% size increase for chunks and vectors 384-dim embeddings: ~1.5 KB per chunk 768-dim embeddings: ~3 KB per chunk 1536-dim embeddings: ~6 KB per chunk #+END_SRC",
       "path": [
         "Performance Considerations",
@@ -60035,7 +60035,7 @@
       "heading": "Memory Usage",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1449,
+      "line": 1450,
       "content": "",
       "path": [
         "Performance Considerations"
@@ -60051,7 +60051,7 @@
       "heading": "Indexing",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1451,
+      "line": 1452,
       "content": "- Base: ~50-100 MB - Peak during large batch: ~200-500 MB - Embedding generation: +100-300 MB",
       "path": [
         "Performance Considerations",
@@ -60077,7 +60077,7 @@
       "heading": "Searching",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1456,
+      "line": 1457,
       "content": "- FTS5: ~10-50 MB - Vector search: ~50-200 MB (loads embeddings) - Minimal memory footprint when idle",
       "path": [
         "Performance Considerations",
@@ -60104,7 +60104,7 @@
       "heading": "Scaling Guidelines",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1461,
+      "line": 1462,
       "content": "",
       "path": [
         "Performance Considerations"
@@ -60120,7 +60120,7 @@
       "heading": "Small Workspace (<100 files)",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1463,
+      "line": 1464,
       "content": "- Enable auto-indexing - Use any embedding provider - Full reindex in seconds",
       "path": [
         "Performance Considerations",
@@ -60146,7 +60146,7 @@
       "heading": "Medium Workspace (100-1,000 files)",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1468,
+      "line": 1469,
       "content": "- Enable auto-indexing - Local or Ollama embeddings recommended - Full reindex in under a minute",
       "path": [
         "Performance Considerations",
@@ -60174,7 +60174,7 @@
       "heading": "Large Workspace (1,000-10,000 files)",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1473,
+      "line": 1474,
       "content": "- Consider disabling auto-indexing - Ollama embeddings recommended - Reindex incrementally",
       "path": [
         "Performance Considerations",
@@ -60200,7 +60200,7 @@
       "heading": "Very Large Workspace (>10,000 files)",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1478,
+      "line": 1479,
       "content": "- Disable auto-indexing (manual reindex) - Use selective directory indexing - Consider multiple smaller databases - Ollama with a fast model recommended",
       "path": [
         "Performance Considerations",
@@ -60233,7 +60233,7 @@
       "heading": "Configuration Reference",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 1484,
+      "line": 1485,
       "content": "",
       "path": [],
       "commands": [],
@@ -60247,7 +60247,7 @@
       "heading": "Database Settings",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1486,
+      "line": 1487,
       "content": "",
       "path": [
         "Configuration Reference"
@@ -60263,7 +60263,7 @@
       "heading": "=scimax.db.includeJournal=",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1488,
+      "line": 1489,
       "content": "Type: =boolean= Default: =true= Include journal directory in database indexing.",
       "path": [
         "Configuration Reference",
@@ -60289,7 +60289,7 @@
       "heading": "=scimax.db.includeWorkspace=",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1494,
+      "line": 1495,
       "content": "Type: =boolean= Default: =true= Include workspace folders in database indexing.",
       "path": [
         "Configuration Reference",
@@ -60315,7 +60315,7 @@
       "heading": "=scimax.db.includeProjects=",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1500,
+      "line": 1501,
       "content": "Type: =boolean= Default: =true= Include all scimax projects in database indexing.",
       "path": [
         "Configuration Reference",
@@ -60341,7 +60341,7 @@
       "heading": "=scimax.db.include=",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1506,
+      "line": 1507,
       "content": "Type: =string[]= Default: =[]= Additional directories or files to index (supports ~ for home directory). #+BEGIN_SRC json { \"scimax.db.include\": [ \"/home/user/notes\", \"~/Documents/research\" ] } #+END_SRC",
       "path": [
         "Configuration Reference",
@@ -60372,7 +60372,7 @@
       "heading": "=scimax.db.exclude=",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1521,
+      "line": 1522,
       "content": "Type: =string[]= Default: =[]= *Additional* patterns or paths to exclude from indexing (globs and absolute paths). These are added to the always-on baseline described under [[*Ignore Patterns][Ignore Patterns]] — you do not need to repeat =**/node_modules/**= and friends here. #+BEGIN_SRC json { \"scimax.db.exclude\": [ \"**/temp/**\", \"**/*.backup.org\", \"~/notes/scratch.org\" ] } #+END_SRC",
       "path": [
         "Configuration Reference",
@@ -60409,7 +60409,7 @@
       "heading": "`scimax.db.autoIndex'",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1540,
+      "line": 1541,
       "content": "Type: `boolean' Default: `false' Automatically index workspace on activation. Disable for large workspaces. #+BEGIN_SRC json { \"scimax.db.autoIndex\": true } #+END_SRC",
       "path": [
         "Configuration Reference",
@@ -60441,7 +60441,7 @@
       "heading": "Embedding Settings",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1552,
+      "line": 1553,
       "content": "",
       "path": [
         "Configuration Reference"
@@ -60457,7 +60457,7 @@
       "heading": "`scimax.db.embeddingProvider'",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1554,
+      "line": 1555,
       "content": "Type: `enum' Values: \"none\" | \"ollama\" Default: `\"none\"' Embedding provider for semantic search. With the default =none=, semantic search is off; set it to =ollama= (or run `Scimax: Configure Embedding Service') to turn it on. #+BEGIN_SRC json { \"scimax.db.embeddingProvider\": \"ollama\" } #+END_SRC",
       "path": [
         "Configuration Reference",
@@ -60494,7 +60494,7 @@
       "heading": "`scimax.db.ollamaUrl'",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1569,
+      "line": 1570,
       "content": "Type: `string' Default: `\"http://localhost:11434\"' Ollama server URL. #+BEGIN_SRC json { \"scimax.db.ollamaUrl\": \"http://localhost:11434\" } #+END_SRC",
       "path": [
         "Configuration Reference",
@@ -60521,7 +60521,7 @@
       "heading": "`scimax.db.ollamaModel'",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1581,
+      "line": 1582,
       "content": "Type: `string' Default: `\"nomic-embed-text\"' Ollama embedding model name. #+BEGIN_SRC json { \"scimax.db.ollamaModel\": \"nomic-embed-text\" } #+END_SRC",
       "path": [
         "Configuration Reference",
@@ -60549,7 +60549,7 @@
       "heading": "Command Reference",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 1593,
+      "line": 1594,
       "content": "",
       "path": [],
       "commands": [],
@@ -60563,7 +60563,7 @@
       "heading": "All Database Commands (C-c d ?)",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1595,
+      "line": 1596,
       "content": "=C-c d ?= ([[cmd:scimax.db.help]]) lists every database command. The ones bound under =C-c d= show their key, and typing it runs the command at once, so =C-c d ? s= does what =C-c d s= does. The commands with no key follow under *More*: type to narrow the list and press Enter. | Key | Action                                                    | |-----+-----------------------------------------------------------| | =d= | Database hydra menu                                       | | =s= | Search all",
       "path": [
         "Command Reference"
@@ -60601,7 +60601,7 @@
       "heading": "Search Commands",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1618,
+      "line": 1619,
       "content": "| Command                      | Description                     | |------------------------------+---------------------------------| | scimax.db.search             | Full-text search (FTS5)         | | scimax.db.searchSemantic     | Semantic search (vector)        | | scimax.db.searchHybrid       | Hybrid search (FTS + vector)    | | scimax.db.searchAdvanced     | Advanced search (full pipeline) | | scimax.db.searchCapabilities | Show search capabilities        | | scimax.db.searchHeadings     ",
       "path": [
         "Command Reference"
@@ -60638,7 +60638,7 @@
       "heading": "View Commands",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1633,
+      "line": 1634,
       "content": "| Command               | Description             | |-----------------------+-------------------------| | scimax.db.showTodos   | Show TODO items         | | scimax.db.agenda      | Show agenda             | | scimax.db.deadlines   | Show upcoming deadlines | | scimax.db.browseFiles | Browse indexed files    | | scimax.search.view    | Search View             | | scimax.db.view        | Database View           |",
       "path": [
         "Command Reference"
@@ -60674,7 +60674,7 @@
       "heading": "Management Commands",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1644,
+      "line": 1645,
       "content": "| Command                       | Description                     | |-------------------------------+---------------------------------| | scimax.db.refresh             | Refresh database (incremental)  | | scimax.db.rebuild             | Rebuild database (from scratch) | | scimax.db.optimize            | Optimize database               | | scimax.db.clear               | Clear database                  | | scimax.db.stats               | Show database statistics        | | scimax.db.setScope    ",
       "path": [
         "Command Reference"
@@ -60709,7 +60709,7 @@
       "heading": "Database Maintenance",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 1660,
+      "line": 1661,
       "content": "CLOSED: [2026-01-22 Thu 21:17]",
       "path": [],
       "commands": [],
@@ -60727,7 +60727,7 @@
       "heading": "Backup and Restore",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1663,
+      "line": 1664,
       "content": "CLOSED: [2026-01-22 Thu 21:17] The database can be backed up and restored to prevent data loss and enable migration between machines.",
       "path": [
         "Database Maintenance"
@@ -60757,7 +60757,7 @@
       "heading": "Backup",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1668,
+      "line": 1669,
       "content": "CLOSED: [2026-01-22 Thu 21:17] Command: =Scimax: Backup Database= (=scimax.db.backup=) Creates a portable backup file containing: - All indexed file paths (not file contents) - Project information - Database metadata Backup is stored in JSON format for portability. #+BEGIN_SRC org # Example backup location ~/.scimax/backup-2026-01-22.json #+END_SRC",
       "path": [
         "Database Maintenance",
@@ -60794,7 +60794,7 @@
       "heading": "Restore",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1685,
+      "line": 1686,
       "content": "CLOSED: [2026-01-22 Thu 21:17] Command: =Scimax: Restore Database= (=scimax.db.restore=) Restores database from a backup file: - Imports project list - Queues files for reindexing - Preserves original creation timestamps Note: Actual file content must still be reindexed after restore.",
       "path": [
         "Database Maintenance",
@@ -60831,7 +60831,7 @@
       "heading": "Database Rebuild",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1697,
+      "line": 1698,
       "content": "CLOSED: [2026-01-22 Thu 21:17] Command: =Scimax: Rebuild Database= (=scimax.db.rebuild=) Completely rebuilds the database from scratch: - Drops and recreates all tables - Re-scans all configured directories - Regenerates all indexes - Regenerates embeddings (if configured) Use when: - Database appears corrupted - Major schema changes after update - Switching embedding providers - Performance issues after many incremental updates",
       "path": [
         "Database Maintenance"
@@ -60867,7 +60867,7 @@
       "heading": "Options",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1714,
+      "line": 1715,
       "content": "| Option        | Description                   | |---------------+-------------------------------| | Full rebuild  | Complete reindex of all files | | Projects only | Only rebuild project table    |",
       "path": [
         "Database Maintenance",
@@ -60893,7 +60893,7 @@
       "heading": "Database Verification",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1721,
+      "line": 1722,
       "content": "CLOSED: [2026-01-22 Thu 21:18] Command: =Scimax: Verify Database= (=scimax.db.verify=) Checks database integrity and freshness:",
       "path": [
         "Database Maintenance"
@@ -60921,7 +60921,7 @@
       "heading": "Checks Performed",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1728,
+      "line": 1729,
       "content": "1. *File existence* - Verifies indexed files still exist on disk 2. *Modification time* - Detects files modified since indexing 3. *Index integrity* - Validates FTS5 and vector indexes 4. *Project validity* - Checks project directories exist",
       "path": [
         "Database Maintenance",
@@ -60956,7 +60956,7 @@
       "heading": "Result Format",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1735,
+      "line": 1736,
       "content": "#+BEGIN_SRC org Database Verification Results: - Total files: 127 - Missing files: 2 - Stale files: 5 - Projects: 8 (7 valid, 1 missing) - Status: NEEDS_REINDEX #+END_SRC",
       "path": [
         "Database Maintenance",
@@ -60987,7 +60987,7 @@
       "heading": "Status Values",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1746,
+      "line": 1747,
       "content": "| Status        | Meaning                         | |---------------+---------------------------------| | OK            | Database is current and valid   | | NEEDS_REINDEX | Some files are stale or missing | | CORRUPTED     | Index integrity check failed    |",
       "path": [
         "Database Maintenance",
@@ -61017,7 +61017,7 @@
       "heading": "Project Integration",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1754,
+      "line": 1755,
       "content": "CLOSED: [2026-01-22 Thu 21:44] The database now stores project information, integrated with the Projectile project manager:",
       "path": [
         "Database Maintenance"
@@ -61044,7 +61044,7 @@
       "heading": "Benefits",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1759,
+      "line": 1760,
       "content": "- Projects persist across VS Code restarts - Shared project list between Projectile and Database - Fast project switching using indexed data - Projects can be associated with indexed files",
       "path": [
         "Database Maintenance",
@@ -61076,7 +61076,7 @@
       "heading": "Project Commands",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1766,
+      "line": 1767,
       "content": "Projects are managed through Projectile commands (=C-c p=), but the database provides the persistence layer. See [[file:17-projectile.org][Projectile]] for project management commands.",
       "path": [
         "Database Maintenance",
@@ -61106,7 +61106,7 @@
       "heading": "Troubleshooting",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 1772,
+      "line": 1773,
       "content": "",
       "path": [],
       "commands": [],
@@ -61119,7 +61119,7 @@
       "heading": "The Database Cannot Start on This System",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1774,
+      "line": 1775,
       "content": "",
       "path": [
         "Troubleshooting"
@@ -61137,7 +61137,7 @@
       "heading": "Problem",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1776,
+      "line": 1777,
       "content": "A warning says the search database cannot start, with a message such as =Cannot find module '@libsql/win32-x64-msvc'=.",
       "path": [
         "Troubleshooting",
@@ -61163,7 +61163,7 @@
       "heading": "Cause",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1780,
+      "line": 1781,
       "content": "The database uses libsql, which needs a native binary for your operating system and processor. Before 0.15.1 the Marketplace package had only the Linux binary, so the database failed on Windows and macOS (issue #91). Since 0.15.1 the package includes binaries for Windows x64, macOS (Apple silicon and Intel) and Linux (x64, arm64 and arm). libsql has no build for Windows on ARM.",
       "path": [
         "Troubleshooting",
@@ -61198,7 +61198,7 @@
       "heading": "What happens",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1787,
+      "line": 1788,
       "content": "Scimax tries once, shows one warning, and turns the database features off (database search, agenda and heading indexing, and features built on them). Editing, export and source blocks keep working. Other start-up failures, such as a locked database file, are retried when the database is next needed, at most every 30 seconds.",
       "path": [
         "Troubleshooting",
@@ -61233,7 +61233,7 @@
       "heading": "Fix",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1794,
+      "line": 1795,
       "content": "Update to 0.15.1 or later and reload the window. If the warning remains, open an issue with the platform shown in the warning.",
       "path": [
         "Troubleshooting",
@@ -61260,7 +61260,7 @@
       "heading": "Semantic Search Not Working",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1798,
+      "line": 1799,
       "content": "",
       "path": [
         "Troubleshooting"
@@ -61277,7 +61277,7 @@
       "heading": "Problem",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1800,
+      "line": 1801,
       "content": "Semantic search returns no results, shows \"unavailable\", or displays an error. If it works but is very slow (tens of seconds) or times out, check the database's size in `Scimax: Show Database Stats'. A file far larger than your notes is most likely the old vector index (see [[*Optimization][Optimization]]); open the database with this version, then run `Scimax: Optimize Database'.",
       "path": [
         "Troubleshooting",
@@ -61312,7 +61312,7 @@
       "heading": "First: Check Vector Search Support",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1808,
+      "line": 1809,
       "content": "Run `Scimax: Show Database Stats' (`scimax.db.stats') to see the semantic search status: | Status Message                         | Meaning                                 | |----------------------------------------+-----------------------------------------| | Semantic search: Enabled (N chunks)    | Working, N chunks with embeddings       | | Semantic search: Ready (no embeddings) | Supported, but no provider configured   | | Semantic search: Unavailable (error)   | Vector search not supported ",
       "path": [
         "Troubleshooting",
@@ -61349,7 +61349,7 @@
       "heading": "Vector Search Unavailable",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1818,
+      "line": 1819,
       "content": "If you see \"Semantic search: Unavailable\", the libsql database doesn't support vector operations. This can happen if: - The libsql version doesn't include the vector functions (=vector32=, =vector_distance_cos=) *Workaround*: Use full-text search (`scimax.db.search') instead. FTS5 is always available and fast.",
       "path": [
         "Troubleshooting",
@@ -61386,7 +61386,7 @@
       "heading": "Embedding Provider Issues",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1827,
+      "line": 1828,
       "content": "If vector search is supported but not working: 1. Check embedding provider is configured: `scimax.db.embeddingProvider' 2. Test connection: Run `Scimax: Configure Embedding Service' 3. Run `Scimax: Sync Files' after configuring embeddings (it queues files that have no embeddings) 4. Check console for errors (`Help: Toggle Developer Tools')",
       "path": [
         "Troubleshooting",
@@ -61423,7 +61423,7 @@
       "heading": "\"Embeddings failed for N file(s)\"",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1836,
+      "line": 1837,
       "content": "When the embedding queue finishes and some files could not be embedded, Scimax shows a warning: #+BEGIN_EXAMPLE Scimax: embeddings failed for 3 file(s). Last error: <message> #+END_EXAMPLE The last error usually points at the cause: Ollama not running, the model not pulled, or a dimension mismatch. Fix the cause and run `Scimax: Sync Files' again; files without embeddings are queued again.",
       "path": [
         "Troubleshooting",
@@ -61458,7 +61458,7 @@
       "heading": "Files Saved While Being Embedded",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1849,
+      "line": 1850,
       "content": "Embedding a file can take a few seconds. If you save the file during that time, it is re-indexed and queued for embedding again. The embeddings computed for the old version are discarded rather than stored, so the file ends up embedded from its latest content. This is expected and not an error.",
       "path": [
         "Troubleshooting",
@@ -61493,7 +61493,7 @@
       "heading": "Ollama Issues",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1856,
+      "line": 1857,
       "content": "- Ensure Ollama is running: `ollama serve' - Pull model: `ollama pull nomic-embed-text' - Check URL is correct in settings - Test connection: `curl http://localhost:11434/api/embeddings'",
       "path": [
         "Troubleshooting",
@@ -61524,7 +61524,7 @@
       "heading": "Search Returns No Results",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1862,
+      "line": 1863,
       "content": "",
       "path": [
         "Troubleshooting"
@@ -61541,7 +61541,7 @@
       "heading": "Problem",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1864,
+      "line": 1865,
       "content": "Searches return empty results despite having files.",
       "path": [
         "Troubleshooting",
@@ -61563,7 +61563,7 @@
       "heading": "Solutions",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1867,
+      "line": 1868,
       "content": "1. Run `Scimax: Show Database Stats' to check file count 2. If files = 0, run `Scimax: Sync Files' (`scimax.db.reindex') 3. Check file extensions (.org, .md, .ipynb) 4. Verify files aren't in ignored directories 5. Check search scope is set to \"All files\"",
       "path": [
         "Troubleshooting",
@@ -61599,7 +61599,7 @@
       "heading": "Slow Indexing",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1874,
+      "line": 1875,
       "content": "",
       "path": [
         "Troubleshooting"
@@ -61615,7 +61615,7 @@
       "heading": "Problem",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1876,
+      "line": 1877,
       "content": "Indexing takes very long or appears stuck.",
       "path": [
         "Troubleshooting",
@@ -61636,7 +61636,7 @@
       "heading": "Solutions",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1879,
+      "line": 1880,
       "content": "1. Check workspace size (number of files) 2. Add ignore patterns for large non-content directories 3. Disable embedding generation if not needed 4. Index directories incrementally 5. Check disk I/O and available memory",
       "path": [
         "Troubleshooting",
@@ -61671,7 +61671,7 @@
       "heading": "Database Corruption",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1886,
+      "line": 1887,
       "content": "",
       "path": [
         "Troubleshooting"
@@ -61687,7 +61687,7 @@
       "heading": "Problem",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1888,
+      "line": 1889,
       "content": "Errors mentioning \"database is locked\" or \"disk I/O error\".",
       "path": [
         "Troubleshooting",
@@ -61709,7 +61709,7 @@
       "heading": "Solutions",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1891,
+      "line": 1892,
       "content": "1. Close other VS Code windows accessing same workspace 2. Restart VS Code 3. Run `Scimax: Clear Database' and reindex 4. Check disk space is available 5. Verify database file permissions",
       "path": [
         "Troubleshooting",
@@ -61742,7 +61742,7 @@
       "heading": "High Memory Usage",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1898,
+      "line": 1899,
       "content": "",
       "path": [
         "Troubleshooting"
@@ -61759,7 +61759,7 @@
       "heading": "Problem",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1900,
+      "line": 1901,
       "content": "VS Code uses excessive memory during indexing or searching.",
       "path": [
         "Troubleshooting",
@@ -61782,7 +61782,7 @@
       "heading": "Solutions",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 1903,
+      "line": 1904,
       "content": "1. Disable auto-indexing 2. Reduce number of indexed directories 3. Use more aggressive ignore patterns 4. Clear and reindex database 5. Restart VS Code between large indexing operations",
       "path": [
         "Troubleshooting",
@@ -61816,7 +61816,7 @@
       "heading": "Examples and Workflows",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 1910,
+      "line": 1911,
       "content": "",
       "path": [],
       "commands": [],
@@ -61830,7 +61830,7 @@
       "heading": "Research Paper Management",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1912,
+      "line": 1913,
       "content": "#+BEGIN_SRC org # Organize papers with properties ,* TODO Read: Attention Is All You Need :PROPERTIES: :CUSTOM_ID: vaswani2017attention :AUTHOR: Vaswani et al. :YEAR: 2017 :CATEGORY: research :END: #transformers #attention #nlp SCHEDULED: <2026-01-15 Wed> # Search by property Property: CATEGORY Value: research # Search by hashtag #nlp # Semantic search transformer architecture papers #+END_SRC",
       "path": [
         "Examples and Workflows"
@@ -61864,7 +61864,7 @@
       "heading": "Project Todo Management",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1939,
+      "line": 1940,
       "content": "#+BEGIN_SRC org # Use tags for organization ,* TODO Implement login feature :work:backend: DEADLINE: <2026-01-20 Mon> ,* TODO Write API documentation :work:docs: SCHEDULED: <2026-01-18 Sat> # Search by tag :work: -> shows all work items :backend: -> shows backend tasks # View agenda Next 2 weeks -> prioritized by deadline # Search TODOs Filter by: TODO (in progress) #+END_SRC",
       "path": [
         "Examples and Workflows"
@@ -61898,7 +61898,7 @@
       "heading": "Code Snippet Library",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1960,
+      "line": 1961,
       "content": "#+BEGIN_SRC org # Store reusable code blocks ,* Data Processing Utils ,#+BEGIN_SRC python def normalize_data(df): \"\"\"Normalize numeric columns\"\"\" return (df - df.mean()) / df.std() ,#+END_SRC # Search code blocks Language: python Query: normalize # Or semantic search how to standardize dataframe columns #+END_SRC",
       "path": [
         "Examples and Workflows"
@@ -61932,7 +61932,7 @@
       "heading": "Personal Knowledge Base",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 1980,
+      "line": 1981,
       "content": "#+BEGIN_SRC org # Use hybrid search for discovery Query: \"improve code performance\" Results will include: - Exact matches: \"code performance\" articles - Related concepts: optimization, profiling, caching - Similar topics: algorithm efficiency, memory management # Use properties for metadata :PROPERTIES: :CREATED: [2026-01-13 Mon 10:00] :MODIFIED: [2026-01-13 Mon 15:30] :CATEGORY: programming :END: #+END_SRC",
       "path": [
         "Examples and Workflows"
@@ -61966,7 +61966,7 @@
       "heading": "Best Practices",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 1999,
+      "line": 2000,
       "content": "",
       "path": [],
       "commands": [],
@@ -61980,7 +61980,7 @@
       "heading": "Indexing Strategy",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 2001,
+      "line": 2002,
       "content": "1. *Start selective* - Index specific directories first 2. *Use ignore patterns* - Exclude build artifacts and dependencies 3. *Index incrementally* - Don't reindex everything on changes 4. *Schedule optimization* - Run monthly for large databases 5. *Monitor statistics* - Check file counts and sizes regularly",
       "path": [
         "Best Practices"
@@ -62014,7 +62014,7 @@
       "heading": "Search Strategy",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 2009,
+      "line": 2010,
       "content": "1. *Start broad* - Use semantic or hybrid search for exploration 2. *Refine with keywords* - Switch to FTS for specific terms 3. *Use structured queries* - Filter by tags/properties when possible 4. *Set scope appropriately* - Narrow to directories for focused work 5. *Combine approaches* - Use multiple search types for thorough research",
       "path": [
         "Best Practices"
@@ -62048,7 +62048,7 @@
       "heading": "Organization Tips",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 2017,
+      "line": 2018,
       "content": "1. *Use consistent tags* - Establish tag naming conventions 2. *Add properties* - Include metadata for filtering 3. *Set schedules* - Use SCHEDULED/DEADLINE for time management 4. *Include hashtags* - Quick inline categorization 5. *Write descriptive headings* - Better search results",
       "path": [
         "Best Practices"
@@ -62082,7 +62082,7 @@
       "heading": "Performance Tips",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 2025,
+      "line": 2026,
       "content": "1. *Disable auto-indexing* - For large workspaces (manual trigger) 2. *Choose appropriate embeddings* - Balance quality vs. speed 3. *Limit result counts* - Don't request thousands of results 4. *Use search scope* - Narrow searches to relevant directories 5. *Cache frequent queries* - Database has 15-minute result cache",
       "path": [
         "Best Practices"
@@ -62116,7 +62116,7 @@
       "heading": "Technical Architecture",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 2033,
+      "line": 2034,
       "content": "",
       "path": [],
       "commands": [],
@@ -62130,7 +62130,7 @@
       "heading": "Database Schema",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 2035,
+      "line": 2036,
       "content": "",
       "path": [
         "Technical Architecture"
@@ -62146,7 +62146,7 @@
       "heading": "Files Table",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 2037,
+      "line": 2038,
       "content": "Tracks indexed files with modification tracking: - `path', `file_type', `mtime', `hash', `size', `indexed_at'",
       "path": [
         "Technical Architecture",
@@ -62172,7 +62172,7 @@
       "heading": "Headings Table",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 2041,
+      "line": 2042,
       "content": "Org/markdown headings with full metadata: - `level', `title', `todo_state', `priority' - `tags', `inherited_tags', `properties' - `scheduled', `deadline', `closed' - `line_number', `begin_pos'",
       "path": [
         "Technical Architecture",
@@ -62204,7 +62204,7 @@
       "heading": "Source Blocks Table",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 2048,
+      "line": 2049,
       "content": "Code blocks with language and content: - `language', `content', `headers' - `line_number', `cell_index'",
       "path": [
         "Technical Architecture",
@@ -62228,7 +62228,7 @@
       "heading": "Links Table",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 2053,
+      "line": 2054,
       "content": "All link types (file, http, id, etc.): - `link_type', `target', `description' - `line_number'",
       "path": [
         "Technical Architecture",
@@ -62253,7 +62253,7 @@
       "heading": "Hashtags Table",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 2058,
+      "line": 2059,
       "content": "Inline hashtags: - `tag', `file_path'",
       "path": [
         "Technical Architecture",
@@ -62273,7 +62273,7 @@
       "heading": "Chunks Table",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 2062,
+      "line": 2063,
       "content": "Text chunks for semantic search: - `content', `line_start', `line_end' - `embedding' (F32_BLOB vector)",
       "path": [
         "Technical Architecture",
@@ -62299,7 +62299,7 @@
       "heading": "FTS Content (Virtual Table)",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 2067,
+      "line": 2068,
       "content": "Full-text search index: - `file_path', `title', `content' - Porter stemming, Unicode normalization - BM25 ranking support",
       "path": [
         "Technical Architecture",
@@ -62330,7 +62330,7 @@
       "heading": "Indexes",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 2073,
+      "line": 2074,
       "content": "Performance indexes on: - `headings.file_id', `headings.todo_state' - `headings.deadline', `headings.scheduled' - `source_blocks.language' - `hashtags.tag' - `files.file_type'",
       "path": [
         "Technical Architecture"
@@ -62353,7 +62353,7 @@
       "heading": "Vector Search",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 2082,
+      "line": 2083,
       "content": "Using libsql's vector functions: - Cosine similarity metric - F32_BLOB storage format - No vector index: each query ranks every chunk with =vector_distance_cos=. An exact scan of a few hundred thousand chunks is fast enough, and an index costs far more in disk space and write time than it saves.",
       "path": [
         "Technical Architecture"
@@ -62387,7 +62387,7 @@
       "heading": "Parsers",
       "level": 2,
       "file": "18-database-search.org",
-      "line": 2091,
+      "line": 2092,
       "content": "",
       "path": [
         "Technical Architecture"
@@ -62402,7 +62402,7 @@
       "heading": "Org Mode",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 2093,
+      "line": 2094,
       "content": "`UnifiedParserAdapter' - Full AST parser compatible with org-element: - Recursive heading parsing with inheritance - Property drawer extraction - Timestamp parsing (scheduled, deadline, closed) - Source block with headers - Link extraction",
       "path": [
         "Technical Architecture",
@@ -62437,7 +62437,7 @@
       "heading": "Markdown",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 2101,
+      "line": 2102,
       "content": "Simplified parser: - ATX heading syntax (`#') - Fenced code blocks - Inline links",
       "path": [
         "Technical Architecture",
@@ -62463,7 +62463,7 @@
       "heading": "Jupyter Notebooks",
       "level": 3,
       "file": "18-database-search.org",
-      "line": 2107,
+      "line": 2108,
       "content": "`ipynbParser' - Notebook-specific parser: - Markdown cells → headings and links - Code cells → source blocks - Cell indices tracked for navigation - Hashtags from markdown cells",
       "path": [
         "Technical Architecture",
@@ -62495,7 +62495,7 @@
       "heading": "Related Topics",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 2114,
+      "line": 2115,
       "content": "- [[file:13-agenda.org][Agenda]] - The agenda view, which the Search View is modelled on - [[file:01-getting-started.org][Getting Started]] - Initial setup and first steps - [[file:30-cli.org][Command-Line Interface]] - `scimax db sync', `scimax search' and other CLI commands - [[file:07-source-blocks.org][Source Blocks]] - Code execution and literate programming - [[file:03-todo-items.org][TODO Items]] - Task management features - [[file:05-links.org][Links]] - Link types and navigation - [[fil",
       "path": [],
       "commands": [],
@@ -62527,7 +62527,7 @@
       "heading": "Navigation",
       "level": 1,
       "file": "18-database-search.org",
-      "line": 2124,
+      "line": 2125,
       "content": "- Previous: [[file:17-projectile.org][Projectile]] - Index: [[file:00-index.org][Documentation Index]] - Next: [[file:19-references.org][References]]",
       "path": [],
       "commands": [],
@@ -64384,7 +64384,7 @@
       "level": 2,
       "file": "19-references.org",
       "line": 658,
-      "content": "| Key   | Command                           | |-------+-----------------------------------| | C-S-] | Insert ref (scimax.ref.insertRef) | 1. Run scimax.ref.insertRef 2. Select label from workspace 3. Choose reference type (ref, eqref, pageref, etc.) 4. Reference inserted at cursor",
+      "content": "| Key       | Command                           | |-----------+-----------------------------------| | C-u C-c ] | Insert ref (scimax.ref.insertRef) | 1. Run scimax.ref.insertRef 2. Select a label from this document 3. Choose reference type (ref, eqref, pageref, etc.) 4. Reference inserted at cursor The labels come from the current file and the files it includes (=#+INCLUDE:= in org, =\\input= and =\\include= in LaTeX, recursively), as org-ref does. A ref link only resolves within the document bein",
       "path": [
         "Cross-References"
       ],
@@ -64392,20 +64392,21 @@
         "scimax.ref.insertRef"
       ],
       "keybindings": [
-        "C-S-"
+        "C-u C-c"
       ],
       "keywords": [
         "insert",
         "cross-reference",
         "key",
         "command",
-        "------------------------------------------",
-        "c-s-",
+        "----------------------------------------------",
+        "c-u",
+        "c-c",
         "ref",
         "run",
         "select",
         "label",
-        "workspace",
+        "document",
         "choose",
         "reference",
         "type",
@@ -64420,7 +64421,7 @@
       "heading": "Label Definitions",
       "level": 2,
       "file": "19-references.org",
-      "line": 669,
+      "line": 674,
       "content": "Define labels for cross-referencing. The =ref:= link type searches for these label definitions: | Definition Type | Syntax              | Example                 | |-----------------+---------------------+-------------------------| | #+NAME:         | =#+NAME: label=     | Tables, figures, blocks | | #+LABEL:        | =#+LABEL: label=    | Figures, tables         | | label:          | =label:label=       | Inline labels           | | \\label{}        | =\\label{label}=     | LaTeX labels          ",
       "path": [
         "Cross-References"
@@ -64454,7 +64455,7 @@
       "heading": "Org-Mode Labels",
       "level": 3,
       "file": "19-references.org",
-      "line": 684,
+      "line": 689,
       "content": "#+BEGIN_SRC org ,#+NAME: fig-results ,#+CAPTION: Experimental results [[file:./images/results.png]] ,#+NAME: tbl-data ,#+CAPTION: Data summary | Column 1 | Column 2 | |----------+----------| | Data     | Values   | label:eq-main  \\[ E = mc^2 \\] ,* Methods :PROPERTIES: :CUSTOM_ID: methods :END: #+END_SRC References: #+BEGIN_SRC org See ref:fig-results for the results. See ref:tbl-data for the data summary. As shown in eqref:eq-main, energy equals... The ref:methods section describes our approach.",
       "path": [
         "Cross-References",
@@ -64489,7 +64490,7 @@
       "heading": "LaTeX Labels",
       "level": 3,
       "file": "19-references.org",
-      "line": 713,
+      "line": 718,
       "content": "#+BEGIN_SRC latex \\begin{equation} \\label{eq:main} E = mc^2 \\end{equation} See equation \\eqref{eq:main} for details. #+END_SRC",
       "path": [
         "Cross-References",
@@ -64516,7 +64517,7 @@
       "heading": "Following Reference Links",
       "level": 2,
       "file": "19-references.org",
-      "line": 724,
+      "line": 729,
       "content": "Reference links are clickable wherever they appear, including inside table cells, and in both forms: - bare: =ref:tbl-data=, =eqref:eq-main=, ... - bracketed: =[[ref:tbl-data]]= or =[[ref:tbl-data][the table]]= Ctrl+click (Cmd+click on macOS) a reference, or put the cursor on it and press =C-c C-o= (=scimax.org.openLink=), to jump to the label definition. The target is unfolded if it is in a folded heading. Trailing sentence punctuation is not part of the label, so in =see ref:tbl-data.= the lin",
       "path": [
         "Cross-References"
@@ -64555,7 +64556,7 @@
       "heading": "Reference Hover",
       "level": 2,
       "file": "19-references.org",
-      "line": 740,
+      "line": 745,
       "content": "Hover over cross-references to see: - Label type (figure, table, equation, heading) - Caption or heading text - Surrounding context - Link to jump to definition",
       "path": [
         "Cross-References"
@@ -64586,7 +64587,7 @@
       "heading": "Export of Citations",
       "level": 1,
       "file": "19-references.org",
-      "line": 748,
+      "line": 753,
       "content": "",
       "path": [],
       "commands": [],
@@ -64600,7 +64601,7 @@
       "heading": "HTML Export",
       "level": 2,
       "file": "19-references.org",
-      "line": 750,
+      "line": 755,
       "content": "HTML export uses citation-js for full CSL-based citation formatting. Citations are processed according to standard citation styles like APA, MLA, Chicago, etc.",
       "path": [
         "Export of Citations"
@@ -64632,7 +64633,7 @@
       "heading": "Citation Link Types",
       "level": 3,
       "file": "19-references.org",
-      "line": 754,
+      "line": 759,
       "content": "| Org Citation       | Rendered Output               | |--------------------+-------------------------------| | =cite:smith2024=   | (Smith, 2024)                 | | =citep:smith2024=  | (Smith, 2024)                 | | =citet:smith2024=  | Smith (2024)                  | | =citeauthor:smith2024= | Smith                     | | =citeyear:smith2024= | 2024                        |",
       "path": [
         "Export of Citations",
@@ -64661,7 +64662,7 @@
       "heading": "Specifying Citation Style",
       "level": 3,
       "file": "19-references.org",
-      "line": 764,
+      "line": 769,
       "content": "Use =#+CSL_STYLE:= to set the citation format: #+BEGIN_SRC org #+CSL_STYLE: apa #+END_SRC Available styles: =apa= (default), =mla=, =chicago=, =harvard=, =ieee=, =vancouver=",
       "path": [
         "Export of Citations",
@@ -64694,7 +64695,7 @@
       "heading": "Bibliography Generation",
       "level": 3,
       "file": "19-references.org",
-      "line": 774,
+      "line": 779,
       "content": "The HTML export automatically generates a formatted bibliography section at the end of the document. Ensure your document includes a bibliography reference: #+BEGIN_SRC org #+BIBLIOGRAPHY: references.bib #+END_SRC See [[file:10-export.org::*HTML Citation Export][Export System: HTML Citation Export]] for complete documentation.",
       "path": [
         "Export of Citations",
@@ -64729,7 +64730,7 @@
       "heading": "LaTeX Export",
       "level": 2,
       "file": "19-references.org",
-      "line": 784,
+      "line": 789,
       "content": "Citations convert to LaTeX commands: | Org Citation   | LaTeX Output     | |----------------+------------------| | cite:key       | \\cite{key}       | | citet:key      | \\citet{key}      | | citep:key      | \\citep{key}      | | citeauthor:key | \\citeauthor{key} | | citeyear:key   | \\citeyear{key}   | Bibliography links export to \\bibliography{file} commands.",
       "path": [
         "Export of Citations"
@@ -64763,7 +64764,7 @@
       "heading": "Markdown Export",
       "level": 2,
       "file": "19-references.org",
-      "line": 798,
+      "line": 803,
       "content": "Citations export to Pandoc citation syntax: | Org Citation | Pandoc Markdown Output | |--------------+------------------------| | cite:key     | [@key]                 | | citet:key    | @key                   | | citep:key    | [@key]                 |",
       "path": [
         "Export of Citations"
@@ -64790,7 +64791,7 @@
       "heading": "Extract Bibliography for Document",
       "level": 2,
       "file": "19-references.org",
-      "line": 808,
+      "line": 813,
       "content": "| Command                        | Description                               | |--------------------------------+-------------------------------------------| | scimax.ref.extractBibliography | Extract cited references to new .bib file | Useful for creating document-specific bibliography files: 1. Scans current document for all citations 2. Looks up entries in your bibliography 3. Saves to new .bib file or copies to clipboard Generates a portable .bib file containing only the references cited in ",
       "path": [
         "Export of Citations"
@@ -64826,7 +64827,7 @@
       "heading": "Managing Your Bibliography",
       "level": 1,
       "file": "19-references.org",
-      "line": 821,
+      "line": 826,
       "content": "",
       "path": [],
       "commands": [],
@@ -64840,7 +64841,7 @@
       "heading": "Opening Bibliography Files",
       "level": 2,
       "file": "19-references.org",
-      "line": 823,
+      "line": 828,
       "content": "| Command                     | Description                       | |-----------------------------+-----------------------------------| | scimax.ref.openBibliography | Open configured bibliography file | If multiple files configured, shows a picker.",
       "path": [
         "Managing Your Bibliography"
@@ -64866,7 +64867,7 @@
       "heading": "Copy BibTeX Entry",
       "level": 2,
       "file": "19-references.org",
-      "line": 831,
+      "line": 836,
       "content": "| Command               | Description                              | |-----------------------+------------------------------------------| | scimax.ref.copyBibTeX | Copy BibTeX entry for selected reference | Select a reference and copy its BibTeX source to clipboard.",
       "path": [
         "Managing Your Bibliography"
@@ -64893,7 +64894,7 @@
       "heading": "Refresh Bibliography",
       "level": 2,
       "file": "19-references.org",
-      "line": 839,
+      "line": 844,
       "content": "| Command            | Description                   | |--------------------+-------------------------------| | scimax.ref.refresh | Reload all bibliography files | Reloads all configured and workspace .bib files. Useful after external changes.",
       "path": [
         "Managing Your Bibliography"
@@ -64923,7 +64924,7 @@
       "heading": "Bibliography File Diagnostics",
       "level": 2,
       "file": "19-references.org",
-      "line": 847,
+      "line": 852,
       "content": "The extension validates bibliography links in org files: - Highlights missing bibliography files - Shows error diagnostics for invalid paths - Suggests creating missing files",
       "path": [
         "Managing Your Bibliography"
@@ -64951,7 +64952,7 @@
       "heading": "Code Lenses in .bib Files",
       "level": 2,
       "file": "19-references.org",
-      "line": 854,
+      "line": 859,
       "content": "When viewing a .bib file, code lenses appear for each entry: - Find citations - List every citation of this key (see Find Citations) - Copy key - Copy citation key to clipboard",
       "path": [
         "Managing Your Bibliography"
@@ -64978,7 +64979,7 @@
       "heading": "Command Reference",
       "level": 1,
       "file": "19-references.org",
-      "line": 860,
+      "line": 865,
       "content": "",
       "path": [],
       "commands": [],
@@ -64992,7 +64993,7 @@
       "heading": "Citation Commands",
       "level": 2,
       "file": "19-references.org",
-      "line": 862,
+      "line": 867,
       "content": "| Command                                | Default Key | Description                 | |----------------------------------------+-------------+-----------------------------| | scimax.ref.insertCitation              | C-c ]       | Insert/append citation      | | scimax.zotero.insertCitation           | C-c z       | Insert citation from Zotero | | scimax.ref.insertRef                   | C-S-]       | Insert cross-reference      | | scimax.ref.insertBibliography          |             | Insert b",
       "path": [
         "Command Reference"
@@ -65027,7 +65028,7 @@
       "heading": "Bibliography Commands",
       "level": 2,
       "file": "19-references.org",
-      "line": 877,
+      "line": 882,
       "content": "| Command                        | Description                 | |--------------------------------+-----------------------------| | scimax.ref.openBibliography    | Open bibliography file      | | scimax.ref.searchReferences    | Search bibliography         | | scimax.ref.findCitations       | Find citations of reference | | scimax.ref.copyBibTeX          | Copy BibTeX entry           | | scimax.ref.refresh             | Reload bibliography files   | | scimax.ref.extractBibliography | Extract ci",
       "path": [
         "Command Reference"
@@ -65063,7 +65064,7 @@
       "heading": "DOI and External Commands",
       "level": 2,
       "file": "19-references.org",
-      "line": 888,
+      "line": 893,
       "content": "| Command                     | Description                        | |-----------------------------+------------------------------------| | scimax.ref.fetchFromDOI     | Add reference from DOI             | | scimax.ref.searchCrossRef   | Search CrossRef and add entry      | | scimax.ref.showCitingWorks  | Show citing works (OpenAlex)       | | scimax.ref.showRelatedWorks | Show related works (OpenAlex)      | | scimax.ref.searchOpenAlex   | Search OpenAlex database           |",
       "path": [
         "Command Reference"
@@ -65100,7 +65101,7 @@
       "heading": "Best Practices",
       "level": 1,
       "file": "19-references.org",
-      "line": 898,
+      "line": 903,
       "content": "",
       "path": [],
       "commands": [],
@@ -65114,7 +65115,7 @@
       "heading": "Organizing Your Bibliography",
       "level": 2,
       "file": "19-references.org",
-      "line": 900,
+      "line": 905,
       "content": "",
       "path": [
         "Best Practices"
@@ -65130,7 +65131,7 @@
       "heading": "Use Consistent Citation Keys",
       "level": 3,
       "file": "19-references.org",
-      "line": 902,
+      "line": 907,
       "content": "Good key format: author-year-keyword Examples: - smith-2024-machine-learning - jones-2023-deep-neural - doe-2022-python-scientific Benefits: - Easy to remember and type - Sorting by name is meaningful - Year visible in key - Keyword aids recall",
       "path": [
         "Best Practices",
@@ -65165,7 +65166,7 @@
       "heading": "Maintain Multiple .bib Files",
       "level": 3,
       "file": "19-references.org",
-      "line": 917,
+      "line": 922,
       "content": "Organize by topic or project: #+BEGIN_EXAMPLE ~/Documents/ ├── machine-learning.bib      # ML papers ├── statistics.bib             # Statistics references └── projects/ └── thesis/ └── thesis-refs.bib    # Thesis-specific #+END_EXAMPLE Configure global files + use document-local links for project-specific references.",
       "path": [
         "Best Practices",
@@ -65200,7 +65201,7 @@
       "heading": "Store PDFs Systematically",
       "level": 3,
       "file": "19-references.org",
-      "line": 932,
+      "line": 937,
       "content": "Use consistent naming in PDF directory: - smith-2024-machine-learning.pdf - Match citation keys when possible - Or use FirstAuthor_Year.pdf format",
       "path": [
         "Best Practices",
@@ -65229,7 +65230,7 @@
       "heading": "Citation Workflow",
       "level": 2,
       "file": "19-references.org",
-      "line": 939,
+      "line": 944,
       "content": "",
       "path": [
         "Best Practices"
@@ -65245,7 +65246,7 @@
       "heading": "Literature Review Workflow",
       "level": 3,
       "file": "19-references.org",
-      "line": 941,
+      "line": 946,
       "content": "1. Search OpenAlex: scimax.ref.searchOpenAlex 2. Find relevant paper 3. Add to bibliography via DOI 4. Check citing works: scimax.ref.showCitingWorks 5. Explore related works: scimax.ref.showRelatedWorks 6. Create notes file for each key reference 7. Download PDFs to configured directory",
       "path": [
         "Best Practices",
@@ -65284,7 +65285,7 @@
       "heading": "Writing Workflow",
       "level": 3,
       "file": "19-references.org",
-      "line": 951,
+      "line": 956,
       "content": "1. Write draft with placeholder citations 2. Insert citations: C-c ] 3. Search references interactively 4. Hover citations to verify 5. Before final export: scimax.ref.extractBibliography 6. Creates portable .bib file with your document",
       "path": [
         "Best Practices",
@@ -65323,7 +65324,7 @@
       "heading": "Managing Notes",
       "level": 2,
       "file": "19-references.org",
-      "line": 960,
+      "line": 965,
       "content": "Create comprehensive notes for key papers: #+BEGIN_SRC org ,#+TITLE: Notes on Smith (2024) - Machine Learning ,#+CITE_KEY: smith2024machine ,* Summary Three-sentence summary of the paper ,* Key Points - Main contribution 1 - Main contribution 2 - Methodology highlights ,* Quotes ,#+BEGIN_QUOTE \"Important quote from the paper\" (p. 42) ,#+END_QUOTE ,* Personal Notes Connections to my research... ,* Follow-up References - cite:jones2023deep - Related deep learning work - cite:nguyen2024neural - Ext",
       "path": [
         "Best Practices"
@@ -65357,7 +65358,7 @@
       "heading": "Export Considerations",
       "level": 2,
       "file": "19-references.org",
-      "line": 994,
+      "line": 999,
       "content": "",
       "path": [
         "Best Practices"
@@ -65373,7 +65374,7 @@
       "heading": "For LaTeX/PDF Export",
       "level": 3,
       "file": "19-references.org",
-      "line": 996,
+      "line": 1001,
       "content": "Ensure bibliography link includes all cited .bib files: #+BEGIN_SRC org bibliography:~/Documents/refs.bib,./local-refs.bib #+END_SRC Use standard citation styles LaTeX understands (cite, citet, citep).",
       "path": [
         "Best Practices",
@@ -65408,7 +65409,7 @@
       "heading": "For HTML Export",
       "level": 3,
       "file": "19-references.org",
-      "line": 1006,
+      "line": 1011,
       "content": "Citations export as links. For proper bibliography rendering: 1. Ensure #+BIBLIOGRAPHY: keyword is present 2. Or include bibliography: link 3. HTML export generates bibliography section automatically",
       "path": [
         "Best Practices",
@@ -65438,7 +65439,7 @@
       "heading": "For Standalone Documents",
       "level": 3,
       "file": "19-references.org",
-      "line": 1013,
+      "line": 1018,
       "content": "Before sharing: 1. Run scimax.ref.extractBibliography 2. Save extracted .bib alongside document 3. Update bibliography link to local file: #+BEGIN_SRC org bibliography:./references.bib #+END_SRC",
       "path": [
         "Best Practices",
@@ -65473,7 +65474,7 @@
       "heading": "BibTeX Entry Quality",
       "level": 2,
       "file": "19-references.org",
-      "line": 1023,
+      "line": 1028,
       "content": "Ensure complete entries for best results: #+BEGIN_SRC bibtex @article{key, author = {Required}, title = {Required}, journal = {Recommended for articles}, year = {Required}, volume = {Recommended}, number = {Recommended}, pages = {Recommended}, doi = {Highly recommended - enables OpenAlex integration}, url = {Useful if no DOI}, abstract = {Helpful for hover info}, keywords = {Aids search} } #+END_SRC",
       "path": [
         "Best Practices"
@@ -65507,7 +65508,7 @@
       "heading": "Troubleshooting",
       "level": 1,
       "file": "19-references.org",
-      "line": 1043,
+      "line": 1048,
       "content": "",
       "path": [],
       "commands": [],
@@ -65520,7 +65521,7 @@
       "heading": "Citation Not Found",
       "level": 2,
       "file": "19-references.org",
-      "line": 1045,
+      "line": 1050,
       "content": "If citation shows \"not found in bibliography\": 1. Check spelling of citation key 2. Verify .bib file is configured or linked in document 3. Run `scimax.ref.refresh' to reload bibliography 4. Check .bib file for entry with that exact key",
       "path": [
         "Troubleshooting"
@@ -65552,7 +65553,7 @@
       "heading": "PDF Not Found",
       "level": 2,
       "file": "19-references.org",
-      "line": 1053,
+      "line": 1058,
       "content": "If \"PDF not found\" when trying to open: 1. Check `scimax.ref.pdfDirectory' is set correctly 2. Verify PDF filename matches key or `Author_Year.pdf' pattern 3. Check file exists with `ls' or file explorer 4. Try opening from DOI if available",
       "path": [
         "Troubleshooting"
@@ -65587,7 +65588,7 @@
       "heading": "DOI Fetch Fails",
       "level": 2,
       "file": "19-references.org",
-      "line": 1061,
+      "line": 1066,
       "content": "If fetching from DOI fails: 1. Verify DOI is correct (should start with 10.) 2. Check internet connection 3. Try searching on https://crossref.org directly 4. Some DOIs may not be in CrossRef database 5. Try OpenAlex search as alternative",
       "path": [
         "Troubleshooting"
@@ -65621,7 +65622,7 @@
       "heading": "Bibliography Link Not Recognized",
       "level": 2,
       "file": "19-references.org",
-      "line": 1070,
+      "line": 1075,
       "content": "If bibliography link isn't recognized: 1. Check path is correct (try absolute path first) 2. Ensure .bib extension is included 3. Verify file exists at that location 4. Check for typos in filename 5. Use `~' for home directory, not `$HOME'",
       "path": [
         "Troubleshooting"
@@ -65655,7 +65656,7 @@
       "heading": "Export Issues",
       "level": 2,
       "file": "19-references.org",
-      "line": 1079,
+      "line": 1084,
       "content": "If citations don't export correctly: 1. Check export format supports citations 2. Verify bibliography link is present in document 3. Ensure citation keys are in bibliography 4. For LaTeX: check LaTeX citation package is available 5. For Pandoc: use Pandoc-compatible citation syntax",
       "path": [
         "Troubleshooting"
@@ -65689,7 +65690,7 @@
       "heading": "Related Topics",
       "level": 1,
       "file": "19-references.org",
-      "line": 1088,
+      "line": 1093,
       "content": "- [[file:05-links.org][Hyperlinks]] - General link syntax and usage - [[file:10-export.org][Export System]] - Exporting documents with citations - [[file:07-source-blocks.org][Source Blocks]] - BibTeX as source blocks - [[file:26-configuration.org][Configuration]] - Reference system settings - [[file:48-crucible.org][Crucible Knowledge Bases]] - A crucible's references.bib loads when you open its articles",
       "path": [],
       "commands": [],
@@ -65721,7 +65722,7 @@
       "heading": "Quick Reference Card",
       "level": 1,
       "file": "19-references.org",
-      "line": 1096,
+      "line": 1101,
       "content": "",
       "path": [],
       "commands": [],
@@ -65736,7 +65737,7 @@
       "heading": "Essential Keybindings",
       "level": 2,
       "file": "19-references.org",
-      "line": 1098,
+      "line": 1103,
       "content": "| Key       | Action                        | |-----------+-------------------------------| | C-c ]     | Insert citation               | | C-c z     | Insert citation from Zotero   | | C-S-]     | Insert cross-reference        | | C-c C-o   | Open link/citation at point   | | S-<left>  | Transpose citation left       | | S-<right> | Transpose citation right      | | S-<up>    | Sort citations (oldest first) | | S-<down>  | Sort citations (newest first) |",
       "path": [
         "Quick Reference Card"
@@ -65774,7 +65775,7 @@
       "heading": "Citation Syntax Quick Reference",
       "level": 2,
       "file": "19-references.org",
-      "line": 1111,
+      "line": 1116,
       "content": "| Format        | Org-Mode       | Markdown   | LaTeX            | |---------------+----------------+------------+------------------| | Basic         | cite:key       | [@key]     | \\cite{key}       | | Textual       | citet:key      | @key       | \\citet{key}      | | Parenthetical | citep:key      | [@key]     | \\citep{key}      | | Author only   | citeauthor:key | N/A        | \\citeauthor{key} | | Year only     | citeyear:key   | N/A        | \\citeyear{key}   | | Multiple      | cite:k1,k2,k3",
       "path": [
         "Quick Reference Card"
@@ -65808,7 +65809,7 @@
       "heading": "Common Workflows",
       "level": 2,
       "file": "19-references.org",
-      "line": 1122,
+      "line": 1127,
       "content": "",
       "path": [
         "Quick Reference Card"
@@ -65824,7 +65825,7 @@
       "heading": "Add New Reference",
       "level": 3,
       "file": "19-references.org",
-      "line": 1124,
+      "line": 1129,
       "content": "1. scimax.ref.fetchFromDOI or scimax.ref.searchOpenAlex 2. Review metadata 3. Add to bibliography",
       "path": [
         "Quick Reference Card",
@@ -65848,7 +65849,7 @@
       "heading": "Insert Citation",
       "level": 3,
       "file": "19-references.org",
-      "line": 1129,
+      "line": 1134,
       "content": "1. C-c ] 2. Search for reference 3. Select citation style 4. Citation inserted",
       "path": [
         "Quick Reference Card",
@@ -65873,7 +65874,7 @@
       "heading": "Find Related Papers",
       "level": 3,
       "file": "19-references.org",
-      "line": 1135,
+      "line": 1140,
       "content": "1. Hover over citation or DOI 2. Click \"Citing Works\" or \"Related Works\" 3. Browse results 4. Add relevant papers",
       "path": [
         "Quick Reference Card",
@@ -65902,7 +65903,7 @@
       "heading": "Prepare for Export",
       "level": 3,
       "file": "19-references.org",
-      "line": 1141,
+      "line": 1146,
       "content": "1. scimax.ref.extractBibliography 2. Save to document directory 3. Update bibliography link 4. Export document",
       "path": [
         "Quick Reference Card",
@@ -65927,7 +65928,7 @@
       "heading": "Navigation",
       "level": 1,
       "file": "19-references.org",
-      "line": 1147,
+      "line": 1152,
       "content": "- Previous: [[file:18-database-search.org][Database and Search]] - Index: [[file:00-index.org][Documentation Index]] - Next: [[file:20-editmarks.org][Editmarks]]",
       "path": [],
       "commands": [],
@@ -79028,7 +79029,7 @@
       "level": 2,
       "file": "25-commands.org",
       "line": 151,
-      "content": "| Command ID                  | Description                     | Default Keybinding | |-----------------------------+---------------------------------+--------------------| | [[cmd:scimax.org.cycleTodo]]    | Cycle TODO State                | C-c C-t            | | [[cmd:scimax.org.todo]]         | TODO (Fast Selection or Cycle)  | t (speed command)  | | [[cmd:scimax.org.setTodoState]] | Set TODO State (Fast Selection) | T (speed command)  | | [[cmd:scimax.org.showTodos]]    | Show TODOs in Doc",
+      "content": "| Command ID                      | Description                     | Default Keybinding | |---------------------------------+---------------------------------+--------------------| | [[cmd:scimax.org.cycleTodo]]    | Cycle TODO State                | C-c C-t            | | [[cmd:scimax.org.todo]]         | TODO (Fast Selection or Cycle)  | t (speed command)  | | [[cmd:scimax.org.setTodoState]] | Set TODO State (Fast Selection) | T (speed command)  | | [[cmd:scimax.org.showTodos]]    | Show TODO",
       "path": [
         "TODO and Tasks"
       ],
@@ -79048,7 +79049,7 @@
         "description",
         "default",
         "keybinding",
-        "----------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------------",
         "cmd",
         "cycle",
         "state",
@@ -79058,9 +79059,7 @@
         "selection",
         "speed",
         "set",
-        "show",
-        "todos",
-        "doc"
+        "show"
       ]
     },
     {
@@ -88408,17 +88407,13 @@
       "level": 1,
       "file": "26-configuration.org",
       "line": 1632,
-      "content": "CLOSED: [2026-07-02 Thu 08:04] Configure the visual decoration of org headings and source blocks.",
+      "content": "Configure the visual decoration of org headings and source blocks.",
       "path": [],
       "commands": [],
       "keybindings": [],
       "keywords": [
         "highlighting",
         "settings",
-        "closed",
-        "2026-07-02",
-        "thu",
-        "0804",
         "configure",
         "visual",
         "decoration",
@@ -88432,13 +88427,14 @@
       "heading": "Settings Overview",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 1637,
-      "content": "| Setting                                   | Type    | Default | Description                                                | |-------------------------------------------+---------+---------+------------------------------------------------------------| | scimax.highlighting.headingBackgroundBars | boolean | true    | Tinted whole-line background behind each org heading       |",
+      "line": 1636,
+      "content": "| Setting                                   | Type    | Default | Description                                                           | |-------------------------------------------+---------+---------+-----------------------------------------------------------------------| | scimax.highlighting.headingBackgroundBars | boolean | true    | Tinted whole-line background behind each org heading                  | | scimax.highlighting.keywordColors         | boolean | true    | Scimax's colours for",
       "path": [
         "Highlighting Settings"
       ],
       "commands": [
-        "scimax.highlighting.headingBackgroundBars"
+        "scimax.highlighting.headingBackgroundBars",
+        "scimax.highlighting.keywordColors"
       ],
       "keybindings": [],
       "keywords": [
@@ -88448,7 +88444,7 @@
         "type",
         "default",
         "description",
-        "-------------------------------------------------------------------------------------------------------------------------",
+        "------------------------------------------------------------------------------------------------------------------------------------",
         "boolean",
         "true",
         "tinted",
@@ -88456,7 +88452,9 @@
         "background",
         "behind",
         "org",
-        "heading"
+        "heading",
+        "scimax",
+        "colours"
       ]
     },
     {
@@ -88516,10 +88514,49 @@
       ]
     },
     {
+      "heading": "scimax.highlighting.keywordColors",
+      "level": 3,
+      "file": "26-configuration.org",
+      "line": 1675,
+      "content": "- *Type*: boolean - *Default*: =true= - *Description*: Colour these with scimax's own colours, on any colour theme. Turn it off to use the theme's colours for them too. | Theme colour                | Colours                                           | Default   | |-----------------------------+---------------------------------------------------+-----------| | =scimax.todoForeground=     | TODO keywords (not-done states), bold             | red       | | =scimax.doneForeground=     | done keywor",
+      "path": [
+        "Highlighting Settings",
+        "Detailed Configuration"
+      ],
+      "commands": [
+        "scimax.highlighting.keywordColors",
+        "scimax.todoForeground",
+        "scimax.doneForeground"
+      ],
+      "keybindings": [],
+      "keywords": [
+        "type",
+        "boolean",
+        "default",
+        "true",
+        "description",
+        "colour",
+        "scimax",
+        "own",
+        "colours",
+        "any",
+        "theme",
+        "turn",
+        "off",
+        "them",
+        "-------------------------------------------------------------------------------------------",
+        "todo",
+        "keywords",
+        "not-done",
+        "states",
+        "bold"
+      ]
+    },
+    {
       "heading": "Jump Navigation Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 1675,
+      "line": 1714,
       "content": "Configure the avy-style jump commands (=scimax.jump.*=). See [[file:21-navigation.org][Navigation]] for how the jump flow works.",
       "path": [],
       "commands": [
@@ -88542,7 +88579,7 @@
       "heading": "Settings Overview",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 1680,
+      "line": 1719,
       "content": "| Setting                       | Type    | Default                    | Description                                              | |-------------------------------+---------+----------------------------+----------------------------------------------------------| | scimax.jump.timeoutMs         | integer | 300                        | Pause with no typing before labels are drawn             | | scimax.jump.labelChars        | string  | asdfjklghqweruiopzxcvbnmty | Label characters, in order of p",
       "path": [
         "Jump Navigation Settings"
@@ -88578,7 +88615,7 @@
       "heading": "Detailed Configuration",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 1691,
+      "line": 1730,
       "content": "",
       "path": [
         "Jump Navigation Settings"
@@ -88594,7 +88631,7 @@
       "heading": "scimax.jump.timeoutMs",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1693,
+      "line": 1732,
       "content": "The equivalent of Emacs =avy-timeout-seconds=. After you stop typing your query for this many milliseconds, the labels are drawn over the matches and further keystrokes select a label rather than extending the query. Raise it if labels appear while you are still typing; set it to 0 to label as soon as the query matches anything.",
       "path": [
         "Jump Navigation Settings",
@@ -88631,7 +88668,7 @@
       "heading": "scimax.jump.labelChars",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1701,
+      "line": 1740,
       "content": "The equivalent of Emacs =avy-keys=. Labels are assigned nearest-first from the cursor, so the characters at the front of this string land on the closest targets. Duplicate characters and whitespace are ignored, and at least two distinct characters are required.",
       "path": [
         "Jump Navigation Settings",
@@ -88668,7 +88705,7 @@
       "heading": "scimax.jump.allVisibleEditors",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1708,
+      "line": 1747,
       "content": "When true, jump commands label matches in every visible editor and selecting a label in another split focuses that editor first. Set it to false to restrict jumping to the active editor.",
       "path": [
         "Jump Navigation Settings",
@@ -88702,7 +88739,7 @@
       "heading": "scimax.jump.dimBackground",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1714,
+      "line": 1753,
       "content": "The equivalent of Emacs =avy-background=. Recolors the visible text to the muted line-number color while labels are showing, so the labels stand out. Off by default, matching avy.",
       "path": [
         "Jump Navigation Settings",
@@ -88737,7 +88774,7 @@
       "heading": "scimax.jump.labelBackground / scimax.jump.labelForeground",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1720,
+      "line": 1759,
       "content": "Labels are painted directly over the characters they mark, so the background color must be opaque. Any CSS color works. *Example* (a high-contrast pair for a light theme): #+begin_src json { \"scimax.jump.labelBackground\": \"#b58900\", \"scimax.jump.labelForeground\": \"#000000\", \"scimax.jump.dimBackground\": true } #+end_src",
       "path": [
         "Jump Navigation Settings",
@@ -88776,7 +88813,7 @@
       "heading": "Related Topics",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 1734,
+      "line": 1773,
       "content": "- [[file:21-navigation.org][Navigation]] - How jump commands work - [[file:24-keybindings.org][Keybindings]] - Jump keybindings (=C-c j c=, =C-c j w=, …) - [[file:25-commands.org][Commands]] - Full command reference",
       "path": [
         "Jump Navigation Settings"
@@ -88806,7 +88843,7 @@
       "heading": "Kill Ring Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 1740,
+      "line": 1779,
       "content": "| Setting                      | Type    | Default | Description                                                    | |------------------------------+---------+---------+----------------------------------------------------------------| | scimax.killRing.maxSize      | number  | 120     | Maximum number of entries kept in the kill ring                | | scimax.autoCopy.enabled      | boolean | true    | Copy mouse-highlighted text to the clipboard and kill ring     | | scimax.autoCopy.notify    ",
       "path": [],
       "commands": [
@@ -88841,7 +88878,7 @@
       "heading": "Auto-Copy",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 1753,
+      "line": 1792,
       "content": "With =scimax.autoCopy.enabled= on (the default), text you highlight with the mouse is copied as soon as you release it. Keyboard selections are never auto-copied. If you then delete the selection or type over it, the copy is undone and the previous clipboard restored (=scimax.autoCopy.undoOnDelete=). To opt out of auto-copy entirely, add this to =settings.json=, or run =scimax.autoCopy.toggle=: #+begin_src json \"scimax.autoCopy.enabled\": false #+end_src See [[file:25-commands.org::#auto-copy][Au",
       "path": [
         "Kill Ring Settings"
@@ -88879,7 +88916,7 @@
       "heading": "Related Topics",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 1768,
+      "line": 1807,
       "content": "- [[file:25-commands.org::#kill-ring][Kill Ring commands]] - [[file:24-keybindings.org][Keybindings]] - =C-y=, =M-y=, =C-w=, =M-w=",
       "path": [
         "Kill Ring Settings"
@@ -88910,7 +88947,7 @@
       "heading": "Speed Commands Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 1773,
+      "line": 1812,
       "content": "Configure org-mode style speed commands.",
       "path": [],
       "commands": [],
@@ -88928,7 +88965,7 @@
       "heading": "Settings Overview",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 1777,
+      "line": 1816,
       "content": "| Setting                      | Type    | Default | Description                            | |------------------------------+---------+---------+----------------------------------------| | scimax.speedCommands.enabled | boolean | true    | Enable speed commands at heading start |",
       "path": [
         "Speed Commands Settings"
@@ -88958,7 +88995,7 @@
       "heading": "Detailed Configuration",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 1783,
+      "line": 1822,
       "content": "",
       "path": [
         "Speed Commands Settings"
@@ -88974,7 +89011,7 @@
       "heading": "scimax.speedCommands.enabled",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1785,
+      "line": 1824,
       "content": "- *Type*: boolean - *Default*: `true' - *Description*: Enable org-mode speed commands (single-key shortcuts at beginning of headings) When enabled, you can use single-key shortcuts (like `n', `p', `u') when the cursor is at the beginning of a heading line. *Example*: #+begin_src json { \"scimax.speedCommands.enabled\": true } #+end_src",
       "path": [
         "Speed Commands Settings",
@@ -89011,7 +89048,7 @@
       "heading": "Agenda Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 1800,
+      "line": 1839,
       "content": "Configure the agenda view and TODO tracking.",
       "path": [],
       "commands": [],
@@ -89029,7 +89066,7 @@
       "heading": "Settings Overview",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 1804,
+      "line": 1843,
       "content": "CLOSED: [2026-10-22 Thu 10:11] The agenda is now a *view over the Scimax database*. Indexing scope (what files exist in the database, and therefore what's eligible for the agenda) is controlled by =scimax.db.*= settings. Apart from =scimax.agenda.updateChangedFiles=, the =scimax.agenda.*= settings below are display-only. | Setting                          | Type    | Default                           | Description                            | |----------------------------------+---------+-------",
       "path": [
         "Agenda Settings"
@@ -89067,7 +89104,7 @@
       "heading": "Detailed Configuration",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 1841,
+      "line": 1880,
       "content": "",
       "path": [
         "Agenda Settings"
@@ -89083,7 +89120,7 @@
       "heading": "scimax.agenda.updateChangedFiles",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1843,
+      "line": 1882,
       "content": "CLOSED: [2026-10-03 Sat 09:02] - *Type*: boolean - *Default*: `true' - *Description*: Before showing the agenda, the TODO list or the agenda tree, re-index org files that changed on disk since they were indexed (for example, edits Dropbox synced from another machine), and drop files that were deleted. Checking stats every indexed org file in parallel, which takes well under a second even for tens of thousands of files; only the changed files are re-indexed. Checks within five seconds of each oth",
       "path": [
         "Agenda Settings",
@@ -89120,7 +89157,7 @@
       "heading": "scimax.agenda.exclude",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1864,
+      "line": 1903,
       "content": "- *Type*: array of strings - *Default*: =[\"**/node_modules/**\", \"**/.git/**\", \"**/archive/**\"]= - *Description*: Patterns or paths to *hide* from the agenda view. Files matching these stay in the database (search still finds them); they just don't show up in day/week/month views. Supports both glob patterns (containing =*=) and absolute paths. To *not index* a file at all, use =scimax.db.exclude= instead. *Example*: #+begin_src json { \"scimax.agenda.exclude\": [ \"**/node_modules/**\", \"**/.git/**\"",
       "path": [
         "Agenda Settings",
@@ -89158,7 +89195,7 @@
       "heading": "scimax.agenda.defaultSpan",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1887,
+      "line": 1926,
       "content": "- *Type*: number - *Default*: `7' - *Description*: Default number of days to show in agenda view *Example*: #+begin_src json { \"scimax.agenda.defaultSpan\": 14 } #+end_src",
       "path": [
         "Agenda Settings",
@@ -89187,7 +89224,7 @@
       "heading": "scimax.agenda.showDone",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1900,
+      "line": 1939,
       "content": "- *Type*: boolean - *Default*: `false' - *Description*: Show completed (DONE) items in agenda view *Example*: #+begin_src json { \"scimax.agenda.showDone\": true } #+end_src",
       "path": [
         "Agenda Settings",
@@ -89220,7 +89257,7 @@
       "heading": "scimax.agenda.showHabits",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1913,
+      "line": 1952,
       "content": "- *Type*: boolean - *Default*: `true' - *Description*: Show items tagged with `:HABIT:' *Example*: #+begin_src json { \"scimax.agenda.showHabits\": false } #+end_src",
       "path": [
         "Agenda Settings",
@@ -89251,7 +89288,7 @@
       "heading": "scimax.agenda.todoStates",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1926,
+      "line": 1965,
       "content": "- *Type*: array of strings - *Default*: `[\"TODO\", \"NEXT\", \"WAITING\"]' - *Description*: Active TODO states to show in TODO list *Example*: #+begin_src json { \"scimax.agenda.todoStates\": [ \"TODO\", \"NEXT\", \"IN-PROGRESS\", \"WAITING\", \"SOMEDAY\" ] } #+end_src",
       "path": [
         "Agenda Settings",
@@ -89286,7 +89323,7 @@
       "heading": "scimax.agenda.doneStates",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1945,
+      "line": 1984,
       "content": "CLOSED: [2026-10-02 Fri 06:59] - *Type*: array of strings - *Default*: `[\"DONE\", \"CANCELLED\", \"CANCELED\"]' - *Description*: Completed TODO states. These add to the done keywords each file declares after =|= in its own =#+TODO:= line, which always count as done. *Example*: #+begin_src json { \"scimax.agenda.doneStates\": [ \"DONE\", \"CANCELLED\", \"DEFERRED\", \"ARCHIVED\" ] } #+end_src",
       "path": [
         "Agenda Settings",
@@ -89323,7 +89360,7 @@
       "heading": "scimax.agenda.customCommands",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1965,
+      "line": 2004,
       "content": "- *Type*: array of command objects - *Default*: =[]= - *Description*: Custom agenda commands, after =org-agenda-custom-commands=. Each has a =key=, a =description=, and either a single block (=type= and =match=) or a list of =blocks=. A command with neither is a prefix key. Run them from the agenda menu (=C-c a c=) or with =scimax.agenda.custom=. See [[file:13-agenda.org::*Custom Agenda Commands][Custom Agenda Commands]] for block types, match strings, skip conditions, sorting and export. *Examp",
       "path": [
         "Agenda Settings",
@@ -89363,7 +89400,7 @@
       "heading": "scimax.agenda.stuckProjects",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 1995,
+      "line": 2034,
       "content": "- *Type*: object - *Default*: ={ \"match\": \"LEVEL=2\", \"todoStates\": [\"TODO\", \"NEXT\", \"NEXTACTION\"], \"tags\": [] }= - *Description*: Defines projects for =stuck= blocks, after =org-stuck-projects=. Headings matching =match= are projects. A project is not stuck if a descendant is in one of =todoStates=, has one of =tags=, or has a title matching =regexp=. *Example*: #+begin_src json { \"scimax.agenda.stuckProjects\": { \"match\": \"+project\", \"todoStates\": [\"NEXT\"], \"tags\": [\"active\"] } } #+end_src",
       "path": [
         "Agenda Settings",
@@ -89400,7 +89437,7 @@
       "heading": "Image Overlay Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2015,
+      "line": 2054,
       "content": "Configure inline image thumbnails in org-mode files.",
       "path": [],
       "commands": [],
@@ -89419,7 +89456,7 @@
       "heading": "Settings Overview",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2019,
+      "line": 2058,
       "content": "| Setting                                      | Type    | Default  | Description                        | |----------------------------------------------+---------+----------+------------------------------------| | scimax.imageOverlays.enabled                 | boolean | true     | Enable inline image thumbnails     | | scimax.imageOverlays.maxWidth                | number  | 96       | Maximum thumbnail width in pixels  | | scimax.imageOverlays.maxHeight               | number  | 96       | Ma",
       "path": [
         "Image Overlay Settings"
@@ -89455,7 +89492,7 @@
       "heading": "Detailed Configuration",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2033,
+      "line": 2072,
       "content": "",
       "path": [
         "Image Overlay Settings"
@@ -89471,7 +89508,7 @@
       "heading": "scimax.imageOverlays.enabled",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2035,
+      "line": 2074,
       "content": "- *Type*: boolean - *Default*: `true' - *Description*: Enable inline image thumbnails in org-mode files *Example*: #+begin_src json { \"scimax.imageOverlays.enabled\": true } #+end_src",
       "path": [
         "Image Overlay Settings",
@@ -89502,7 +89539,7 @@
       "heading": "scimax.imageOverlays.maxWidth",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2048,
+      "line": 2087,
       "content": "- *Type*: number - *Default*: `96' - *Description*: Maximum width in pixels for thumbnail icons *Example*: #+begin_src json { \"scimax.imageOverlays.maxWidth\": 128 } #+end_src",
       "path": [
         "Image Overlay Settings",
@@ -89533,7 +89570,7 @@
       "heading": "scimax.imageOverlays.maxHeight",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2061,
+      "line": 2100,
       "content": "- *Type*: number - *Default*: `96' - *Description*: Maximum height in pixels for thumbnail icons *Example*: #+begin_src json { \"scimax.imageOverlays.maxHeight\": 128 } #+end_src",
       "path": [
         "Image Overlay Settings",
@@ -89564,7 +89601,7 @@
       "heading": "scimax.imageOverlays.renderMode",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2074,
+      "line": 2113,
       "content": "- *Type*: string (enum) - *Default*: `\"gutter\"' - *Options*: `\"gutter\"', `\"after\"', `\"both\"', `\"hover-only\"' - *Description*: Where to display image thumbnails - `gutter': In the line margin (gutter) - `after': Inline emoji after the link - `both': Both locations - `hover-only': No decorations, hover tooltip only *Example*: #+begin_src json { \"scimax.imageOverlays.renderMode\": \"both\" } #+end_src",
       "path": [
         "Image Overlay Settings",
@@ -89601,7 +89638,7 @@
       "heading": "scimax.imageOverlays.onlyWhenCursorNotInLink",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2092,
+      "line": 2131,
       "content": "- *Type*: boolean - *Default*: `true' - *Description*: Hide overlay when cursor is inside the image link (prevents interference with editing) *Example*: #+begin_src json { \"scimax.imageOverlays.onlyWhenCursorNotInLink\": true } #+end_src",
       "path": [
         "Image Overlay Settings",
@@ -89636,7 +89673,7 @@
       "heading": "scimax.imageOverlays.excludePatterns",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2105,
+      "line": 2144,
       "content": "- *Type*: array of strings - *Default*: `[ ]' - *Description*: Regex patterns for image paths to exclude from overlays *Example*: #+begin_src json { \"scimax.imageOverlays.excludePatterns\": [ \".*\\\\.ico$\", \".*thumbnail.*\" ] } #+end_src",
       "path": [
         "Image Overlay Settings",
@@ -89670,7 +89707,7 @@
       "heading": "scimax.imageOverlays.maxOverlaysPerDocument",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2121,
+      "line": 2160,
       "content": "- *Type*: number - *Default*: `200' - *Description*: Maximum number of image overlays to display per document (prevents performance issues) *Example*: #+begin_src json { \"scimax.imageOverlays.maxOverlaysPerDocument\": 500 } #+end_src",
       "path": [
         "Image Overlay Settings",
@@ -89706,7 +89743,7 @@
       "heading": "scimax.imageOverlays.showDimensions",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2134,
+      "line": 2173,
       "content": "- *Type*: boolean - *Default*: `true' - *Description*: Show image dimensions in the after-content decoration *Example*: #+begin_src json { \"scimax.imageOverlays.showDimensions\": false } #+end_src",
       "path": [
         "Image Overlay Settings",
@@ -89738,7 +89775,7 @@
       "heading": "scimax.imageOverlays.cacheEnabled",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2147,
+      "line": 2186,
       "content": "- *Type*: boolean - *Default*: `true' - *Description*: Cache generated thumbnails for faster loading *Example*: #+begin_src json { \"scimax.imageOverlays.cacheEnabled\": true } #+end_src",
       "path": [
         "Image Overlay Settings",
@@ -89769,7 +89806,7 @@
       "heading": "Capture Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2160,
+      "line": 2199,
       "content": "Configure the org-capture system for quick note-taking.",
       "path": [],
       "commands": [],
@@ -89788,7 +89825,7 @@
       "heading": "Settings Overview",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2164,
+      "line": 2203,
       "content": "| Setting                          | Type    | Default | Description                                  | |----------------------------------+---------+---------+----------------------------------------------| | scimax.capture.templates         | array   | [ ]     | Capture templates                            | | scimax.capture.defaultFile       | string  | \"\"      | Default capture file                         | | scimax.capture.defaultDirectory  | string  | \"\"      | Base directory for relative",
       "path": [
         "Capture Settings"
@@ -89820,7 +89857,7 @@
       "heading": "Detailed Configuration",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2175,
+      "line": 2214,
       "content": "",
       "path": [
         "Capture Settings"
@@ -89836,7 +89873,7 @@
       "heading": "scimax.capture.templates",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2177,
+      "line": 2216,
       "content": "- *Type*: array of objects - *Default*: `[ ]' - *Description*: Capture templates for quick note-taking. Each template has: - `key': Single character shortcut - `name': Template name - `type': entry, item, or table-line - `file': Target file - `headline': Optional target headline - `datetree': Boolean, use datetree structure - `template': Template text with placeholders *Template placeholders*: - `%^{prompt}': Prompt for input - `%t': Current timestamp - `%T': Current timestamp with time - `%i': ",
       "path": [
         "Capture Settings",
@@ -89873,7 +89910,7 @@
       "heading": "scimax.capture.defaultFile",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2229,
+      "line": 2268,
       "content": "- *Type*: string - *Default*: `\"\"' (falls back to `{scimax.directory}/notes.org') - *Description*: Default file for captures when no target file is specified in template *Example*: #+begin_src json { \"scimax.capture.defaultFile\": \"~/Documents/inbox.org\" } #+end_src",
       "path": [
         "Capture Settings",
@@ -89907,7 +89944,7 @@
       "heading": "scimax.capture.defaultDirectory",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2242,
+      "line": 2281,
       "content": "- *Type*: string - *Default*: `\"\"' - *Description*: Base directory for resolving relative capture template file paths (supports `~'). If empty, relative paths resolve against the default capture file's directory. *Example*: #+begin_src json { \"scimax.capture.defaultDirectory\": \"~/org\" } #+end_src",
       "path": [
         "Capture Settings",
@@ -89944,7 +89981,7 @@
       "heading": "scimax.capture.showPreview",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2255,
+      "line": 2294,
       "content": "- *Type*: boolean - *Default*: `true' - *Description*: Show a preview of the expanded template before inserting the capture.",
       "path": [
         "Capture Settings",
@@ -89973,7 +90010,7 @@
       "heading": "scimax.capture.openAfterCapture",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2261,
+      "line": 2300,
       "content": "- *Type*: boolean - *Default*: `true' - *Description*: Open the target file and move the cursor to the insertion point after a capture.",
       "path": [
         "Capture Settings",
@@ -90003,7 +90040,7 @@
       "heading": "scimax.capture.datetreeFormat",
       "level": 3,
       "file": "26-configuration.org",
-      "line": 2267,
+      "line": 2306,
       "content": "- *Type*: string (enum) - *Default*: `\"day\"' - *Options*: `\"day\"', `\"week\"', `\"month\"' - *Description*: Granularity for =file+datetree= capture targets — controls the heading tree that captures are filed under. Missing headings are created automatically. - `day': =* 2024= > =** 2024-04 April= > =*** 2024-04-15 Monday= (entry at level 4) - `week': =* 2024= > =** 2024-W16= (ISO week; entry at level 3) - `month': =* 2024= > =** 2024-04 April= (entry at level 3) Week mode uses the ISO week-numbering",
       "path": [
         "Capture Settings",
@@ -90040,7 +90077,7 @@
       "heading": "Markdown Preview Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2289,
+      "line": 2328,
       "content": "| Setting                        | Type    | Default | Description                                            | |--------------------------------+---------+---------+--------------------------------------------------------| | scimax.markdown.myst.enabled   | boolean | true    | Render MyST directives and roles in the Markdown preview | Run ~Markdown: Refresh Preview~ after changing it. See [[file:45-myst-preview.org][MyST Markdown Preview]]. Related VS Code settings used by the Marp navigation (",
       "path": [],
       "commands": [
@@ -90074,7 +90111,7 @@
       "heading": "Markdown Export Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2302,
+      "line": 2341,
       "content": "| Setting                          | Type   | Default   | Description                                          | |----------------------------------+--------+-----------+------------------------------------------------------| | scimax.markdown.export.pdfEngine | string | \"xelatex\" | LaTeX engine Pandoc uses for Markdown → PDF          | | scimax.markdown.export.mainFont  | string | \"\"        | Body font for xelatex or lualatex (empty: see below) | ~xelatex~ (the default) and ~lualatex~ typeset U",
       "path": [],
       "commands": [
@@ -90109,7 +90146,7 @@
       "heading": "Marp Slide Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2326,
+      "line": 2365,
       "content": "| Setting                     | Type    | Default   | Description                                       | |-----------------------------+---------+-----------+---------------------------------------------------| | scimax.marp.themes          | array   | []        | Custom theme CSS files (~/* @theme name */~)      | | scimax.marp.enableHtml      | boolean | false     | Allow all raw HTML in slides                      | | scimax.marp.mathTypesetting | string  | \"mathjax\" | Math in thumbnails and",
       "path": [],
       "commands": [
@@ -90145,7 +90182,7 @@
       "heading": "Marp Export Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2340,
+      "line": 2379,
       "content": "| Setting                        | Type    | Default | Description                                                         | |--------------------------------+---------+---------+---------------------------------------------------------------------| | scimax.marp.cliPath            | string  | \"\"      | Marp CLI executable (empty: ~marp~ on the PATH, else ~npx~)         | | scimax.marp.browserPath        | string  | \"\"      | Browser Marp CLI renders with (empty: Marp finds one)               | ",
       "path": [],
       "commands": [
@@ -90178,7 +90215,7 @@
       "heading": "Org to Marp Export Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2357,
+      "line": 2396,
       "content": "Settings for exporting an org file to a Marp deck (=C-c C-e m s=). Keywords in the file (~#+MARP_THEME:~ and so on) override them. | Setting                                 | Type           | Default   | Description                                 | |-----------------------------------------+----------------+-----------+---------------------------------------------| | scimax.export.marp.theme                | string         | \"default\" | Theme of the deck                           | | scimax.exp",
       "path": [],
       "commands": [
@@ -90214,7 +90251,7 @@
       "heading": "Dired Settings",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2378,
+      "line": 2417,
       "content": "| Setting                    | Type    | Default | Description                                                              | |----------------------------+---------+---------+--------------------------------------------------------------------------| | scimax.dired.showGitStatus | boolean | true    | Git status column in a repository, and * e, * ?, * c, M marking by state | | scimax.dired.showHidden    | boolean | false   | Show dotfiles                                                          ",
       "path": [],
       "commands": [
@@ -90247,7 +90284,7 @@
       "heading": "Common Configurations",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2390,
+      "line": 2429,
       "content": "This section provides complete `settings.json' examples for different use cases.",
       "path": [],
       "commands": [],
@@ -90268,7 +90305,7 @@
       "heading": "Academic Writing Setup",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2394,
+      "line": 2433,
       "content": "Perfect for researchers, graduate students, and academic writers: #+begin_src json { // Journal for daily research log \"scimax.journal.directory\": \"~/research/journal\", \"scimax.journal.format\": \"org\", \"scimax.journal.autoTimestamp\": true, // References and bibliography \"scimax.ref.bibliographyFiles\": [ \"~/research/bibliography/main.bib\", \"~/research/bibliography/conferences.bib\" ], \"scimax.ref.pdfDirectory\": \"~/research/papers\", \"scimax.ref.notesDirectory\": \"~/research/notes\", \"scimax.ref.defaul",
       "path": [
         "Common Configurations"
@@ -90310,7 +90347,7 @@
       "heading": "Software Development Setup",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2461,
+      "line": 2500,
       "content": "Optimized for software developers and programmers: #+begin_src json { // Journal for development log \"scimax.journal.directory\": \"~/devlog\", \"scimax.journal.format\": \"markdown\", \"scimax.journal.template\": \"daily-standup\", // Code execution \"scimax.literate.pythonPath\": \"~/.pyenv/shims/python\", \"scimax.literate.jupyterPath\": \"~/.pyenv/shims/jupyter\", // Database - index project documentation \"scimax.db.include\": [ \"~/projects\", \"~/docs\" ], \"scimax.db.exclude\": [ \"**/node_modules/**\",",
       "path": [
         "Common Configurations"
@@ -90352,7 +90389,7 @@
       "heading": "Personal Notes & PKM Setup",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2531,
+      "line": 2570,
       "content": "For personal knowledge management and note-taking: #+begin_src json { // Journal \"scimax.journal.directory\": \"~/notes/journal\", \"scimax.journal.format\": \"org\", \"scimax.journal.weekStartsOn\": \"monday\", \"scimax.journal.autoTimestamp\": true, // Database with semantic search \"scimax.db.include\": [ \"~/notes\", \"~/books\", \"~/articles\" ], \"scimax.db.exclude\": [ \"**/archive/**\", \"**/temp/**\" ], \"scimax.db.autoIndex\": true, \"scimax.db.embeddingProvider\": \"ollama\", \"scimax.db.ollamaModel\": \"nomic-embed-tex",
       "path": [
         "Common Configurations"
@@ -90396,7 +90433,7 @@
       "heading": "Minimal Configuration",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2620,
+      "line": 2659,
       "content": "Bare-bones setup with just the essentials: #+begin_src json { \"scimax.journal.directory\": \"~/journal\", \"scimax.db.autoIndex\": false, \"scimax.agenda.include\": [\"~/notes\"] } #+end_src",
       "path": [
         "Common Configurations"
@@ -90425,7 +90462,7 @@
       "heading": "Troubleshooting",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2632,
+      "line": 2671,
       "content": "",
       "path": [],
       "commands": [],
@@ -90438,7 +90475,7 @@
       "heading": "Database Performance",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2634,
+      "line": 2673,
       "content": "If database indexing is slow or uses too much memory: #+begin_src json { \"scimax.db.autoIndex\": false, \"scimax.db.exclude\": [ \"**/node_modules/**\", \"**/.git/**\", \"**/dist/**\", \"**/build/**\", \"**/*.min.js\", \"**/archive/**\" ] } #+end_src Then manually trigger indexing with `C-S-P' → \"Scimax: Sync Files\"",
       "path": [
         "Troubleshooting"
@@ -90477,7 +90514,7 @@
       "heading": "Jupyter Kernels Not Found",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2654,
+      "line": 2693,
       "content": "Ensure Jupyter is in your PATH or specify the full path: #+begin_src json { \"scimax.literate.jupyterPath\": \"/usr/local/bin/jupyter\" } #+end_src Check available kernels with `C-S-P' → \"Scimax: Show Available Jupyter Kernels\"",
       "path": [
         "Troubleshooting"
@@ -90511,7 +90548,7 @@
       "heading": "LaTeX Preview Not Working",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2666,
+      "line": 2705,
       "content": "Ensure you have a LaTeX distribution installed (TeX Live, MiKTeX, etc.), then: #+begin_src json { \"scimax.latexPreview.enabled\": true, \"scimax.latexPreview.cacheEnabled\": false } #+end_src",
       "path": [
         "Troubleshooting"
@@ -90543,7 +90580,7 @@
       "heading": "Semantic Search Not Working",
       "level": 2,
       "file": "26-configuration.org",
-      "line": 2677,
+      "line": 2716,
       "content": "Ensure the Ollama server is running and the embedding model is pulled: #+begin_src bash curl http://localhost:11434/api/version #+end_src",
       "path": [
         "Troubleshooting"
@@ -90572,7 +90609,7 @@
       "heading": "Related Documentation",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2684,
+      "line": 2723,
       "content": "- [[file:01-getting-started.org][Getting Started Guide]] - [[file:07-source-blocks.org][Source Blocks Documentation]] - [[file:10-export.org][Export Documentation]] - [[file:24-keybindings.org][Keybindings Reference]] - [[file:37-dired.org][Dired]]",
       "path": [],
       "commands": [],
@@ -90600,7 +90637,7 @@
       "heading": "Navigation",
       "level": 1,
       "file": "26-configuration.org",
-      "line": 2692,
+      "line": 2731,
       "content": "- Previous: [[file:25-commands.org][Commands]] - Index: [[file:00-index.org][Documentation Index]] - Next: [[file:27-org-api.org][Org API]]",
       "path": [],
       "commands": [],
@@ -114134,7 +114171,7 @@
       "level": 2,
       "file": "48-crucible.org",
       "line": 175,
-      "content": "| Command                                | Description                                | |----------------------------------------+--------------------------------------------| | [[cmd:scimax.crucible.search]]             | Search a crucible                          | | [[cmd:scimax.crucible.searchAll]]          | Search all registered crucibles            | | [[cmd:scimax.crucible.backlinks]]          | Articles that link to the current article  | | [[cmd:scimax.crucible.related]]            | A",
+      "content": "| Command                                    | Description                                | |--------------------------------------------+--------------------------------------------| | [[cmd:scimax.crucible.search]]             | Search a crucible                          | | [[cmd:scimax.crucible.searchAll]]          | Search all registered crucibles            | | [[cmd:scimax.crucible.backlinks]]          | Articles that link to the current article  | | [[cmd:scimax.crucible.related]]       ",
       "path": [
         "Crucible Knowledge Bases"
       ],
@@ -114149,7 +114186,7 @@
         "commands",
         "command",
         "description",
-        "------------------------------------------------------------------------------------",
+        "----------------------------------------------------------------------------------------",
         "cmd",
         "search",
         "crucible",

@@ -1,5 +1,7 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
+import * as fs from 'fs';
+import { collectDocumentLabels, type LabelInfo } from './labels';
 import { ReferenceManager } from './referenceManager';
 import { BibEntry, formatCitation, formatCitationLink, formatAuthors, entryToBibTeX, OrgCitationSyntax } from './bibtexParser';
 import { showFuzzyQuickPick, type FuzzyQuickPickItem } from '../utils/fuzzyQuickPick';
@@ -877,7 +879,7 @@ export function registerReferenceCommands(
             const labels = await collectLabels(editor.document);
 
             if (labels.length === 0) {
-                vscode.window.showInformationMessage('No labels found. Define labels with label:name, \\label{name}, #+NAME:, or :CUSTOM_ID:');
+                vscode.window.showInformationMessage('No labels in this document or the files it includes. Define labels with label:name, \\label{name}, #+NAME:, or :CUSTOM_ID:');
                 return;
             }
 
@@ -1219,108 +1221,22 @@ async function searchCrossRefWorks(query: string, rows: number = 20): Promise<Cr
     });
 }
 
-interface LabelInfo {
-    name: string;
-    type: string;
-    file: string;
-    line: number;
-    context?: string;
-}
-
 /**
- * Collect all labels from document and workspace
+ * The labels a ref link in `currentDoc` can point to: those in the document
+ * and the files it includes (see labels.ts). Included files are read from an
+ * open editor when there is one, else from disk; they are not opened as
+ * documents, which would run every extension's open handlers on each.
  */
 async function collectLabels(currentDoc: vscode.TextDocument): Promise<LabelInfo[]> {
-    const labels: LabelInfo[] = [];
-    const seenLabels = new Set<string>();
-
-    // Patterns to find labels
-    const patterns = [
-        { regex: /label:([^\s<>[\](){}:,]+)/g, type: 'org-ref label' },
-        { regex: /\\label\{([^}]+)\}/g, type: 'LaTeX label' },
-        { regex: /^[ \t]*#\+NAME:\s*(.+?)\s*$/gm, type: 'Named element' },
-        { regex: /^[ \t]*#\+LABEL:\s*(.+?)\s*$/gm, type: 'Figure/Table label' },
-        { regex: /:CUSTOM_ID:\s*(.+?)\s*$/gm, type: 'Heading ID' }
-    ];
-
-    // Helper to extract labels from text
-    const extractLabels = (text: string, filePath: string, lines: string[]) => {
-        for (const { regex, type } of patterns) {
-            let match;
-            // Reset regex
-            regex.lastIndex = 0;
-            while ((match = regex.exec(text)) !== null) {
-                const name = match[1].trim();
-                if (name && !seenLabels.has(name)) {
-                    seenLabels.add(name);
-
-                    // Find line number and context
-                    const beforeMatch = text.substring(0, match.index);
-                    const lineNum = beforeMatch.split('\n').length - 1;
-
-                    // Get context (nearby heading or caption)
-                    let context = '';
-                    if (type === 'Heading ID') {
-                        // Look for heading above
-                        for (let i = lineNum - 1; i >= 0 && i >= lineNum - 5; i--) {
-                            const headingMatch = lines[i]?.match(/^(\*+)\s+(.+)/);
-                            if (headingMatch) {
-                                context = headingMatch[2].replace(/\s*:\w+:\s*$/, '').trim();
-                                break;
-                            }
-                        }
-                    } else {
-                        // Look for caption nearby
-                        const nearbyText = lines.slice(Math.max(0, lineNum - 3), lineNum + 3).join('\n');
-                        const captionMatch = nearbyText.match(/#\+CAPTION:\s*(.+)/i) ||
-                                           nearbyText.match(/\\caption\{([^}]+)\}/);
-                        if (captionMatch) {
-                            context = captionMatch[1].slice(0, 50);
-                        }
-                    }
-
-                    labels.push({
-                        name,
-                        type,
-                        file: filePath,
-                        line: lineNum,
-                        context
-                    });
-                }
-            }
-        }
+    const open = new Map(vscode.workspace.textDocuments
+        .filter(d => d.uri.scheme === 'file')
+        .map(d => [d.uri.fsPath, d] as const));
+    const read = (file: string): string | undefined => {
+        const doc = open.get(file);
+        if (doc) return doc.getText();
+        try { return fs.readFileSync(file, 'utf-8'); } catch { return undefined; }
     };
-
-    // Search current document
-    const currentText = currentDoc.getText();
-    const currentLines = currentText.split('\n');
-    extractLabels(currentText, currentDoc.uri.fsPath, currentLines);
-
-    // Search workspace files
-    const workspaceFolders = vscode.workspace.workspaceFolders;
-    if (workspaceFolders) {
-        const files = await vscode.workspace.findFiles(
-            '**/*.{org,tex,md}',
-            '**/node_modules/**',
-            100
-        );
-
-        for (const file of files) {
-            if (file.fsPath === currentDoc.uri.fsPath) continue;
-
-            try {
-                const doc = await vscode.workspace.openTextDocument(file);
-                const text = doc.getText();
-                const lines = text.split('\n');
-                extractLabels(text, file.fsPath, lines);
-            } catch {
-                // Ignore errors reading files
-            }
-        }
-    }
-
-    // Sort by name
-    return labels.sort((a, b) => a.name.localeCompare(b.name));
+    return collectDocumentLabels(currentDoc.uri.fsPath, currentDoc.getText(), read);
 }
 
 /**

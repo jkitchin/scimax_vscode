@@ -655,16 +655,21 @@ Beyond citations, Scimax supports cross-references to figures, tables, equations
 | nameref | nameref:methods | Name/title of section                    |
 | autoref | autoref:tbl-1   | Auto-formatted (Figure 1, Table 2, etc.) |
 
-** Insert Cross-Reference
+** 👀 Insert Cross-Reference
 
-| Key   | Command                           |
-|-------+-----------------------------------|
-| C-S-] | Insert ref (scimax.ref.insertRef) |
+| Key       | Command                           |
+|-----------+-----------------------------------|
+| C-u C-c ] | Insert ref (scimax.ref.insertRef) |
 
 1. Run scimax.ref.insertRef
-2. Select label from workspace
+2. Select a label from this document
 3. Choose reference type (ref, eqref, pageref, etc.)
 4. Reference inserted at cursor
+
+The labels come from the current file and the files it includes
+(=#+INCLUDE:= in org, =\input= and =\include= in LaTeX, recursively), as
+org-ref does. A ref link only resolves within the document being exported, so
+labels in other files of the workspace are not offered.
 
 ** Label Definitions
 
