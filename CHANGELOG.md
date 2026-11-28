@@ -41,6 +41,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Org colours follow the colour theme. Scimax no longer sets default
+  `editor.semanticTokenColorCustomizations` and `editor.tokenColorCustomizations`,
+  which act like user settings and overrode every theme (its dark per-level
+  heading colours were hard to read on dark themes). Headings, tags,
+  timestamps and hashtags now take the theme's colours.
+- TODO keywords stay red, done keywords green, citations sea green, links
+  blue, cross-references maroon and labels purple on any theme, drawn in new
+  theme colours (`scimax.todoForeground`, `scimax.doneForeground`,
+  `scimax.citationForeground`, `scimax.linkForeground`, `scimax.refForeground`,
+  `scimax.labelForeground`) with light, dark and high-contrast defaults that a
+  theme or `workbench.colorCustomizations` can change.
+  `scimax.highlighting.keywordColors` turns them off.
+- Plain `ref:`/`label:` links and `#+NAME:` names are now semantic tokens
+  (`orgRef`, `orgLabel`), and a URL no longer includes a full stop or comma
+  that ends the sentence.
+
 - `scimax task` reads tasks with the editor's project parser, and covers every
   indexed project by default (`--local` for the current folder, `--file` for
   one file). `task who` is now the team's workload across projects. Inherited
@@ -58,6 +74,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- *Insert cross-reference* (`C-u C-c ]`, `scimax.ref.insertRef`) was slow
+  in a large workspace: it opened up to 100 workspace files as documents to
+  look for labels. It now offers the labels of the current document and the
+  files it includes (`#+INCLUDE:`, `\input`, `\include`), read directly, as
+  org-ref does; a ref link can only point inside its own document.
+- Dependency diagnostics wait a moment before checking a newly opened file, so
+  a command that opens many files no longer runs a workspace-wide cycle check
+  for each one.
 - The Leuven theme's heading levels are told apart as in Emacs Leuven: level 1
   to 3 heading lines get Emacs Leuven's background tints (`#F0F0F0`,
   `#E5F4FB`, `#EFFFEF`), levels 4 to 6 none, and level 6 is italic. Before,

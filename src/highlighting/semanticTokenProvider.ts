@@ -24,7 +24,9 @@ const tokenTypes = [
     // Used by the Markdown task highlighting (src/org/hashtagProvider.ts);
     // org gets these colours from its grammar.
     'orgPriority',
-    'orgPlanning'
+    'orgPlanning',
+    'orgRef',
+    'orgLabel'
 ];
 
 // Define token modifiers - must match package.json semanticTokenModifiers
@@ -39,12 +41,22 @@ export const semanticTokensLegend = new vscode.SemanticTokensLegend(
     tokenModifiers
 );
 
-interface TokenMatch {
+export interface TokenMatch {
     line: number;
     startChar: number;
     length: number;
     tokenType: number;
     tokenModifiers: number;
+}
+
+const REF_LINK = /^(ref|eqref|pageref|nameref|autoref|cref|Cref):/;
+
+/** The token type of a bracket link's target: a citation, cross-reference, label, or other link. */
+export function linkType(target: string): 'orgCitation' | 'orgRef' | 'orgLabel' | 'orgLink' {
+    if (/^cite[a-zA-Z]*:/.test(target)) return 'orgCitation';
+    if (REF_LINK.test(target)) return 'orgRef';
+    if (/^label:/.test(target)) return 'orgLabel';
+    return 'orgLink';
 }
 
 function escapeRegex(s: string): string {
@@ -88,6 +100,17 @@ export class OrgSemanticTokenProvider implements vscode.DocumentSemanticTokensPr
         token: vscode.CancellationToken
     ): vscode.SemanticTokens {
         const tokensBuilder = new vscode.SemanticTokensBuilder(semanticTokensLegend);
+        for (const t of this.collectTokens(document, token)) {
+            tokensBuilder.push(t.line, t.startChar, t.length, t.tokenType, t.tokenModifiers);
+        }
+        return tokensBuilder.build();
+    }
+
+    /**
+     * The document's tokens, sorted by position. Shared with the keyword
+     * colour decorations (keywordColors.ts), so both see the same ranges.
+     */
+    collectTokens(document: vscode.TextDocument, token?: vscode.CancellationToken): TokenMatch[] {
         const tokens: TokenMatch[] = [];
 
         const text = document.getText();
@@ -102,7 +125,7 @@ export class OrgSemanticTokenProvider implements vscode.DocumentSemanticTokensPr
         const headingRegex = buildHeadingRegex(workflow);
 
         for (let lineNum = 0; lineNum < lines.length; lineNum++) {
-            if (token.isCancellationRequested) {
+            if (token?.isCancellationRequested) {
                 break;
             }
 
@@ -139,13 +162,7 @@ export class OrgSemanticTokenProvider implements vscode.DocumentSemanticTokensPr
             }
             return a.startChar - b.startChar;
         });
-
-        // Push tokens to builder
-        for (const t of tokens) {
-            tokensBuilder.push(t.line, t.startChar, t.length, t.tokenType, t.tokenModifiers);
-        }
-
-        return tokensBuilder.build();
+        return tokens;
     }
 
     private findLinks(line: string, lineNum: number, tokens: TokenMatch[]): void {
@@ -153,16 +170,42 @@ export class OrgSemanticTokenProvider implements vscode.DocumentSemanticTokensPr
         const bracketLinkRegex = /\[\[([^\]]+)\](?:\[([^\]]+)\])?\]/g;
         let match;
 
+        const bracketSpans: Array<[number, number]> = [];
         while ((match = bracketLinkRegex.exec(line)) !== null) {
-            // Check if this is a citation link (cite:, citep:, citet:, etc.)
-            const target = match[1];
-            const isCitation = /^cite[a-zA-Z]*:/.test(target);
-
+            // A citation, cross-reference or label link gets its own type.
+            const type = linkType(match[1]);
+            bracketSpans.push([match.index, match.index + match[0].length]);
             tokens.push({
                 line: lineNum,
                 startChar: match.index,
                 length: match[0].length,
-                tokenType: tokenTypes.indexOf(isCitation ? 'orgCitation' : 'orgLink'),
+                tokenType: tokenTypes.indexOf(type),
+                tokenModifiers: 0
+            });
+        }
+        const inBracketLink = (at: number) => bracketSpans.some(([a, b]) => at >= a && at < b);
+
+        // Plain cross-references and labels: ref:fig-1, eqref:eq-2, label:fig-1
+        const plainRefRegex = /(?<![\w])(ref|eqref|pageref|nameref|autoref|cref|Cref|label):([^\s<>[\](){}]+?)(?=[\s.,;:!?)]|$)/g;
+        while ((match = plainRefRegex.exec(line)) !== null) {
+            if (inBracketLink(match.index)) continue;
+            tokens.push({
+                line: lineNum,
+                startChar: match.index,
+                length: match[0].length,
+                tokenType: tokenTypes.indexOf(match[1] === 'label' ? 'orgLabel' : 'orgRef'),
+                tokenModifiers: 0
+            });
+        }
+
+        // The name in #+NAME: is a label too.
+        const name = line.match(/^(\s*#\+NAME:\s*)(\S.*?)\s*$/i);
+        if (name) {
+            tokens.push({
+                line: lineNum,
+                startChar: name[1].length,
+                length: name[2].length,
+                tokenType: tokenTypes.indexOf('orgLabel'),
                 tokenModifiers: 0
             });
         }
@@ -170,10 +213,13 @@ export class OrgSemanticTokenProvider implements vscode.DocumentSemanticTokensPr
         // Plain URLs
         const urlRegex = /(?<![\\w])https?:\/\/[^\s<>[\](){}]+/g;
         while ((match = urlRegex.exec(line)) !== null) {
+            if (inBracketLink(match.index)) continue;
+            // Punctuation ending a sentence is not part of the URL.
+            const url = match[0].replace(/[.,;:!?]+$/, '');
             tokens.push({
                 line: lineNum,
                 startChar: match.index,
-                length: match[0].length,
+                length: url.length,
                 tokenType: tokenTypes.indexOf('orgLink'),
                 tokenModifiers: 0
             });
@@ -330,6 +376,11 @@ export class OrgSemanticTokenProvider implements vscode.DocumentSemanticTokensPr
             }
         }
     }
+}
+
+/** The index of a token type in the legend, for matching TokenMatch.tokenType. */
+export function tokenTypeIndex(type: string): number {
+    return tokenTypes.indexOf(type);
 }
 
 export function registerSemanticTokenProvider(context: vscode.ExtensionContext): void {
