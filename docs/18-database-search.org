@@ -1034,8 +1034,9 @@ In org and Markdown files a hashtag is drawn in blue and works like a link:
 - *Show Hashtag Occurrences* ([[cmd:scimax.hashtag.show]]) does the same from
   the command palette for the hashtag at the cursor, or asks for one.
 
-The colour is the =entity.name.tag.hashtag.org= scope (default =#4682B4=);
-change it with =editor.tokenColorCustomizations=.
+The colour comes from your theme (the =orgHashtag= semantic token, and the
+=entity.name.tag.hashtag.org= scope); change it with
+=editor.semanticTokenColorCustomizations=.
 
 *** Completing and Inserting Hashtags
 

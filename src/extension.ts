@@ -33,6 +33,7 @@ import { NotebookTreeProvider } from './notebook/notebookTreeProvider';
 import { OrgLinkProvider, MarkdownHeadingLinkProvider, registerOrgLinkCommands } from './org/orgLinkProvider';
 import { registerBuiltinFollowHandlers } from './adapters/linkFollowAdapter';
 import { registerSemanticTokenProvider } from './highlighting/semanticTokenProvider';
+import { registerKeywordColors } from './highlighting/keywordColors';
 import { registerHashtagProvider } from './org/hashtagProvider';
 import { registerFoldingProvider } from './highlighting/foldingProvider';
 import { registerBlockDecorations } from './highlighting/blockDecorations';
@@ -661,6 +662,7 @@ async function activateScimax(context: vscode.ExtensionContext) {
 
     // Register Semantic Token Provider for org-mode
     activationStep('registerSemanticTokenProvider', () => registerSemanticTokenProvider(context));
+    activationStep('registerKeywordColors', () => registerKeywordColors(context));
     activationStep('registerHashtagProvider', () => registerHashtagProvider(context));
 
     // Register Folding Provider for org-mode

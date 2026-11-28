@@ -132,7 +132,9 @@ export function registerDependencyDiagnostics(context: vscode.ExtensionContext):
         vscode.workspace.onDidChangeTextDocument(e => {
             if (vscode.window.activeTextEditor?.document === e.document) scheduleRefresh(e.document);
         }),
-        vscode.workspace.onDidOpenTextDocument(doc => void refresh(doc)),
+        // Debounced too: a command that opens many files at once (or a file's
+        // first keystrokes) must not wait for a workspace-wide cycle check each.
+        vscode.workspace.onDidOpenTextDocument(doc => scheduleRefresh(doc)),
         vscode.workspace.onDidSaveTextDocument(doc => void refresh(doc, true)),
         vscode.workspace.onDidCloseTextDocument(doc => {
             collection.delete(doc.uri);

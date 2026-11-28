@@ -697,6 +697,66 @@
           "light": "#00000006",
           "highContrast": "#FFFFFF08"
         }
+      },
+      {
+        "id": "scimax.todoForeground",
+        "description": "Colour of not-done TODO keywords (TODO, NEXT, WAIT, ...) in org headings",
+        "defaults": {
+          "dark": "#FF6B6B",
+          "light": "#D32F2F",
+          "highContrast": "#FF8080",
+          "highContrastLight": "#B71C1C"
+        }
+      },
+      {
+        "id": "scimax.doneForeground",
+        "description": "Colour of done TODO keywords (DONE, CANCELLED, ...) in org headings",
+        "defaults": {
+          "dark": "#4CAF50",
+          "light": "#2E7D32",
+          "highContrast": "#7CFC7C",
+          "highContrastLight": "#1B5E20"
+        }
+      },
+      {
+        "id": "scimax.citationForeground",
+        "description": "Colour of citation links (cite:key) in org files",
+        "defaults": {
+          "dark": "#3CB371",
+          "light": "#2E8B57",
+          "highContrast": "#66E0A0",
+          "highContrastLight": "#1E6B40"
+        }
+      },
+      {
+        "id": "scimax.linkForeground",
+        "description": "Colour of links (bracket links, plain URLs and <...> links) in org files",
+        "defaults": {
+          "dark": "#6495ED",
+          "light": "#1565C0",
+          "highContrast": "#8AB4FF",
+          "highContrastLight": "#0D47A1"
+        }
+      },
+      {
+        "id": "scimax.refForeground",
+        "description": "Colour of cross-reference links (ref:, eqref:, cref:, ...) in org files",
+        "defaults": {
+          "dark": "#D9707F",
+          "light": "#800000",
+          "highContrast": "#FF9AA8",
+          "highContrastLight": "#6A0000"
+        }
+      },
+      {
+        "id": "scimax.labelForeground",
+        "description": "Colour of labels (label: links and #+NAME: names) in org files",
+        "defaults": {
+          "dark": "#C792EA",
+          "light": "#7B1FA2",
+          "highContrast": "#E0B0FF",
+          "highContrastLight": "#5E1380"
+        }
       }
     ],
     "snippets": [
@@ -780,6 +840,16 @@
         "id": "orgPlanning",
         "superType": "keyword",
         "description": "SCHEDULED, DEADLINE or CLOSED in a Markdown task planning line"
+      },
+      {
+        "id": "orgRef",
+        "superType": "string",
+        "description": "Org-mode cross-reference link (ref:, eqref:, pageref:, nameref:, autoref:, cref:, Cref:)"
+      },
+      {
+        "id": "orgLabel",
+        "superType": "variable",
+        "description": "Org-mode label: a label: link, or the name in #+NAME:"
       }
     ],
     "semanticTokenModifiers": [
@@ -861,6 +931,12 @@
           "orgLink": [
             "markup.underline.link.org"
           ],
+          "orgRef": [
+            "markup.underline.link.ref.org"
+          ],
+          "orgLabel": [
+            "entity.name.label.org"
+          ],
           "orgCitation": [
             "entity.other.citation.org"
           ],
@@ -907,119 +983,6 @@
       }
     ],
     "configurationDefaults": {
-      "editor.tokenColorCustomizations": {
-        "textMateRules": [
-          {
-            "scope": "entity.name.tag.hashtag.org",
-            "settings": {
-              "foreground": "#4682B4"
-            }
-          },
-          {
-            "scope": [
-              "entity.other.citation.org",
-              "entity.other.citation.bracket.org",
-              "entity.other.citation.at.org",
-              "variable.other.citation.key.org"
-            ],
-            "settings": {
-              "foreground": "#2E8B57"
-            }
-          },
-          {
-            "scope": [
-              "markup.underline.link.org",
-              "markup.underline.link.angle.org",
-              "markup.underline.link.plain.org",
-              "markup.underline.link.file.org",
-              "markup.underline.link.doi.org",
-              "markup.underline.link.bibliography.org",
-              "markup.underline.link.bibliographystyle.org",
-              "markup.underline.link.elisp.org",
-              "markup.underline.link.shell.org",
-              "markup.underline.link.info.org",
-              "markup.underline.link.mailto.org",
-              "markup.underline.link.generic.org",
-              "string.other.link.title.org",
-              "string.other.link.description.org"
-            ],
-            "settings": {
-              "foreground": "#6495ED"
-            }
-          },
-          {
-            "scope": [
-              "markup.underline.link.ref.org",
-              "keyword.other.ref.org",
-              "variable.other.label.org"
-            ],
-            "settings": {
-              "foreground": "#DA70D6"
-            }
-          },
-          {
-            "scope": [
-              "entity.name.label.org",
-              "entity.name.tag.label.org"
-            ],
-            "settings": {
-              "foreground": "#DDA0DD"
-            }
-          },
-          {
-            "scope": [
-              "keyword.other.todo.org"
-            ],
-            "settings": {
-              "foreground": "#FF6B6B",
-              "fontStyle": "bold"
-            }
-          },
-          {
-            "scope": [
-              "keyword.other.done.org"
-            ],
-            "settings": {
-              "foreground": "#4CAF50",
-              "fontStyle": "bold"
-            }
-          }
-        ]
-      },
-      "editor.semanticTokenColorCustomizations": {
-        "rules": {
-          "orgCitation": "#2E8B57",
-          "orgLink": "#6495ED",
-          "orgTodo": {
-            "foreground": "#FF6B6B",
-            "bold": true
-          },
-          "orgDone": {
-            "foreground": "#4CAF50",
-            "bold": true
-          },
-          "orgHeading1": {
-            "foreground": "#3C3C3C",
-            "bold": true
-          },
-          "orgHeading2": {
-            "foreground": "#123555",
-            "bold": true
-          },
-          "orgHeading3": {
-            "foreground": "#005522"
-          },
-          "orgHeading4": {
-            "foreground": "#EA6300"
-          },
-          "orgHeading5": {
-            "foreground": "#E3258D"
-          },
-          "orgHeading6": {
-            "foreground": "#0077CC"
-          }
-        }
-      },
       "[org]": {
         "editor.wordWrap": "on",
         "editor.tabCompletion": "onlySnippets",
@@ -7771,6 +7734,11 @@
           "type": "boolean",
           "default": true,
           "description": "Show a tinted whole-line background behind each org heading, fading at deeper levels. Per-level colors are configured via the scimax.heading1Background ... scimax.heading6Background theme colors."
+        },
+        "scimax.highlighting.keywordColors": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Colour TODO and done keywords, citations, links, cross-references and labels in org files with scimax's colours: the `scimax.todoForeground`, `scimax.doneForeground`, `scimax.citationForeground`, `scimax.linkForeground`, `scimax.refForeground` and `scimax.labelForeground` theme colours, which a theme or `workbench.colorCustomizations` can change. Turn off to use the colour theme's own."
         },
         "scimax.journal.directory": {
           "type": "string",

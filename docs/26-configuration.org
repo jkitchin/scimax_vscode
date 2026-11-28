@@ -1629,16 +1629,16 @@ Configure the Hydra menu system for quick command access.
 }
 #+end_src
 
-* ✅ Highlighting Settings
-CLOSED: [2026-07-02 Thu 08:04]
+* 👀 Highlighting Settings
 
 Configure the visual decoration of org headings and source blocks.
 
 ** Settings Overview
 
-| Setting                                   | Type    | Default | Description                                                |
-|-------------------------------------------+---------+---------+------------------------------------------------------------|
-| scimax.highlighting.headingBackgroundBars | boolean | true    | Tinted whole-line background behind each org heading       |
+| Setting                                   | Type    | Default | Description                                                           |
+|-------------------------------------------+---------+---------+-----------------------------------------------------------------------|
+| scimax.highlighting.headingBackgroundBars | boolean | true    | Tinted whole-line background behind each org heading                  |
+| scimax.highlighting.keywordColors         | boolean | true    | Scimax's colours for TODO keywords, citations, links, refs and labels |
 
 ** Detailed Configuration
 
@@ -1671,6 +1671,45 @@ match your theme:
 The matching foreground colors for each heading level are exposed as the
 =orgHeading1= ... =orgHeading6= semantic token types and can be themed via
 =editor.semanticTokenColorCustomizations=.
+
+*** ⚠️ scimax.highlighting.keywordColors
+
+- *Type*: boolean
+- *Default*: =true=
+- *Description*: Colour these with scimax's own colours, on any colour
+  theme. Turn it off to use the theme's colours for them too.
+
+| Theme colour                | Colours                                           | Default   |
+|-----------------------------+---------------------------------------------------+-----------|
+| =scimax.todoForeground=     | TODO keywords (not-done states), bold             | red       |
+| =scimax.doneForeground=     | done keywords (DONE, CANCELLED, ...), bold        | green     |
+| =scimax.citationForeground= | citations (=cite:key=, =[[citep:key]]=, ...)          | sea green |
+| =scimax.linkForeground=     | other links: =[[...]]=, plain URLs, =<...>=           | blue      |
+| =scimax.refForeground=      | cross-references (=ref:=, =eqref:=, =cref:=, ...) | maroon    |
+| =scimax.labelForeground=    | labels (=label:= links, the name in =#+NAME:=)    | purple    |
+
+The colours are theme colours with light, dark and high-contrast defaults, so
+a theme can set them, and so can you:
+
+#+begin_src json
+{
+  "workbench.colorCustomizations": {
+    "scimax.todoForeground": "#e06c75",
+    "scimax.doneForeground": "#98c379",
+    "scimax.citationForeground": "#56b6c2",
+    "scimax.linkForeground": "#61afef"
+  }
+}
+#+end_src
+
+Everything else in an org file (headings, tags, timestamps, hashtags)
+takes its colours from the colour theme: scimax's semantic token types map to
+the TextMate scopes themes already colour (=orgHeading1= to
+=markup.heading.1.org=, for example). Scimax no longer sets default token
+colours through =editor.semanticTokenColorCustomizations= or
+=editor.tokenColorCustomizations=, since those act like your own settings and
+override every theme. The Leuven theme that comes with scimax sets per-level
+heading colours of its own.
 
 * Jump Navigation Settings
 
