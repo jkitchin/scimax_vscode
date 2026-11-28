@@ -58,6 +58,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The Leuven theme's heading levels are told apart as in Emacs Leuven: level 1
+  to 3 heading lines get Emacs Leuven's background tints (`#F0F0F0`,
+  `#E5F4FB`, `#EFFFEF`), levels 4 to 6 none, and level 6 is italic. Before,
+  levels 1 to 3 differed from body text only by being bold.
 - Gantt SVG, PNG and PDF exports no longer draw two month labels over each
   other when a chart starts at the end of a month.
 
