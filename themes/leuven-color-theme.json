@@ -3,6 +3,12 @@
   "name": "Leuven",
   "type": "light",
   "colors": {
+    "scimax.heading1Background": "#F0F0F0",
+    "scimax.heading2Background": "#E5F4FB",
+    "scimax.heading3Background": "#EFFFEF",
+    "scimax.heading4Background": "#00000000",
+    "scimax.heading5Background": "#00000000",
+    "scimax.heading6Background": "#00000000",
     "editor.background": "#FFFFFF",
     "editor.foreground": "#333333",
     "editorCursor.foreground": "#000000",
@@ -402,7 +408,7 @@
       ],
       "settings": {
         "foreground": "#0077CC",
-        "fontStyle": "bold"
+        "fontStyle": "bold italic"
       }
     },
     {
@@ -693,6 +699,6 @@
     "orgHeading3": { "foreground": "#005522", "bold": true },
     "orgHeading4": { "foreground": "#EA6300", "bold": true },
     "orgHeading5": { "foreground": "#E3258D", "bold": true },
-    "orgHeading6": { "foreground": "#0077CC", "bold": true }
+    "orgHeading6": { "foreground": "#0077CC", "bold": true, "italic": true }
   }
 }
