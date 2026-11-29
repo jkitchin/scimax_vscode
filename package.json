@@ -124,6 +124,16 @@
         "label": "Leuven",
         "uiTheme": "vs",
         "path": "./themes/leuven-color-theme.json"
+      },
+      {
+        "label": "Modus Operandi",
+        "uiTheme": "vs",
+        "path": "./themes/modus-operandi-color-theme.json"
+      },
+      {
+        "label": "Modus Vivendi",
+        "uiTheme": "vs-dark",
+        "path": "./themes/modus-vivendi-color-theme.json"
       }
     ],
     "customEditors": [
