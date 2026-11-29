@@ -1007,6 +1007,26 @@
           "orgDone": {
             "foreground": "#4CAF50",
             "bold": true
+          },
+          "orgHeading1": {
+            "foreground": "#3C3C3C",
+            "bold": true
+          },
+          "orgHeading2": {
+            "foreground": "#123555",
+            "bold": true
+          },
+          "orgHeading3": {
+            "foreground": "#005522"
+          },
+          "orgHeading4": {
+            "foreground": "#EA6300"
+          },
+          "orgHeading5": {
+            "foreground": "#E3258D"
+          },
+          "orgHeading6": {
+            "foreground": "#0077CC"
           }
         }
       },
