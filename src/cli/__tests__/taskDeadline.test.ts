@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { applyDeadlineMove, downstreamOf, parseTasks, planDeadlineMove, resolveDeadlineSpec, resolveTasks } from '../commands/task';
+import { applyDeadlineMove, deadlineOperands, downstreamOf, parseTasks, planDeadlineMove, resolveDeadlineSpec, resolveTasks } from '../commands/task';
 
 // a -> b -> c (c waits on b, b on a); d waits on c but is done; e waits on d
 // and has dates; f waits on a with no dates; g is unrelated. Steps chain by
@@ -111,5 +111,35 @@ describe('scimax task deadline', () => {
     it('task show: downstream includes tasks reached through others', () => {
         const ds = downstreamOf(load(), 'a');
         expect(ds.map(d => [d.task.id, d.via])).toEqual([['b', 'a'], ['f', 'a'], ['c', 'b'], ['e', 'd']]);
+    });
+});
+
+describe('deadlineOperands', () => {
+    const isId = (x: string) => x === 'a' || x === 'b';
+    const ops = (operands: string[], flags: Record<string, string | boolean>) => {
+        const f = { ...flags };
+        return { ops: deadlineOperands(operands, f, isId), flags: f };
+    };
+
+    it('leaves operands alone when the flag took no value', () => {
+        expect(ops(['a', '+3d'], { shift: true })).toEqual({ ops: ['a', '+3d'], flags: { shift: true } });
+    });
+
+    it('puts a date the flag took after the id', () => {
+        expect(ops(['a'], { shift: '2026-12-15' }).ops).toEqual(['a', '2026-12-15']);
+    });
+
+    it('keeps a two-word date in order', () => {
+        expect(ops(['a', 'monday'], { shift: 'next' }).ops).toEqual(['a', 'next', 'monday']);
+    });
+
+    it('puts an id the flag took first', () => {
+        const r = ops(['2026-12-15'], { 'no-shift': 'b' });
+        expect(r.ops).toEqual(['b', '2026-12-15']);
+        expect(r.flags['no-shift']).toBe(true);
+    });
+
+    it('puts an id first ahead of a two-word date', () => {
+        expect(ops(['next', 'monday'], { shift: 'a' }).ops).toEqual(['a', 'next', 'monday']);
     });
 });

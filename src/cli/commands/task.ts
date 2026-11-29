@@ -674,6 +674,28 @@ export function applyDeadlineMove(
     return out;
 }
 
+/**
+ * The operands of `task deadline`, with any word that `--shift` or
+ * `--no-shift` took as its value (`--shift 2026-12-15`, `--shift next monday`,
+ * `--shift a +3d`) put back where it was typed: first when it is a task id,
+ * otherwise as the first word of the date. Those flags are set to true.
+ */
+export function deadlineOperands(
+    operands: string[],
+    flags: Record<string, string | boolean>,
+    isTaskId: (id: string) => boolean
+): string[] {
+    const ops = [...operands];
+    for (const flag of ['shift', 'no-shift']) {
+        const v = flags[flag];
+        if (typeof v !== 'string') continue;
+        flags[flag] = true;
+        if (ops.length === 0 || (isTaskId(v) && !isTaskId(ops[0]))) ops.unshift(v);
+        else ops.splice(1, 0, v);
+    }
+    return ops;
+}
+
 async function taskDeadline(db: ScimaxDbCore, scope: TaskScope, id: string, spec: string, args: ParsedArgs, json: boolean): Promise<void> {
     const t = scope.byId.get(id);
     if (!t) {
@@ -1010,12 +1032,7 @@ export async function taskCommand(config: CliConfig, args: ParsedArgs): Promise<
                 break;
             }
             case 'deadline': {
-                // `--shift <date>` makes the date the flag's value; take it back.
-                const ops = [...operands];
-                for (const flag of ['shift', 'no-shift']) {
-                    const v = args.flags[flag];
-                    if (typeof v === 'string') { ops.push(v); args.flags[flag] = true; }
-                }
+                const ops = deadlineOperands(operands, args.flags, id => scope.byId.has(id));
                 if (!ops[0] || !ops[1]) {
                     console.error('Usage: scimax task deadline <id> <date> [--shift | --shift-only a,b | --no-shift]');
                     process.exitCode = 1;
