@@ -120,6 +120,23 @@ Lead with the answer, then the reasoning:
    it does not regenerate `project-table` / `gantt` dynamic blocks. Those refresh
    when the user next runs `C-c C-c` on the block in VS Code.
 
+## Moving a deadline
+
+In VS Code, moving a task's deadline (`C-c C-d`, the `d` speed command,
+Shift+arrows on the `DEADLINE` date, *Set Deadline...* or dragging a bar in the
+project view) offers to move the unfinished, dated tasks that wait on it
+(through `:DEPENDS:` and `:ORDERED:`, across the project's files) by the same
+number of days. Editing the date in the file yourself does **not** do this, and
+the CLI has no deadline command. So when the user asks you to move a deadline:
+
+1. Run `scimax task show <id>` to see what it unblocks.
+2. Tell the user which dependents have `SCHEDULED`/`DEADLINE` dates, and ask
+   whether to move them by the same days (or suggest doing it with `C-c C-d`
+   in VS Code, which lists them to check off).
+3. If they agree, shift each one's `SCHEDULED` and `DEADLINE` by the same
+   number of days, keeping times, repeaters and warning periods. Skip done and
+   undated tasks; an undated task already follows its dependencies.
+
 ## Capacity and the team view
 
 `scimax task who` sums open effort per person; it does not compare it with

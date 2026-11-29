@@ -81,6 +81,10 @@ these to the user; they are usually mistakes in the files.
 `:CAPACITY:` and time away, see "Capacity and the team view" in the reference
 and point the user to **Scimax: Team View (Workload)** in VS Code.
 
+**Moving a deadline does not move dependents by itself** when you edit the
+file. Ask whether to shift the tasks that wait on it; see "Moving a deadline"
+in the reference.
+
 ## Display Conventions
 
 List tasks as a numbered list with clickable links whose URI uses the absolute path:
