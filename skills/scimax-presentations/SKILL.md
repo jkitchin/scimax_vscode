@@ -4,16 +4,18 @@ description: >-
   Makes slide decks two ways: org-mode to Beamer PDF with the scimax CLI, and
   Marp Markdown decks built with `scimax marp build` into one self-contained HTML file
   with presenter tools (pen, highlighter, laser pointer, spotlight, sticky
-  notes, save-with-annotations) and live, editable Python cells run by Pyodide.
+  notes, talk timer, zoom, captions, recording, save-with-annotations) and live,
+  editable Python cells run by Pyodide that read the deck's data files. Exports
+  org files to Marp too, with video, YouTube and countdowns.
   Also makes conference posters as one-slide Marp decks.
   Use when the user wants to make, convert, build, present or fix a
   presentation, slides, a slide deck, lecture slides, a talk or a poster, or mentions
-  Beamer, Marp, marp-present, scimax marp build, annotating slides, a laser pointer, or live
-  Python in slides.
+  Beamer, Marp, marp-present, scimax marp build, annotating slides, a laser pointer, a talk
+  timer, recording a talk, video in slides, or live Python in slides.
 license: MIT
 compatibility: Beamer needs the scimax CLI and a LaTeX install; Marp decks need the scimax CLI and marp-cli (or npx). Never uses Emacs.
 metadata:
-  version: "0.16.1"
+  version: "0.17.0"
   author: John Kitchin
 allowed-tools: Bash(scimax:*) Bash(marp:*) Bash(npx:*) Bash(which:*) Read Glob Grep Write
 ---
@@ -57,12 +59,14 @@ org-mode operation either. If the CLI cannot do what is needed, tell the user an
   you talk: pen and highlighter, laser pointer, hold-to-spotlight, Markdown sticky notes and a
   right-click menu. `s` saves an annotated standalone copy, and Cmd+P prints with annotations.
   ```` ```python run ```` blocks become editable, runnable Python cells (Pyodide), warmed up in the
-  background when the deck opens.
+  background when the deck opens. Cells can read data files next to the deck, call `display()`
+  and `input()`; `presenter: offline` puts Python in the file so they run without a network.
 
 - **org → Marp** (`scimax marp build talk.org`): the org file is exported to `talk.md` next to
   it (as `C-c C-e m s` does in VS Code, with `#+INCLUDE` expanded and the
   `scimax.export.marp.*` settings), then built. Each build replaces `talk.md`, so edit the org
-  file, not the deck.
+  file, not the deck. `#+MARP_*` keywords, `:MARP_CLASS:` properties, `:run t` on source blocks
+  and movie/YouTube links are in the reference's "Writing slides in org".
 
 Default to Marp + `scimax marp build` for lectures and talks shown from a browser (from an org
 source too), and to Beamer when the output must be a LaTeX-quality PDF. If `scimax marp` is not available, build with plain

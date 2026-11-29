@@ -50,6 +50,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Excalidraw extension needed), New Drawing, status badges and `nb:` links;
   *scimax* says when to use crucible's own skill, which crucible views
   scimax has in VS Code, and to run `crucible sync` after editing articles.
+- *scimax-presentations* skill: the current slideshow keys (annotate, erasers,
+  timer, countdowns, blank, zoom, go to, in-place editing, captions,
+  recording), data files and `python-files:`, `display()`, `input()`,
+  offline Python, video, sound and YouTube, and the org-to-Marp keywords and
+  properties.
 - Org colours follow the colour theme. Scimax no longer sets default
   `editor.semanticTokenColorCustomizations` and `editor.tokenColorCustomizations`,
   which act like user settings and overrode every theme (its dark per-level
