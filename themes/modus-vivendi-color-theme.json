@@ -13,7 +13,7 @@
     "editor.wordHighlightStrongBackground": "#1640B0",
     "editor.findMatchBackground": "#7A6100",
     "editor.findMatchHighlightBackground": "#2266AE",
-    "editorLineNumber.foreground": "#989898",
+    "editorLineNumber.foreground": "#9B9B9B",
     "editorLineNumber.activeForeground": "#FFFFFF",
     "editorGutter.background": "#004444",
     "editorIndentGuide.background1": "#535353",
@@ -46,7 +46,7 @@
     "tab.activeBackground": "#333333",
     "tab.activeForeground": "#FFFFFF",
     "tab.inactiveBackground": "#313131",
-    "tab.inactiveForeground": "#989898",
+    "tab.inactiveForeground": "#9B9B9B",
     "tab.border": "#545454",
     "tab.activeBorderTop": "#00BCFF",
 
@@ -54,7 +54,7 @@
     "panel.border": "#646464",
     "panelTitle.activeBorder": "#00BCFF",
     "panelTitle.activeForeground": "#FFFFFF",
-    "panelTitle.inactiveForeground": "#989898",
+    "panelTitle.inactiveForeground": "#9B9B9B",
 
     "terminal.background": "#333333",
     "terminal.foreground": "#FFFFFF",
@@ -62,7 +62,7 @@
     "input.background": "#333333",
     "input.border": "#646464",
     "input.foreground": "#FFFFFF",
-    "input.placeholderForeground": "#989898",
+    "input.placeholderForeground": "#9B9B9B",
     "inputOption.activeBorder": "#00BCFF",
 
     "dropdown.background": "#333333",
@@ -101,7 +101,7 @@
     "gitDecoration.modifiedResourceForeground": "#D0BC00",
     "gitDecoration.deletedResourceForeground": "#FF5F59",
     "gitDecoration.untrackedResourceForeground": "#44BC44",
-    "gitDecoration.ignoredResourceForeground": "#989898",
+    "gitDecoration.ignoredResourceForeground": "#9B9B9B",
     "gitDecoration.conflictingResourceForeground": "#FF6B55",
 
     "editorError.foreground": "#FF5F59",
@@ -120,7 +120,7 @@
     "peekViewTitle.background": "#333333",
 
     "breadcrumb.background": "#333333",
-    "breadcrumb.foreground": "#989898",
+    "breadcrumb.foreground": "#9B9B9B",
     "breadcrumb.focusForeground": "#FFFFFF",
     "breadcrumbPicker.background": "#0C0C0C",
 
@@ -182,7 +182,7 @@
       "name": "Comment",
       "scope": ["comment", "punctuation.definition.comment"],
       "settings": {
-        "foreground": "#989898",
+        "foreground": "#9B9B9B",
         "fontStyle": "italic"
       }
     },
@@ -318,7 +318,7 @@
       "name": "Deprecated",
       "scope": ["invalid.deprecated"],
       "settings": {
-        "foreground": "#989898",
+        "foreground": "#9B9B9B",
         "fontStyle": "strikethrough"
       }
     },
@@ -329,8 +329,7 @@
         "markup.heading.1",
         "entity.name.section.heading1",
         "entity.name.section.level1",
-        "markup.heading.1.org",
-        "entity.name.section.org"
+        "markup.heading.1.org"
       ],
       "settings": {
         "foreground": "#FFFFFF",
@@ -464,7 +463,7 @@
         "punctuation.definition.strikethrough.end.org"
       ],
       "settings": {
-        "foreground": "#989898",
+        "foreground": "#9B9B9B",
         "fontStyle": ""
       }
     },
@@ -486,8 +485,7 @@
         "markup.inline.raw",
         "markup.raw",
         "markup.fenced_code",
-        "markup.raw.inline",
-        "string.other.verbatim.org"
+        "markup.raw.inline"
       ],
       "settings": {
         "foreground": "#6AE4B9"
@@ -497,7 +495,7 @@
       "name": "Markup Quote",
       "scope": ["markup.quote"],
       "settings": {
-        "foreground": "#989898",
+        "foreground": "#9B9B9B",
         "fontStyle": "italic"
       }
     },
@@ -505,7 +503,7 @@
       "name": "Markup List",
       "scope": ["markup.list", "punctuation.definition.list"],
       "settings": {
-        "foreground": "#989898"
+        "foreground": "#9B9B9B"
       }
     },
     {
@@ -526,7 +524,7 @@
     },
     {
       "name": "Org Tags",
-      "scope": ["entity.name.tag.org", "meta.tag.org"],
+      "scope": ["entity.name.tag.org"],
       "settings": {
         "foreground": "#CAA6DF"
       }
@@ -535,12 +533,12 @@
       "name": "Org Properties",
       "scope": ["meta.property.org", "keyword.other.property.org"],
       "settings": {
-        "foreground": "#989898"
+        "foreground": "#9B9B9B"
       }
     },
     {
       "name": "Org Drawer",
-      "scope": ["meta.drawer.org", "keyword.other.drawer.org"],
+      "scope": ["meta.drawer.org", "keyword.control.drawer.begin.org", "keyword.control.drawer.end.org"],
       "settings": {
         "foreground": "#C6DAFF"
       }
@@ -549,7 +547,9 @@
       "name": "Org Date/Timestamp",
       "scope": [
         "constant.other.timestamp.org",
-        "string.other.timestamp.org"
+        "constant.other.timestamp.active.org",
+        "constant.other.timestamp.inactive.org",
+        "constant.other.timestamp.diary.org"
       ],
       "settings": {
         "foreground": "#00D3D0"
@@ -558,12 +558,25 @@
     {
       "name": "Org Block Delimiters",
       "scope": [
-        "meta.block.begin.org",
-        "meta.block.end.org",
-        "keyword.control.block.org"
+        "keyword.control.block.begin.org",
+        "keyword.control.block.begin.caution.org",
+        "keyword.control.block.begin.details.org",
+        "keyword.control.block.begin.important.org",
+        "keyword.control.block.begin.note.org",
+        "keyword.control.block.begin.sidebar.org",
+        "keyword.control.block.begin.tip.org",
+        "keyword.control.block.begin.warning.org",
+        "keyword.control.block.end.org",
+        "keyword.control.block.end.caution.org",
+        "keyword.control.block.end.details.org",
+        "keyword.control.block.end.important.org",
+        "keyword.control.block.end.note.org",
+        "keyword.control.block.end.sidebar.org",
+        "keyword.control.block.end.tip.org",
+        "keyword.control.block.end.warning.org"
       ],
       "settings": {
-        "foreground": "#989898"
+        "foreground": "#9B9B9B"
       }
     },
     {
@@ -683,7 +696,7 @@
     "enumMember": "#00BCFF",
     "namespace": "#6AE4B9",
     "keyword": "#B6A0FF",
-    "comment": "#989898",
+    "comment": "#9B9B9B",
     "string": "#79A8FF",
     "number": "#00BCFF",
     "regexp": "#00C06F",

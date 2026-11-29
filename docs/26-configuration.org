@@ -1708,8 +1708,13 @@ the TextMate scopes themes already colour (=orgHeading1= to
 =markup.heading.1.org=, for example). Scimax no longer sets default token
 colours through =editor.semanticTokenColorCustomizations= or
 =editor.tokenColorCustomizations=, since those act like your own settings and
-override every theme. The Leuven theme that comes with scimax sets per-level
-heading colours of its own.
+override every theme.
+
+Scimax comes with three colour themes that colour each org heading level and
+block type: *Leuven* (light), after Fabrice Niessen's Leuven theme for Emacs,
+and *Modus Operandi* (light) and *Modus Vivendi* (dark), after Protesilaos
+Stavrou's [[https://protesilaos.com/emacs/modus-themes][Modus themes]]. Choose
+one with /Preferences: Color Theme/.
 
 * Jump Navigation Settings
 

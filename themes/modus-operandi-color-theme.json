@@ -36,6 +36,7 @@
     "statusBar.background": "#C8C8C8",
     "statusBar.foreground": "#000000",
     "statusBar.debuggingBackground": "#A60000",
+    "statusBar.debuggingForeground": "#FFFFFF",
     "statusBar.noFolderBackground": "#E6E6E6",
 
     "titleBar.activeBackground": "#C8C8C8",
@@ -329,8 +330,7 @@
         "markup.heading.1",
         "entity.name.section.heading1",
         "entity.name.section.level1",
-        "markup.heading.1.org",
-        "entity.name.section.org"
+        "markup.heading.1.org"
       ],
       "settings": {
         "foreground": "#000000",
@@ -486,8 +486,7 @@
         "markup.inline.raw",
         "markup.raw",
         "markup.fenced_code",
-        "markup.raw.inline",
-        "string.other.verbatim.org"
+        "markup.raw.inline"
       ],
       "settings": {
         "foreground": "#005F5F"
@@ -526,7 +525,7 @@
     },
     {
       "name": "Org Tags",
-      "scope": ["entity.name.tag.org", "meta.tag.org"],
+      "scope": ["entity.name.tag.org"],
       "settings": {
         "foreground": "#7C318F"
       }
@@ -540,7 +539,7 @@
     },
     {
       "name": "Org Drawer",
-      "scope": ["meta.drawer.org", "keyword.other.drawer.org"],
+      "scope": ["meta.drawer.org", "keyword.control.drawer.begin.org", "keyword.control.drawer.end.org"],
       "settings": {
         "foreground": "#193668"
       }
@@ -549,7 +548,9 @@
       "name": "Org Date/Timestamp",
       "scope": [
         "constant.other.timestamp.org",
-        "string.other.timestamp.org"
+        "constant.other.timestamp.active.org",
+        "constant.other.timestamp.inactive.org",
+        "constant.other.timestamp.diary.org"
       ],
       "settings": {
         "foreground": "#005E8B"
@@ -558,9 +559,22 @@
     {
       "name": "Org Block Delimiters",
       "scope": [
-        "meta.block.begin.org",
-        "meta.block.end.org",
-        "keyword.control.block.org"
+        "keyword.control.block.begin.org",
+        "keyword.control.block.begin.caution.org",
+        "keyword.control.block.begin.details.org",
+        "keyword.control.block.begin.important.org",
+        "keyword.control.block.begin.note.org",
+        "keyword.control.block.begin.sidebar.org",
+        "keyword.control.block.begin.tip.org",
+        "keyword.control.block.begin.warning.org",
+        "keyword.control.block.end.org",
+        "keyword.control.block.end.caution.org",
+        "keyword.control.block.end.details.org",
+        "keyword.control.block.end.important.org",
+        "keyword.control.block.end.note.org",
+        "keyword.control.block.end.sidebar.org",
+        "keyword.control.block.end.tip.org",
+        "keyword.control.block.end.warning.org"
       ],
       "settings": {
         "foreground": "#595959"

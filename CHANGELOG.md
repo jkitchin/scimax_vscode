@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- *Modus Operandi* (light) and *Modus Vivendi* (dark) colour themes, after
+  Protesilaos Stavrou's Modus themes for Emacs (contributed by uliw, #115).
 - *Scimax: Team View (Workload)* (`scimax.team.view`): each person's planned
   hours, week by week, against their `:CAPACITY:`, across every project, with
   time away from "Away" subheadings. Click a person for their tasks by
@@ -74,6 +76,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Theme rules for org timestamps, block delimiters (`#+BEGIN_...`/`#+END_...`),
+  drawers, tags and verbatim text named scopes the org grammar never
+  produces, so in plain TextMate highlighting those kept generic colours. The
+  level-1 heading rule also matched every heading title, so with semantic
+  highlighting off all levels took level 1's colour. Fixed in Leuven, Modus
+  Operandi and Modus Vivendi, and a test now checks every theme's org scopes
+  against the grammar.
+- Modus Vivendi's dim text (comments, line numbers) reaches 4.5:1 contrast on
+  its background, and Modus Operandi's status bar text is readable while
+  debugging.
 - *Insert cross-reference* (`C-u C-c ]`, `scimax.ref.insertRef`) was slow
   in a large workspace: it opened up to 100 workspace files as documents to
   look for labels. It now offers the labels of the current document and the
