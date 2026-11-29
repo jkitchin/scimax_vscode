@@ -15,9 +15,9 @@ description: >-
 license: MIT
 compatibility: Requires the scimax CLI (installed with the scimax-vscode extension) on PATH. Never uses Emacs.
 metadata:
-  version: "0.14.3"
+  version: "0.17.0"
   author: John Kitchin
-allowed-tools: Bash(scimax:*) Bash(code --goto:*) Bash(sqlite3:*) Read Glob Grep Write
+allowed-tools: Bash(scimax:*) Bash(crucible:*) Bash(code --goto:*) Bash(sqlite3:*) Read Glob Grep Write
 ---
 
 # Scimax
@@ -27,7 +27,8 @@ You are an executive assistant and expert for the **scimax-vscode** extension. Y
 Related skills, installed alongside this one: **scimax-org** (org-mode syntax and citations),
 **scimax-projects** (task dependencies, `scimax task`, Gantt charts, assignees),
 **scimax-presentations** (Beamer and Marp slide decks) and **scimax-excalidraw**
-(Excalidraw diagrams whose shapes link to org headings).
+(Excalidraw diagrams whose shapes link to org headings). Crucible knowledge bases use
+crucible's own **crucible** skill; see [Crucible Knowledge Bases](#crucible-knowledge-bases).
 
 ## Tools: the scimax CLI only, never Emacs
 
@@ -170,6 +171,34 @@ Based on context, proactively suggest:
 Questions about dependencies, what is ready or blocked, who is overloaded, or the
 critical path are answered with `scimax task`, never with `scimax project` (a folder
 registry with no task semantics). Use the **scimax-projects** skill for these.
+
+## Crucible Knowledge Bases
+
+A crucible is an LLM-distilled org-mode wiki (concept, summary, comparison and method
+articles built from primary sources), managed by the separate `crucible` CLI and its own
+**crucible** skill. Do crucible work (ingest, distill, search the wiki, lint) with that
+skill and the `crucible` commands, run from the crucible's root; `scimax search` searches
+the scimax index of all the user's notes, not a crucible's database.
+
+Scimax adds VS Code views over a crucible. Point the user to them when they fit:
+
+| The user wants | In VS Code |
+|----------------|------------|
+| Browse concepts and articles | the *Crucible* panel in the Scimax sidebar |
+| See the knowledge graph, or around one article | **Scimax: Show Crucible Graph** |
+| Graph of a search's results | `M-o` in **Scimax: Search Crucible** / **Search All Crucibles** |
+| Back-links, related articles, derivation history | **Scimax: Crucible Back-links / Related / Derivation History** |
+| Add a paper or file as a source | **Scimax: Ingest File into Crucible** (asks for an optional DOI) |
+| Turn a source into articles | **Scimax: Distill Crucible Source with Claude Code** |
+| Ask the wiki a question | **Scimax: Ask Crucible with Claude Code** |
+| See lint issues | the Problems panel (**Scimax: Lint Crucible**) |
+
+The Distill and Ask commands open a Claude Code chat with a prompt naming the crucible and
+source; when you receive one, follow it (show a plan before writing articles; do not edit
+the wiki when answering a question). Scimax runs `crucible sync` when the user saves an
+article in VS Code, but not when you write files: **after you add or edit articles, run
+`crucible sync`** (then `crucible lint`) so the panel, graph, bibliography and Problems
+panel catch up.
 
 ## Learnings Loop
 

@@ -11,9 +11,9 @@ description: >-
   schematic, concept map, pipeline or workflow figure for their notes, mentions
   Excalidraw, or wants parts of a figure linked to org files, headings or other resources.
 license: MIT
-compatibility: Needs the scimax CLI (scimax-vscode extension). Clicking links in VS Code needs the Excalidraw editor extension (pomdtr.excalidraw-editor). Never uses Emacs.
+compatibility: Needs the scimax CLI (scimax-vscode extension), whose own drawing editor opens and links drawings in VS Code. Never uses Emacs.
 metadata:
-  version: "0.1.1"
+  version: "0.17.0"
   author: John Kitchin
 allowed-tools: Bash(scimax:*) Bash(rsvg-convert:*) Bash(mkdir:*) Read Glob Grep Write Edit
 ---
@@ -71,7 +71,12 @@ org-mode operation either. If the CLI cannot do what is needed, tell the user an
 
    Keep the link bare (no description) so HTML export inlines the drawing.
 7. Tell the user the file path, which parts link where, and that they can open it with
-   C-c C-o on the link (or click it) to edit it in Excalidraw.
+   C-c C-o or Enter on the link (or click it) to edit it in scimax's drawing editor.
+
+If the user only wants an empty drawing to sketch in themselves, point them to
+**Scimax: New Drawing** (`scimax.excalidraw.newDrawing`) in VS Code: it creates
+`diagrams/<heading>.excalidraw.svg`, inserts the link at the cursor and opens the canvas.
+Writing a link to a drawing that does not exist and following it does the same.
 
 ## Commands
 
@@ -96,14 +101,31 @@ edited without starting from its current scene.
 ## How links work
 
 `orgLink` becomes `vscode://jkitchin.scimax-vscode/org-link?link=<org link>` on the
-element. In the Excalidraw editor, clicking the link icon on a shape sends the URI to
-VS Code and scimax follows the org link from the drawing's folder (the first time, VS Code
-may ask to allow scimax to open the URI). In HTML export the same links point at the
-exported pages (`notes.org::*Results` → `notes.html#org-results`). Plain `link` values
-(`https://...`, `doi` URLs, relative file paths) are kept as they are.
+element. Drawings open in scimax's own Excalidraw editor, which follows these links
+directly: clicking a shape's link opens the heading beside the drawing. In the SVG markup
+each link also carries `from=<the drawing>`, so it still resolves when the SVG is opened
+outside VS Code (a browser, Quick Look); VS Code may then ask once to allow scimax to open
+the URI. In HTML export and the org preview the same links point at the exported pages
+(`notes.org::*Results` → `notes.html#org-results`). Plain `link` values (`https://...`,
+`doi` URLs, relative file paths) are kept as they are.
 
-In VS Code, `Scimax: Copy Heading Link for Excalidraw` copies a link to the heading at the
-cursor that the user can paste into a shape's link box (Ctrl/Cmd+K in Excalidraw).
+What the user gets in the editor, worth telling them when it helps:
+
+- A linked shape is outlined and badged with its heading's TODO state (orange open, green
+  done, red broken link), updated whenever an org file is saved. A diagram of tasks with
+  `id:` links therefore works as a live status board.
+- **🔗 Link to note** (`C-c C-l`, or *Link to note…* on the right-click menu) links the
+  selected shapes to a heading picked from the notes that link to the drawing, open org
+  files and the project; **＋ Linked box** (`C-c C-b`) adds a box linked to a heading. Both
+  give the heading an `:ID:` when it has none (`scimax.excalidraw.linkWithId`).
+- *Scimax: Add Heading to Drawing* adds a box for the heading at the cursor to a drawing;
+  *Scimax: Notebook Map (Excalidraw)* draws a whole notebook as linked boxes.
+- Drawings are indexed with the notes: `scimax search` finds text on shapes, and a heading
+  a shape links to lists the drawing among its back-links.
+
+`nb:` links (a heading in another notebook) work in the editor; `build` does not check
+them. Use `scimax excalidraw build` and edit files yourself rather than asking the user to
+click through these commands, unless they want to do it by hand.
 
 ## Rules
 

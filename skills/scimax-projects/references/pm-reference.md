@@ -9,7 +9,7 @@ tasks forward, through the `scimax task` command family.
 registry (`--add`, `--list`, `--scan`) that fuzzy-opens a directory in VS Code.
 Never use it to answer task questions. Use `scimax task`.
 
-A **task** is an org heading with an `:ID:` property:
+A **task** is an org heading with a TODO keyword and an `:ID:` property:
 
 ```org
 *** TODO XRD characterization
@@ -24,8 +24,8 @@ A **task** is an org heading with an `:ID:` property:
 | Property | Meaning |
 |---|---|
 | `ID` | Stable task id — the handle every command takes |
-| `ASSIGNEE` | Person handle |
-| `EFFORT` | `2d` or `4h`; other formats count as 0 |
+| `ASSIGNEE` | Person handle(s), space-separated; inherited by the subtree, and `@name` tags count too |
+| `EFFORT` | Any effort unit: `2d`, `4h`, `90m`, `0:30` |
 | `DEPENDS` | `id:a id:b` — must finish before this one |
 | `ORDERED: t` | On a *parent*: its children run top-to-bottom |
 
@@ -107,20 +107,43 @@ Lead with the answer, then the reasoning:
 
 1. **Index freshness.** Task files are read from disk, so edits count at once,
    but which files hold tasks comes from the index. A new project file needs
-   `scimax db sync` before it shows up.
+   `scimax db sync` before it shows up. `db scan` and `db sync` list the files
+   they left out of the index and why (too large, excluded, failed); check
+   that list when a project's tasks are missing.
 2. **Effort math.** `days` are 8-hour days in any effort unit (`2d`, `4h`,
    `90m`, `0:30`); a shared task is split between its assignees, and tasks
    without an effort count as 0. `scimax task who` reports an `unestimated`
    column — mention it rather than presenting a total as complete.
 3. **`ORDERED` covers direct children only.** Deeper descendants of an ORDERED
    parent are not chained.
-4. **Ids are resolved within one file.** Cross-file `:DEPENDS:` works in the
-   editor but not here.
-5. **No cycle detection.** A dependency cycle appears as mutually blocked tasks;
-   `task path` stops descending rather than looping.
-6. **`done` does not add a `CLOSED:` timestamp** or run org's logging hooks, and
+4. **`done` does not add a `CLOSED:` timestamp** or run org's logging hooks, and
    it does not regenerate `project-table` / `gantt` dynamic blocks. Those refresh
    when the user next runs `C-c C-c` on the block in VS Code.
+
+## Capacity and the team view
+
+`scimax task who` sums open effort per person; it does not compare it with
+anyone's capacity or spread it over weeks. For "who is overloaded *when*",
+point the user to **Scimax: Team View (Workload)** (`scimax.team.view`) in
+VS Code: each person's planned hours per week against their `:CAPACITY:`,
+across every project, with weeks away hatched. It reads:
+
+```org
+* Kwame Osei                                  :person:
+  :PROPERTIES:
+  :NICK: osei
+  :CAPACITY: 40h/week
+  :END:
+** Away
+   <2026-12-21 Mon>--<2027-01-01 Fri>
+```
+
+`:CAPACITY:` takes `32h/week`, `32h`, `4d/week`, `80%` (of 40 h), `0.5` or a
+plain number of hours. Time away is a subheading of the person titled `Away...`
+or tagged `:away:`, with a date or date range. Each task's effort is spread over
+the working days between its `SCHEDULED`/dependencies and its `DEADLINE`, as
+the Gantt chart lays it out. When the user asks to set a capacity or record
+time away, edit the person's heading in their people file this way.
 
 ## Escape hatch
 

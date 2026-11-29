@@ -43,6 +43,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Agent skills brought up to date: *scimax-projects* drops the stale
+  "ids resolve within one file" and "no cycle detection" limitations, reports
+  `scimax task` warnings, and covers `:CAPACITY:`, time away and the team
+  view; *scimax-excalidraw* describes scimax's own drawing editor (no
+  Excalidraw extension needed), New Drawing, status badges and `nb:` links;
+  *scimax* says when to use crucible's own skill, which crucible views
+  scimax has in VS Code, and to run `crucible sync` after editing articles.
 - Org colours follow the colour theme. Scimax no longer sets default
   `editor.semanticTokenColorCustomizations` and `editor.tokenColorCustomizations`,
   which act like user settings and overrode every theme (its dark per-level
