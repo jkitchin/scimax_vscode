@@ -954,7 +954,7 @@ This package almost achieves feature parity with Emacs Scimax. If there are feat
 | TypeScript files    | 647      |
 | Lines of TypeScript | ~248,000 |
 | Test files          | 236      |
-| Unit tests          | 4478     |
+| Unit tests          | 4523     |
 | Documentation files | 58       |
 | Commands            | 1660     |
 | Keybindings         | 539      |

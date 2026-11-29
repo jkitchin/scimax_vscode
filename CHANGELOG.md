@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `scimax task deadline <id> <date>` moves a task's deadline and, as `C-c C-d`
+  does in the editor, the unfinished tasks that wait on it (directly or
+  through others, across files) by the same days, keeping times, repeaters
+  and warnings. Without `--shift`, `--shift-only a,b` or `--no-shift` it lists
+  what would move and writes nothing. `scimax task show` now also lists the
+  tasks further downstream.
 - *Modus Operandi* (light) and *Modus Vivendi* (dark) colour themes, after
   Protesilaos Stavrou's Modus themes for Emacs (contributed by uliw, #115).
 - *Scimax: Team View (Workload)* (`scimax.team.view`): each person's planned

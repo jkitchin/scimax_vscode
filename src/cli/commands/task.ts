@@ -26,6 +26,15 @@ import type { ScimaxDbCore } from '../../database/scimaxDbCore';
 import { parseOrg } from '../../parser/orgParserUnified';
 import { org } from '../../parser/orgModify';
 import { extractProjectTasks, findCycles } from '../../parser/projectTasks';
+import {
+    addPlanningDate,
+    dayDelta,
+    dependentsToShift,
+    planningDate,
+    planningLines,
+    shiftPlanningLine,
+} from '../../parser/planningShift';
+import { parseLocalYmd, parseRelativeDate } from '../../utils/dateParser';
 import { loadSettings } from '../settings';
 import { vscodeLinkAt } from '../links';
 
@@ -474,12 +483,14 @@ function taskShow(scope: TaskScope, id: string, json: boolean): void {
         return;
     }
     const unblocks = tasks.filter(o => o.blockedBy.includes(id));
+    const downstream = downstreamOf(byId, id);
 
     if (json) {
         console.log(JSON.stringify({
             ...taskToJson(t),
             blocked_by_detail: t.blockedBy.map(b => byId.get(b) ? taskToJson(byId.get(b)!) : { id: b, missing: true }),
             unblocks: unblocks.map(taskToJson),
+            downstream: downstream.map(d => ({ ...taskToJson(d.task), via: d.via })),
         }, null, 2));
         return;
     }
@@ -511,6 +522,247 @@ function taskShow(scope: TaskScope, id: string, json: boolean): void {
             const note = remaining.length ? ` (still waits on ${remaining.join(', ')})` : ' (becomes ready)';
             console.log(`    - ${u.title}${note}`);
         }
+    }
+
+    const further = downstream.filter(d => d.via !== id);
+    if (further.length) {
+        console.log(`\n  Further downstream (${further.length}, waiting through other tasks):`);
+        for (const d of further) {
+            const dates = [d.task.scheduled ? `scheduled ${d.task.scheduled}` : '', d.task.deadline ? `deadline ${d.task.deadline}` : '']
+                .filter(Boolean).join(', ');
+            console.log(`    - ${d.task.title} (after ${d.via}${dates ? `; ${dates}` : ''})`);
+        }
+    }
+}
+
+/**
+ * Unfinished tasks that wait on `id`, directly or through other tasks, in
+ * dependency order, each with the id of the task it waits on that leads back.
+ */
+export function downstreamOf(byId: Map<string, Task>, id: string): Array<{ task: Task; via: string }> {
+    const all = [...byId.values()];
+    const result: Array<{ task: Task; via: string }> = [];
+    const seen = new Set<string>([id]);
+    const queue = [id];
+    while (queue.length) {
+        const cur = queue.shift()!;
+        for (const t of all) {
+            if (seen.has(t.id) || !t.dependsIds.includes(cur)) continue;
+            seen.add(t.id);
+            queue.push(t.id);
+            if (!t.done) result.push({ task: t, via: cur });
+        }
+    }
+    return result;
+}
+
+// ============================================================
+// Moving a deadline
+// ============================================================
+
+/** A task's date as a local Date, from the CLI's `YYYY-MM-DD Dow` form. */
+function taskDate(s: string | null): Date | undefined {
+    return s ? parseLocalYmd(s.slice(0, 10)) : undefined;
+}
+
+function shiftedDate(s: string | null, days: number): string | null {
+    const d = taskDate(s);
+    if (!d) return null;
+    return orgDate(new Date(d.getFullYear(), d.getMonth(), d.getDate() + days));
+}
+
+/**
+ * The new deadline for `spec`: `+3d`, `-1w`, `+2m`, `+1y` move the current
+ * deadline (or today, when there is none); anything else is a date
+ * expression (`2026-12-15`, `friday`, `next monday`, `tomorrow`).
+ */
+export function resolveDeadlineSpec(spec: string, current: Date | undefined, today: Date = new Date()): Date | null {
+    const rel = /^([+-])(\d+)([dwmy])$/i.exec(spec.trim());
+    if (rel) {
+        const n = Number(rel[2]) * (rel[1] === '-' ? -1 : 1);
+        const base = current ?? today;
+        const d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+        switch (rel[3].toLowerCase()) {
+            case 'd': d.setDate(d.getDate() + n); break;
+            case 'w': d.setDate(d.getDate() + 7 * n); break;
+            case 'm': d.setMonth(d.getMonth() + n); break;
+            case 'y': d.setFullYear(d.getFullYear() + n); break;
+        }
+        return d;
+    }
+    return parseRelativeDate(spec);
+}
+
+export interface DependentMove {
+    task: Task;
+    scheduledTo: string | null;
+    deadlineTo: string | null;
+}
+
+export interface DeadlinePlan {
+    task: Task;
+    to: Date;
+    /** Whole days the deadline moves; 0 when the task had no deadline. */
+    days: number;
+    /** The tasks the editor would offer to move with it, in dependency order. */
+    dependents: DependentMove[];
+}
+
+/**
+ * What moving `id`'s deadline to `to` would change: the same dependents the
+ * editor's deadline commands list (dependentsToShift), each moved by the same
+ * days. A task with no deadline before has nothing to measure from, so its
+ * dependents are not offered, as in the editor.
+ */
+export function planDeadlineMove(byId: Map<string, Task>, id: string, to: Date): DeadlinePlan | undefined {
+    const task = byId.get(id);
+    if (!task) return undefined;
+    const from = taskDate(task.deadline);
+    const days = from ? dayDelta(from, to) : 0;
+    if (!from || days === 0) return { task, to, days, dependents: [] };
+    const shiftable = [...byId.values()].map(t => ({
+        id: t.id,
+        dependsIds: t.dependsIds,
+        isDone: t.done,
+        scheduled: taskDate(t.scheduled),
+        deadline: taskDate(t.deadline),
+        task: t,
+    }));
+    const self = shiftable.find(x => x.task === task)!;
+    const dependents = dependentsToShift(self, shiftable).map(x => ({
+        task: x.task,
+        scheduledTo: shiftedDate(x.task.scheduled, days),
+        deadlineTo: shiftedDate(x.task.deadline, days),
+    }));
+    return { task, to, days, dependents };
+}
+
+/**
+ * Apply a deadline move to one file's lines: give the task on 1-based
+ * `taskLine` (if it is in this file) the deadline `to`, and move the planning
+ * lines of the 1-based heading lines `dependentLines` by `days`. Times,
+ * repeaters and warning periods are kept. Returns the new lines.
+ */
+export function applyDeadlineMove(
+    lines: string[],
+    days: number,
+    to: Date,
+    taskLine: number | undefined,
+    dependentLines: number[]
+): string[] {
+    const out = [...lines];
+    for (const line of dependentLines) {
+        for (const i of planningLines(out, line - 1)) out[i] = shiftPlanningLine(out[i], days);
+    }
+    if (taskLine !== undefined) {
+        const heading = taskLine - 1;
+        const existing = planningLines(out, heading).find(i => planningDate(out[i], 'DEADLINE'));
+        if (existing !== undefined) {
+            const from = planningDate(out[existing], 'DEADLINE')!;
+            out[existing] = shiftPlanningLine(out[existing], dayDelta(from, to), 'DEADLINE');
+        } else {
+            // Done last: inserting a line would move the lines below it.
+            const add = addPlanningDate(out, heading, 'DEADLINE', to);
+            if (add.insert) {
+                const stars = out[heading].match(/^\*+/)?.[0].length ?? 0;
+                out.splice(add.line, 0, ' '.repeat(stars + 1) + add.text);
+            } else {
+                out[add.line] = add.text;
+            }
+        }
+    }
+    return out;
+}
+
+async function taskDeadline(db: ScimaxDbCore, scope: TaskScope, id: string, spec: string, args: ParsedArgs, json: boolean): Promise<void> {
+    const t = scope.byId.get(id);
+    if (!t) {
+        console.error(`No task with id "${id}" in any indexed file`);
+        process.exitCode = 1;
+        return;
+    }
+    const to = resolveDeadlineSpec(spec, taskDate(t.deadline));
+    if (!to) {
+        console.error(`Not a date: "${spec}". Use 2026-12-15, +3d, -1w, friday, next monday, ...`);
+        process.exitCode = 1;
+        return;
+    }
+    const plan = planDeadlineMove(scope.byId, id, to)!;
+    const toText = orgDate(to)!;
+
+    // Which dependents move: all (--shift), some (--shift-only a,b) or none
+    // (--no-shift). With dependents and no choice, show the plan and write
+    // nothing, so the user chooses, as in the editor's checklist.
+    const only = typeof args.flags['shift-only'] === 'string'
+        ? new Set(String(args.flags['shift-only']).split(',').map(x => x.trim()).filter(Boolean))
+        : undefined;
+    const choice = args.flags['no-shift'] === true ? 'none'
+        : only ? 'some'
+            : args.flags.shift !== undefined ? 'all' : undefined;
+    if (only) {
+        const known = new Set(plan.dependents.map(d => d.task.id));
+        const unknown = [...only].filter(x => !known.has(x));
+        if (unknown.length) {
+            console.error(`Not among the tasks that would move: ${unknown.join(', ')}.`);
+            process.exitCode = 1;
+            return;
+        }
+    }
+    const apply = plan.dependents.length === 0 || choice !== undefined;
+    const moving = !apply || choice === 'none' ? [] : plan.dependents.filter(d => choice !== 'some' || only!.has(d.task.id));
+    const amount = `${Math.abs(plan.days)} day${Math.abs(plan.days) === 1 ? '' : 's'} ${plan.days > 0 ? 'later' : 'earlier'}`;
+
+    if (apply && (plan.days !== 0 || !t.deadline)) {
+        const byFile = new Map<string, { taskLine?: number; dependents: number[] }>();
+        const entry = (f: string) => {
+            if (!byFile.has(f)) byFile.set(f, { dependents: [] });
+            return byFile.get(f)!;
+        };
+        entry(t.filePath).taskLine = t.lineNumber;
+        for (const d of moving) entry(d.task.filePath).dependents.push(d.task.lineNumber);
+        for (const [file, e] of byFile) {
+            const lines = fs.readFileSync(file, 'utf-8').split('\n');
+            fs.writeFileSync(file, applyDeadlineMove(lines, plan.days, to, e.taskLine, e.dependents).join('\n'), 'utf-8');
+            await db.indexFile(file);
+        }
+    }
+
+    if (json) {
+        console.log(JSON.stringify({
+            id, title: t.title, from: t.deadline, to: toText, days: plan.days, applied: apply,
+            dependents: plan.dependents.map(d => ({
+                id: d.task.id, title: d.task.title, file_path: d.task.filePath, line_number: d.task.lineNumber,
+                scheduled: d.task.scheduled ? { from: d.task.scheduled, to: d.scheduledTo } : null,
+                deadline: d.task.deadline ? { from: d.task.deadline, to: d.deadlineTo } : null,
+                moved: moving.includes(d),
+            })),
+        }, null, 2));
+        return;
+    }
+
+    if (!apply) {
+        console.log(`Moving the deadline of "${t.title}" ${t.deadline} -> ${toText} (${amount})`);
+        console.log(`would also move ${plan.dependents.length === 1 ? '1 task that waits' : `${plan.dependents.length} tasks that wait`} on it:\n`);
+    } else if (!t.deadline) {
+        console.log(`DEADLINE set to ${toText}: ${t.title} (it had none, so no other task moves)`);
+    } else if (plan.days === 0) {
+        console.log(`"${t.title}" is already due ${t.deadline}; nothing changed.`);
+    } else {
+        console.log(`DEADLINE ${t.deadline} -> ${toText} (${amount}): ${t.title}`);
+        if (moving.length) console.log(`\nMoved ${moving.length === 1 ? '1 task that waits' : `${moving.length} tasks that wait`} on it by the same days:\n`);
+        else if (plan.dependents.length) console.log('\nThe tasks that wait on it were left alone.');
+    }
+    for (const d of apply ? moving : plan.dependents) {
+        const dates = [
+            d.task.scheduled ? `scheduled ${d.task.scheduled} -> ${d.scheduledTo}` : '',
+            d.task.deadline ? `deadline ${d.task.deadline} -> ${d.deadlineTo}` : '',
+        ].filter(Boolean).join(', ');
+        console.log(`  - ${d.task.id}: ${d.task.title}  (${dates})`);
+        console.log(`    ${vscodeLinkAt(d.task.filePath, d.task.lineNumber)}`);
+    }
+    if (!apply) {
+        console.log('\nNothing written. Run again with --shift to move them all, --shift-only id,id to move');
+        console.log('some, or --no-shift to move only this deadline.');
     }
 }
 
@@ -644,6 +896,7 @@ USAGE:
     scimax task path [file]              Critical path through remaining work
     scimax task done <id> [file]         Mark DONE (refuses if blocked; --force overrides)
     scimax task assign <id> <who> [file] Set :ASSIGNEE:
+    scimax task deadline <id> <date>     Move the DEADLINE, and the tasks that wait on it
     scimax task files                    List files containing tasks
 
 OPTIONS:
@@ -651,6 +904,9 @@ OPTIONS:
     --local          Only the task files under the current directory
     --json           Structured output
     --force          Allow 'done' on a blocked task
+    --shift          'deadline': also move every task that waits on it
+    --shift-only a,b 'deadline': also move only these of them
+    --no-shift       'deadline': move only this task's deadline
 
 NOTES:
     A task is a heading with an :ID: property. Blocking comes from :DEPENDS:
@@ -663,6 +919,15 @@ NOTES:
     folder), or name one file. Dependencies are always resolved against every
     indexed task, so a task waiting on another project is blocked only while
     that task is open. Assignees include inherited :ASSIGNEE: and @tags.
+
+    'deadline' takes 2026-12-15, friday, next monday, ... or +3d, -1w, +1m,
+    which move the current deadline. When other tasks wait on this one
+    (directly or through others) and have dates, it lists them with their new
+    dates and writes nothing until you pass --shift, --shift-only or
+    --no-shift, as the editor's C-c C-d asks. They move by the same days, so
+    the gaps between them stay; times, repeaters and warnings are kept. Done
+    and undated tasks are not moved, and a task that had no deadline moves
+    no other task.
 `);
 }
 
@@ -742,6 +1007,21 @@ export async function taskCommand(config: CliConfig, args: ParsedArgs): Promise<
                     break;
                 }
                 await taskAssign(db, scope, operands[0], operands[1], json);
+                break;
+            }
+            case 'deadline': {
+                // `--shift <date>` makes the date the flag's value; take it back.
+                const ops = [...operands];
+                for (const flag of ['shift', 'no-shift']) {
+                    const v = args.flags[flag];
+                    if (typeof v === 'string') { ops.push(v); args.flags[flag] = true; }
+                }
+                if (!ops[0] || !ops[1]) {
+                    console.error('Usage: scimax task deadline <id> <date> [--shift | --shift-only a,b | --no-shift]');
+                    process.exitCode = 1;
+                    break;
+                }
+                await taskDeadline(db, scope, ops[0], ops.slice(1).join(' '), args, json);
                 break;
             }
             default:

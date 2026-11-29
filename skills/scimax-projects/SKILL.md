@@ -8,7 +8,7 @@ description: >-
   and gantt dynamic blocks. Use when the user asks what's next, what can I work
   on, what's blocked or ready, about a blocker or task dependency, who's working
   on something or overloaded, capacity or time away, project status, a Gantt chart or project table,
-  the critical path, or wants to assign, unblock or finish a task.
+  the critical path, or wants to assign, unblock, reschedule or finish a task.
 license: MIT
 compatibility: Requires the scimax CLI (installed with the scimax-vscode extension) on PATH. Never uses Emacs.
 metadata:
@@ -53,6 +53,7 @@ org-mode operation either. If the CLI cannot do what is needed, tell the user an
 | If I finish X? | `scimax task show X` |
 | Mark X done | `scimax task done X` |
 | Assign X to someone | `scimax task assign X <person>` |
+| Move X's deadline | `scimax task deadline X <date>` (then `--shift`, `--shift-only`, `--no-shift`) |
 | Which files have tasks? | `scimax task files` |
 
 `scimax task next` already ranks and explains its recommendation — lead with it
@@ -81,9 +82,9 @@ these to the user; they are usually mistakes in the files.
 `:CAPACITY:` and time away, see "Capacity and the team view" in the reference
 and point the user to **Scimax: Team View (Workload)** in VS Code.
 
-**Moving a deadline does not move dependents by itself** when you edit the
-file. Ask whether to shift the tasks that wait on it; see "Moving a deadline"
-in the reference.
+**Move deadlines with `scimax task deadline`**, not by editing the file: it
+lists the tasks that wait on it and moves the ones the user picks by the same
+days. Run it once without `--shift` to show the plan, then ask.
 
 ## Display Conventions
 

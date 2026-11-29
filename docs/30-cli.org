@@ -645,6 +645,10 @@ scimax task path
 scimax task done synth
 scimax task assign xrd priya
 
+# Move a deadline, and the tasks that wait on it
+scimax task deadline synth +3d            # shows what would move, writes nothing
+scimax task deadline synth +3d --shift    # moves them all
+
 # Which files contain tasks
 scimax task files
 #+end_src
@@ -695,6 +699,49 @@ several assignees is split evenly between them.
 
 Run =scimax task files= to see the files with their task counts.
 
+*** ⚠️ Moving a deadline
+
+=scimax task deadline <id> <date>= moves a task's =DEADLINE= and, like
+=C-c C-d= in the editor ([[file:03.6-project-management.org::*Moving a deadline moves the tasks that wait on it][Moving a deadline]]), the tasks that wait on it by the
+same number of days, so the gaps between them stay the same.
+
+The date is =2026-12-15=, =friday=, =next monday=, =tomorrow= and so on, or
+=+3d=, =-1w=, =+1m= or =+1y=, which move the current deadline (from today
+when the task has none).
+
+The tasks that would move are the editor's: every unfinished task that waits
+on this one, directly or through others (=:DEPENDS:= and =:ORDERED:=), in any
+indexed file, that has a =SCHEDULED= or =DEADLINE= date. Done tasks are not
+moved but are followed, so a task after a done one still moves. When there
+are such tasks and no choice is given, the command lists them with their new
+dates and writes nothing:
+
+#+begin_example
+Moving the deadline of "Synthesize" 2026-12-01 Tue -> 2026-12-04 Fri (3 days later)
+would also move 2 tasks that wait on it:
+
+  - xrd: Characterize  (scheduled 2026-12-02 Wed -> 2026-12-05 Sat, deadline 2026-12-04 Fri -> 2026-12-07 Mon)
+  - paper: Write paper  (deadline 2026-12-18 Fri -> 2026-12-21 Mon)
+
+Nothing written. Run again with --shift to move them all, --shift-only id,id to move
+some, or --no-shift to move only this deadline.
+#+end_example
+
+| Option             | Effect                             |
+|--------------------+------------------------------------|
+| =--shift=          | Also move every task listed        |
+| =--shift-only a,b= | Also move only these of them       |
+| =--no-shift=       | Move only this task's deadline     |
+| =--json=           | The plan or result, with =applied= |
+
+Times, repeaters and warning periods are kept (=<2026-12-02 Wed 09:00>=,
+=+1w=, =-2d=). A task with no deadline gets one, and no other task moves,
+since there is nothing to measure the move from. The changed files are
+written and reindexed.
+
+=scimax task show <id>= lists, after what finishing it unblocks, the tasks
+further downstream that wait on it through others, with their dates.
+
 *** 👀 Options
 
 | Option          | Description                                     |
@@ -703,6 +750,9 @@ Run =scimax task files= to see the files with their task counts.
 | =--local=       | Only the task files under the current directory |
 | =--json=        | Structured output                               |
 | =--force=       | Allow =done= on a blocked task                  |
+| =--shift=       | =deadline=: also move the tasks that wait on it |
+| =--shift-only=  | =deadline=: also move only these ids            |
+| =--no-shift=    | =deadline=: move only this task's deadline      |
 
 *** 👀 Limitations
 
@@ -1239,10 +1289,10 @@ scimax skill show [name]          # Print a bundled SKILL.md (default: scimax)
 scimax skill path                 # Print the installation directory
 #+end_src
 
-| Option      | Description                                                                 |
-|-------------+-----------------------------------------------------------------------------|
+| Option      | Description                                                                                 |
+|-------------+---------------------------------------------------------------------------------------------|
 | =--project= | Install into the current directory (=.agents/skills=, =.claude/skills=, =skills-lock.json=) |
-| =--force=   | Replace skill folders that were not installed from scimax                   |
+| =--force=   | Replace skill folders that were not installed from scimax                                   |
 
 =install= and =update= stop rather than replace a skill folder of the same name that
 was installed by something else, unless you pass =--force=. =uninstall= only removes

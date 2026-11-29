@@ -122,20 +122,31 @@ Lead with the answer, then the reasoning:
 
 ## Moving a deadline
 
-In VS Code, moving a task's deadline (`C-c C-d`, the `d` speed command,
-Shift+arrows on the `DEADLINE` date, *Set Deadline...* or dragging a bar in the
-project view) offers to move the unfinished, dated tasks that wait on it
-(through `:DEPENDS:` and `:ORDERED:`, across the project's files) by the same
-number of days. Editing the date in the file yourself does **not** do this, and
-the CLI has no deadline command. So when the user asks you to move a deadline:
+Use `scimax task deadline <id> <date>`, never edit the `DEADLINE` line
+yourself: the command also moves the tasks that wait on it, as `C-c C-d` does
+in the editor.
 
-1. Run `scimax task show <id>` to see what it unblocks.
-2. Tell the user which dependents have `SCHEDULED`/`DEADLINE` dates, and ask
-   whether to move them by the same days (or suggest doing it with `C-c C-d`
-   in VS Code, which lists them to check off).
-3. If they agree, shift each one's `SCHEDULED` and `DEADLINE` by the same
-   number of days, keeping times, repeaters and warning periods. Skip done and
-   undated tasks; an undated task already follows its dependencies.
+```bash
+scimax task deadline synth +3d               # plan only: lists what would move, writes nothing
+scimax task deadline synth +3d --shift       # move it and every task listed
+scimax task deadline synth +3d --shift-only xrd,paper
+scimax task deadline synth 2026-12-15 --no-shift   # only this task
+```
+
+The date is `2026-12-15`, `friday`, `next monday`, ... or `+3d`, `-1w`, `+1m`,
+which move the current deadline. The tasks listed are every unfinished, dated
+task downstream, directly or through others, across files; they move by the
+same days, keeping times, repeaters and warning periods.
+
+1. Run it without a choice first and show the user the list (task, old and new
+   dates). If nothing waits on the task, the command just moves it.
+2. Ask which to move, then run it again with `--shift`, `--shift-only` or
+   `--no-shift`. Do not pick `--shift` on the user's behalf.
+3. Report what moved. A task that had no deadline gets one and moves nothing
+   else.
+
+`scimax task show <id>` also lists the tasks further downstream with their
+dates, for "what does this affect?".
 
 ## Capacity and the team view
 
