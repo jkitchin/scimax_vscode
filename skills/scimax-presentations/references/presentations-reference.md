@@ -87,7 +87,16 @@ scimax marp build talk.md -- --theme-set theme/custom.css    # args after -- go 
 scimax marp build talk.md --json                # result as JSON (missing files, web refs, offline issues)
 ```
 
-**Front matter it reads:** `presenter: true` adds the tools (the build adds them anyway, but the VS Code Present and HTML export only do with this key, so put it in every new deck); `presenter: false` leaves the tools out; `presenter: offline` embeds Python and the packages the cells import, so they run with no network (the file gets large, ~20 MB+); `timer: 20` adds a 20-minute talk timer.
+**Front matter it reads:**
+
+| Key | Effect |
+|---|---|
+| `presenter: true` | Adds the tools. The build adds them anyway, but VS Code's Present and HTML export only do with this key, so put it in every new deck |
+| `presenter: false` | Leaves the tools out |
+| `presenter: offline` | Embeds Pyodide and the packages the `run` cells import, so cells run with no network (see Offline Python) |
+| `timer: 20` | A talk timer in the corner: `20` minutes, or `20m`, `45:00`, `1h30m`, `90s` |
+| `python-files: [data/, results.json]` | Extra data files or folders for the Python cells (see Data files) |
+| `lang: de-DE` | Language for live captions |
 
 **What the build does:**
 - It runs Marp with `--html --allow-local-files --no-stdin`, plus an engine plugin for runnable Python cells. Marp runs from the deck's folder, so relative paths and any `.marprc` apply.
@@ -103,15 +112,30 @@ scimax marp build talk.md --json                # result as JSON (missing files,
 | Key / action | What it does |
 |---|---|
 | arrows, `f`, `p`, `o` | Marp: change slides, fullscreen, presenter view, overview |
-| `a` | pen on/off · `1`–`5` colours (5 = highlighter) · `z` undo · `c` clear slide · `C` clear all |
-| `l` | laser pointer (a red dot, also over widgets) |
-| hold mouse button | spotlight: darkens everything except a circle at the cursor until you let go |
-| `n` | sticky note at the mouse: Markdown, rendered when you click away · ● colour (yellow, pink, blue, green, orange) · – minimizes to 📝 · × deletes |
-| right-click | a menu with every tool, with its key. Right-clicking a note gives its colour, minimize and delete options. Shift+right-click, or right-clicking in text, gives the browser's own menu |
-| `s` | save a **standalone annotated copy**, `<deck>-annotated.html`, which opens with ink and notes editable and can be saved again |
-| `m` | save the Markdown with the ink as inline SVG and the notes as JSON (rebuild it next to the original .md) |
-| `S` / `i` | save / load ink and notes as JSON (or drop the file on the deck) |
-| Cmd/Ctrl+P | print → Save as PDF with ink and notes, as vector graphics |
+| `a` | Annotate: pen on (and the Annotate row); `a` again ends it · `1`–`5` colours red, blue, green, black, yellow highlighter |
+| `r` / `R` | Stroke eraser (removes whole strokes) / eraser that rubs out exactly the ink under it |
+| `z` · `c` / `C` | Undo this slide's last ink change · clear this slide / every slide |
+| `l` | Laser pointer (`1`–`5` pick its colour) |
+| hold mouse button | Spotlight: darkens everything except a circle at the cursor |
+| `n` | Sticky note at the mouse: Markdown, rendered when you click away |
+| `h` | This slide's Markdown in a panel that follows the slides, with Copy |
+| `t` / `T` · `+` / `-` · Alt+T | Start or pause / reset the talk timer · add / take off a minute · type a new time |
+| `e` / `E` | Start or pause / reset this slide's exercise countdown |
+| `b` / `w` | Black / white screen; again, Esc or a click returns |
+| `x` | Zoom: drag a box (or click) to magnify; `x` or Esc zooms out |
+| `g`, or a number then Enter | Go to a slide by number or by words from its title or text |
+| `d` · `N` | Edit the slides' text and layout in place (the HTML, not the Markdown) · new blank slide after this one |
+| `v` | Live captions (Chrome/Edge speech recognition); right-click → Save transcript… |
+| `V` · `M` | Record the talk as a video (opens the Microphone window first) · Microphone panel |
+| right-click | A menu with every tool and its key; Shift+right-click gives the browser's own menu |
+| `s` | Save a **standalone copy** with ink, notes and edits, `<deck>-annotated.html` |
+| `m` | Save the Markdown with the ink as inline SVG, `<deck>-annotated.md` |
+| `S` / `i` | Save / load ink and notes as JSON (or drop the file on the deck) |
+| Cmd/Ctrl+P | Print → Save as PDF with ink and notes, as vector graphics |
+
+PageUp and PageDown (what clickers send) always change slides, even while editing a cell.
+Right-click → *Save a copy that works offline…* in a `presenter: true` deck saves
+`<deck>-offline.html` with Python inside (it needs a connection while saving).
 
 **How annotations behave:**
 - Ink and notes belong to their slide and are stored relative to it, so they survive resizing and fullscreen.
@@ -141,9 +165,11 @@ plt.plot(x, np.sin(x))
 ````
 
 **Running and output:**
-- Shift+Enter or ▶ runs a cell. Esc leaves the editor, ↺ restores the original code, and ⟲ restarts Python.
-- Output shows printed text, tracebacks, the last value and matplotlib figures.
+- Shift+Enter or ▶ runs a cell and leaves the editor; Ctrl/Cmd+Enter runs it and keeps editing. Esc leaves without running, ↺ restores the original code, and ⟲ restarts Python.
+- Output shows printed text, tracebacks (with the failing lines, as Jupyter does; errors are meant to stay visible for teaching), the last value and matplotlib figures. A DataFrame (anything with `_repr_html_`) shows as a table, and `display(obj)` works as in Jupyter.
+- `input()` shows a text box under the cell and returns the answer as a string; Esc raises `EOFError`. It needs Chrome or Edge (WebAssembly JSPI) and gets no input in a `hidden` cell.
 - One Python is shared by the whole deck, like a notebook.
+- In VS Code, `C-c C-c` in a `run` cell runs it in a Python panel beside the deck with the same Pyodide, so code that works there works in the talk. Use it (or *Run All Python Cells*) to check cells while writing.
 
 **Flags:**
 - `run auto` runs when its slide is first shown.
@@ -154,6 +180,10 @@ plt.plot(x, np.sin(x))
 - `%pip install seaborn` installs from PyPI, and a failed import is tried once from PyPI.
 - `import pycse` uses the pycse-book recipe, which mocks jax.
 - Running needs internet; editing works offline.
+
+**Data files:** the browser cannot read the disk, so the build puts the files the cells read into the HTML and writes them into Python's file system at the same relative path when Python starts. Any path a cell names in quotes, relative to the deck (`"data.csv"`, `"data/run1.csv"`, `"../x.csv"`), comes along by itself; absolute paths never do. For a name the code builds (`os.path.join("data", name)`), list the file or folder in `python-files:`. Files over 25 MB are left out. The build reports how many it added and any listed file it could not find. Writes from a cell are never saved to disk.
+
+**Offline Python (`presenter: offline`):** Pyodide and the packages found in the `run` cells' top-level `import` / `from` lines (with dependencies) go into the HTML. About 12 MB for Python alone, 35–45 MB with numpy, matplotlib and pandas. Import a package that is only used later in a `run hidden` cell so it is included. `%pip` and packages outside Pyodide (pycse, seaborn) still need a network. In VS Code, *Scimax Marp: Check for Offline Use* lists in Problems everything in a deck that would need a connection.
 
 **Warm-up:**
 - When the deck opens, Python downloads in the background, the setup cells run, and every cell's imports and installs are prefetched without running your code. Heavy cells (`%pip`, pycse) go last.
@@ -177,6 +207,69 @@ For explorables (sliders, animations, step-through demos):
   2. Add `<img class="fallback">` next to each iframe.
   3. Swap them with `@media print { iframe { display: none } img.fallback { display: block } }`.
 - **Example:** `discopt-plugins/doe-book/doe-slides` is a full example. It has 12 widgets, a custom theme, verified code snippets in `code/*.py`, and a Makefile.
+
+## Countdowns, hidden slides and notes
+
+````markdown
+```countdown 3:00
+Discuss with your neighbour: *which step is rate limiting?*
+```
+````
+
+A `countdown` fence is a countdown box on the slide (first line the time, rest a Markdown
+label; `e` starts it). An HTML comment that is not a directive is a speaker note. A hidden
+slide (left out of the show and every export, kept in the file) is wrapped as
+`<!-- scimax-hidden` … `scimax-hidden -->`, with any `-->` inside written as `-\->`.
+
+## Video, sound and web pages
+
+Raw HTML works in a `presenter: true` deck:
+
+```markdown
+<video src="media/talk.mp4#t=95,120" poster="media/talk.jpg" controls></video>
+<audio src="media/clip.m4a" controls></audio>
+<iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?start=90"
+        width="768" height="432" allowfullscreen></iframe>
+<iframe src="https://docs.google.com/document/d/DOC_ID/preview" style="width:100%;height:470px"></iframe>
+```
+
+- Paths are relative to the deck; `#t=95,120` plays 1:35 to 2:00. `autoplay muted loop` plays while the slide is shown. Leaving a slide pauses its media.
+- YouTube needs the `/embed/VIDEO_ID` form. From a file (Present, `deck.html`) YouTube refuses to play ("Error 153"), so the frame shows a thumbnail that opens the video on YouTube; tell the user.
+- Google Docs/Sheets/Slides: replace `/edit…` with `/preview` and share as "anyone with the link". Sites that send `X-Frame-Options` show an empty box; link to them instead.
+- Canvas pages (Excalidraw, Desmos, PhET, 3Dmol.js, maps) look blurred in a plain iframe. Draw the frame at 150% and scale it back: in front matter `style:` add `.sharp { position: relative; overflow: hidden; } .sharp > iframe { position: absolute; top: 0; left: 0; width: 150%; height: 150%; border: 0; transform: scale(0.6667); transform-origin: 0 0; }`, and use `<div class="sharp" style="height:470px"><iframe src="…"></iframe></div>`.
+- The build embeds movies and sound (base64, a third larger), so shrink long ones first: `ffmpeg -i in.mp4 -vf scale=1280:-2,fps=15 -crf 30 -tune stillimage out.mp4`. Web pages stay online. PDF and PPTX show a movie's poster and an empty box for a web page.
+
+## Writing slides in org
+
+`scimax export talk.org --format marp` writes `talk.md`; `scimax marp build talk.org` also builds the HTML. `#+INCLUDE` is expanded, the `scimax.export.marp.*` settings apply, and `#+EXPORT_FILE_NAME` and `-o` are honoured. Edit the org file, never the generated `.md`.
+
+| Org | Marp |
+|---|---|
+| `#+TITLE:`, `#+AUTHOR:`, `#+DATE:`, `#+SUBTITLE:` | Front matter and a `lead` title slide |
+| `*` and `**` headings | Slides (`headingDivider: 2`) |
+| `***` heading | A section revealed in one step |
+| `****` and deeper | List items `**Heading:** first paragraph` |
+| `-`, `+` and `1.` lists | Lists revealed one item at a time |
+| `#+begin_notes` or a `:NOTES:` drawer | Speaker notes |
+| `#+begin_countdown 3:00` | A countdown |
+| `#+begin_export marp` (or `md`, `html`) | Copied as is |
+| `-----` | An explicit slide break |
+| `[[cite:&key]]`, `#+BIBLIOGRAPHY:` | Pandoc citations numbered per slide, `bibliography:` front matter |
+| `[[file:talk.mp4#t=95]]`, `[[file:clip.m4a]]`, a bare YouTube link | `<video>`, `<audio>`, an embedded player (a link with a description stays a link) |
+| `[[marp:other.md::5][Talk]]` | A link to another deck |
+| `:noexport:` tag, `COMMENT` | Left out |
+
+| Keyword | Effect |
+|---|---|
+| `#+MARP_THEME: scimax` | `theme:` |
+| `#+MARP_PRESENTER: offline` | `presenter:` (`nil` for none) |
+| `#+MARP_<X>: v` | Any other front matter key, camelCased (`#+MARP_SIZE: 4:3`, `#+MARP_HEADING_DIVIDER: 1`) |
+| `#+MARP_FRONT_MATTER: key: value` | A raw front matter line |
+| `#+MARP_STYLE: section { … }` | `style:` CSS for this deck |
+| `#+MARP_CSS: tweaks.css` | The file's CSS copied into `style:` (repeatable, before `MARP_STYLE`) |
+| `#+OPTIONS: marp-title-slide:nil marp-fragments:nil` | No title slide / no step-by-step reveals |
+
+Per slide: `:MARP_CLASS: invert`, `:MARP_FIT: t`, any `:MARP_<X>:` local directive, and a `:hidden:` tag. Source blocks honour `:exports`; `:run t` (or `auto`, `hidden`) makes a live Python cell, and `jupyter-python` becomes `python`. `#+ATTR_MARP: :bg right:40% :width 300px` sets image options, and `#+CAPTION:` adds an italic line under an image.
 
 ## Posters
 
@@ -248,7 +341,7 @@ poster.html: poster.md poster.css .marprc.yml
    - Render PNGs (`marp --images png`) and look at contact sheets.
    - Check overflow in the browser: for each `section`, the bottom of the last child should be ≤ 700 px in slide coordinates. Ignore KaTeX SVG paths.
    - Check that the widgets load (iframe `contentDocument` has SVG nodes) and that clicking every button throws no console errors.
-6. **Hand over** with the key table above.
+6. **Hand over** with the key table above. For a deck with Python cells, say whether they need a network (`presenter: true`) or run offline.
 
 ## Troubleshooting
 
@@ -258,7 +351,11 @@ poster.html: poster.md poster.css .marprc.yml
 | Marp prints its help and builds nothing | The input file comes after `--theme-set`; put the file first |
 | `<script>`/`<div>` shown as text | The output wasn't built with `--html`, or a plain Markdown preview is being used |
 | Content vertically centred / colour band missing | The default theme's `align-content` / `::before` clearfix; see Custom theme |
-| Python cell: "could not start" | No internet (Pyodide comes from jsdelivr) |
+| Python cell: "could not start" | No internet (Pyodide comes from jsdelivr); use `presenter: offline` |
+| `FileNotFoundError` in a cell | The path is built at run time; list it in `python-files:` |
+| `input()` stops with a message | The browser lacks JSPI; present in Chrome or Edge |
+| YouTube shows "Error 153" | Expected from a file; the thumbnail opens it on YouTube |
+| An iframe of Desmos, PhET, … looks blurred | Use the 150% `.sharp` frame above |
 | Text or plot cut off at the slide bottom | Rebuild with `scimax marp build`: cells fit the slide. Plain HTML still overflows, so split the slide |
 | Poster built at 1280 x 720 | The theme has no `@size`, the front matter has no matching `size:`, or the theme is not in `.marprc.yml` / `--theme-set` |
 | Widget blank in PDF | Iframes don't print; use the fallback-image pattern |

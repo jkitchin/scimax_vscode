@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `scimax task deadline <id> <date>` moves a task's deadline and, as `C-c C-d`
+  does in the editor, the unfinished tasks that wait on it (directly or
+  through others, across files) by the same days, keeping times, repeaters
+  and warnings. Without `--shift`, `--shift-only a,b` or `--no-shift` it lists
+  what would move and writes nothing. `scimax task show` now also lists the
+  tasks further downstream.
 - *Modus Operandi* (light) and *Modus Vivendi* (dark) colour themes, after
   Protesilaos Stavrou's Modus themes for Emacs (contributed by uliw, #115).
 - *Scimax: Team View (Workload)* (`scimax.team.view`): each person's planned
@@ -43,6 +49,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Agent skills brought up to date: *scimax-projects* drops the stale
+  "ids resolve within one file" and "no cycle detection" limitations, reports
+  `scimax task` warnings, and covers `:CAPACITY:`, time away and the team
+  view; *scimax-excalidraw* describes scimax's own drawing editor (no
+  Excalidraw extension needed), New Drawing, status badges and `nb:` links;
+  *scimax* says when to use crucible's own skill, which crucible views
+  scimax has in VS Code, and to run `crucible sync` after editing articles.
+- *scimax-presentations* skill: the current slideshow keys (annotate, erasers,
+  timer, countdowns, blank, zoom, go to, in-place editing, captions,
+  recording), data files and `python-files:`, `display()`, `input()`,
+  offline Python, video, sound and YouTube, and the org-to-Marp keywords and
+  properties.
 - Org colours follow the colour theme. Scimax no longer sets default
   `editor.semanticTokenColorCustomizations` and `editor.tokenColorCustomizations`,
   which act like user settings and overrode every theme (its dark per-level

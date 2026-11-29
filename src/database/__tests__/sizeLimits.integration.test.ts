@@ -66,7 +66,9 @@ function fixture(name: string, bodyLines = 0): string {
     return lines.join('\n');
 }
 
-describe('ScimaxDbCore size limits', () => {
+// Each test opens a fresh libsql database and runs every migration, which on
+// the Windows CI runners has taken over 12 s; the 5 s default made it flaky.
+describe('ScimaxDbCore size limits', { timeout: 30000 }, () => {
     it('indexes a normal file under all default limits', async () => {
         const indexed = await indexWithLimits('normal', fixture('normal'), {});
         expect(indexed).toBe(true);

@@ -263,8 +263,7 @@ button to see which move it acts on. The view remembers the last 50 drags while
 it is open. If a changed line was edited since, the undo is refused with a
 message rather than overwriting the edit.
 
-*** ✅ Moving a deadline moves the tasks that wait on it
-CLOSED: [2026-10-03 Sat 11:19]
+*** 👀 Moving a deadline moves the tasks that wait on it
 
 Changing a task's deadline in the editor offers the same list as the project
 view:
@@ -281,6 +280,11 @@ The tasks come from the file's project, so tasks in other project files that
 depend on this one are listed too. Tasks in other files are saved after they
 move; edits in the file you are in are left for you to save. Typing a new date
 by hand does not trigger it.
+
+From a terminal (or an AI agent), =scimax task deadline <id> <date>= does the
+same: it lists the tasks that would move with their new dates, and
+=--shift=, =--shift-only id,id= or =--no-shift= chooses (see
+[[file:30-cli.org::*Moving a deadline][Moving a deadline in the CLI]]).
 
 *** ✅ Exporting the chart
 CLOSED: [2026-10-22 Thu 09:46]

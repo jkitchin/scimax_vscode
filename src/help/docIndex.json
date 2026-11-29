@@ -1,6 +1,6 @@
 {
-  "buildDate": "2026-11-29T14:59:13.231Z",
-  "count": 3851,
+  "buildDate": "2026-11-29T18:30:18.011Z",
+  "count": 3852,
   "entries": [
     {
       "heading": "Scimax VS Code",
@@ -9316,7 +9316,7 @@
       "level": 3,
       "file": "03.6-project-management.org",
       "line": 266,
-      "content": "CLOSED: [2026-10-03 Sat 11:19] Changing a task's deadline in the editor offers the same list as the project view: - =C-c C-d= (or the =d= speed command at a heading) sets a new deadline; the list appears right after. - =Shift+Up= / =Shift+Down= (or =Shift+Left= / =Shift+Right=) on a =DEADLINE= date move it a day at a time, so scimax waits until you stop: after a second and a half without another press, or when the cursor leaves the line, it offers to move the waiting tasks by the total. Changing",
+      "content": "Changing a task's deadline in the editor offers the same list as the project view: - =C-c C-d= (or the =d= speed command at a heading) sets a new deadline; the list appears right after. - =Shift+Up= / =Shift+Down= (or =Shift+Left= / =Shift+Right=) on a =DEADLINE= date move it a day at a time, so scimax waits until you stop: after a second and a half without another press, or when the cursor leaves the line, it offers to move the waiting tasks by the total. Changing only the time moves nothing.",
       "path": [
         "Project Management",
         "Project view"
@@ -9335,10 +9335,6 @@
         "moves",
         "tasks",
         "wait",
-        "closed",
-        "2026-10-03",
-        "sat",
-        "1119",
         "changing",
         "task",
         "editor",
@@ -9349,14 +9345,18 @@
         "c-c",
         "c-d",
         "speed",
-        "command"
+        "command",
+        "heading",
+        "sets",
+        "new",
+        "appears"
       ]
     },
     {
       "heading": "Exporting the chart",
       "level": 3,
       "file": "03.6-project-management.org",
-      "line": 285,
+      "line": 289,
       "content": "CLOSED: [2026-10-22 Thu 09:46] The *Excel*, *PDF*, *SVG*, *PNG* and *HTML* buttons in the toolbar, the right-click menu on the chart, and the commands [[cmd:scimax.project.exportExcel]], [[cmd:scimax.project.exportPdf]], [[cmd:scimax.project.exportSvg]], [[cmd:scimax.project.exportPng]] and [[cmd:scimax.project.exportHtml]] save the chart as it is shown, with the current assignee and tag filters and grouping: - *Excel* (=.xlsx=): one sheet with the task table (task, file, state, priority, assign",
       "path": [
         "Project Management",
@@ -9397,7 +9397,7 @@
       "heading": "A Gantt chart in a Marp slide",
       "level": 4,
       "file": "03.6-project-management.org",
-      "line": 317,
+      "line": 321,
       "content": "Export the chart as HTML next to the deck and put it in a slide with an iframe: #+begin_src markdown <iframe src=\"project-gantt.html\" style=\"width:100%;height:85%;border:0\"></iframe> #+end_src The iframe is raw HTML, so the deck needs HTML allowed (=scimax.marp.enableHtml=, or a presenter deck, which always allows it). In the slideshow and an HTML export the chart stays interactive, and a presenter export copies the page into the deck, so the single deck file still works on its own. PDF, PPTX an",
       "path": [
         "Project Management",
@@ -9435,7 +9435,7 @@
       "heading": "Team view",
       "level": 2,
       "file": "03.6-project-management.org",
-      "line": 342,
+      "line": 346,
       "content": ":PROPERTIES: :CUSTOM_ID: team-view :END: [[cmd:scimax.team.view]] (*Scimax: Team View (Workload)*) shows each person's planned work, week by week, against their capacity, across every project. The project view shows one project's tasks over time; the team view shows people's time, so you can see who is overloaded, when, and because of which projects. Each row is a person (the =:person:= headings, then any other assignee handle, then unassigned work). The columns are *Overdue* (unfinished work sc",
       "path": [
         "Project Management"
@@ -9471,7 +9471,7 @@
       "heading": "Where the numbers come from",
       "level": 3,
       "file": "03.6-project-management.org",
-      "line": 368,
+      "line": 372,
       "content": "The tasks are every TODO heading in the indexed files that use =:ASSIGNEE:= or =:DEPENDS:= (and open org files), read from disk, so unsaved and new work counts. A task's project is the folder of its nearest project marker (=.projectile=, =.git=, ...). Assignees are the same as everywhere else: own and inherited =:ASSIGNEE:=, and =@name= tags. Each open task is laid out the way the Gantt chart lays it out (=SCHEDULED=, after its dependencies, before its =DEADLINE=, ...), and its =EFFORT= is sprea",
       "path": [
         "Project Management",
@@ -9506,7 +9506,7 @@
       "heading": "Dependency graph",
       "level": 2,
       "file": "03.6-project-management.org",
-      "line": 406,
+      "line": 410,
       "content": "CLOSED: [2026-07-02 Thu 08:07] [[cmd:scimax.org.showTaskGraph]] opens an interactive graph (nodes = tasks, arrows = \"depends on\"), colored by status: - 🔵 ready · 🔴 blocked · 🟢 done · ⚪ unresolved id It is seeded from the active file's tasks and expands over the dependency edges to show the connected component. Click a node to jump to that task.",
       "path": [
         "Project Management"
@@ -9542,7 +9542,7 @@
       "heading": "People and assignments",
       "level": 2,
       "file": "03.6-project-management.org",
-      "line": 417,
+      "line": 421,
       "content": "A *person* is any heading tagged =:person:=, with contact properties: #+begin_src org ,* John Kitchin                              :person: :PROPERTIES: :ID: person-jrk :EMAIL: jkitchin@andrew.cmu.edu :NICK: jrk :ROLE: PI :END: #+end_src The tag must be on the person's own heading. Subheadings that only inherit =:person:= (meeting notes under a person, say) are not people. - **Assign**: [[cmd:scimax.org.assignTask]] (*Scimax: Assign Task to Person*) lists the indexed =:person:= headings, fuzzy-m",
       "path": [
         "Project Management"
@@ -9578,7 +9578,7 @@
       "heading": "Configuration",
       "level": 2,
       "file": "03.6-project-management.org",
-      "line": 454,
+      "line": 458,
       "content": "| Setting                            | Default | Description                                                  | |------------------------------------+---------+--------------------------------------------------------------| | =scimax.org.peopleFile=            | (empty) | Where \"New Person\" appends; empty ⇒ people.org               | | =scimax.project.progressWeighting= | =auto=  | Progress rollup: =auto=, =count= or =effort=                 | | =scimax.project.defaultEffort=     | =1d=    | Eff",
       "path": [
         "Project Management"
@@ -9612,7 +9612,7 @@
       "heading": "Notes and limitations",
       "level": 2,
       "file": "03.6-project-management.org",
-      "line": 467,
+      "line": 471,
       "content": "CLOSED: [2026-10-03 Sat 08:59] - Without =:scope=, the task table is computed from a *single file* (or a subtree via =:id=). Use =:scope project= to cover the whole project. - \"Blocked\" and the chart's ordering resolve dependencies within the scope: a dependency on a task outside the project is not counted. The dependency graph and completion blocking ([[file:03.5-task-dependencies.org][Task Dependencies]]) still see every indexed file. - A project is read from disk each time the view or block r",
       "path": [
         "Project Management"
@@ -9646,7 +9646,7 @@
       "heading": "Related Topics",
       "level": 2,
       "file": "03.6-project-management.org",
-      "line": 481,
+      "line": 485,
       "content": "CLOSED: [2026-10-24 Sat 20:49] - [[file:03.5-task-dependencies.org][Task Dependencies]]: the dependency layer this builds on - [[file:13-agenda.org][Agenda]]: the project agenda and the assignee filter (=@=) - [[file:13-agenda.org::*Agenda View][Agenda View]]: the agenda in a panel, with the same task menu as the chart - [[file:30-cli.org][CLI]] — =scimax task next/who/path= answers the same questions from the terminal - [[file:03-todo-items.org][TODO Items]] — TODO states, priorities, effort, t",
       "path": [
         "Project Management"
@@ -79029,7 +79029,7 @@
       "level": 2,
       "file": "25-commands.org",
       "line": 151,
-      "content": "| Command ID                      | Description                     | Default Keybinding | |---------------------------------+---------------------------------+--------------------| | [[cmd:scimax.org.cycleTodo]]    | Cycle TODO State                | C-c C-t            | | [[cmd:scimax.org.todo]]         | TODO (Fast Selection or Cycle)  | t (speed command)  | | [[cmd:scimax.org.setTodoState]] | Set TODO State (Fast Selection) | T (speed command)  | | [[cmd:scimax.org.showTodos]]    | Show TODO",
+      "content": "| Command ID                  | Description                     | Default Keybinding | |-----------------------------+---------------------------------+--------------------| | [[cmd:scimax.org.cycleTodo]]    | Cycle TODO State                | C-c C-t            | | [[cmd:scimax.org.todo]]         | TODO (Fast Selection or Cycle)  | t (speed command)  | | [[cmd:scimax.org.setTodoState]] | Set TODO State (Fast Selection) | T (speed command)  | | [[cmd:scimax.org.showTodos]]    | Show TODOs in Doc",
       "path": [
         "TODO and Tasks"
       ],
@@ -79049,7 +79049,7 @@
         "description",
         "default",
         "keybinding",
-        "--------------------------------------------------------------------------------------",
+        "----------------------------------------------------------------------------------",
         "cmd",
         "cycle",
         "state",
@@ -79059,7 +79059,9 @@
         "selection",
         "speed",
         "set",
-        "show"
+        "show",
+        "todos",
+        "doc"
       ]
     },
     {
@@ -95477,7 +95479,7 @@
       "heading": "Task Model",
       "level": 3,
       "file": "30-cli.org",
-      "line": 652,
+      "line": 656,
       "content": "A task is a heading with a TODO keyword and an =:ID:= property. The relevant properties are: | Property     | Meaning                                   | Example                   | |--------------+-------------------------------------------+---------------------------| | =:ID:=       | Task identifier (required)                | =synth=                   | | =:ASSIGNEE:= | Who owns it (inherited; =@name= tags too) | =liam=                    | | =:EFFORT:=   | Estimated work, any effort unit   ",
       "path": [
         "Commands",
@@ -95512,7 +95514,7 @@
       "heading": "Scope",
       "level": 3,
       "file": "30-cli.org",
-      "line": 668,
+      "line": 672,
       "content": "Tasks are read from the org files with the same parser as the editor's project view, so assignees (own, inherited and =@name= tags), efforts and =:ORDERED:= mean the same thing in both. The database is only used to find which files hold tasks. The scope is global by default: every indexed file with tasks. So =scimax task who= is the whole team's workload across all projects, and =scimax task next= ranks the ready work everywhere. | Flag            | Effect                                     | |",
       "path": [
         "Commands",
@@ -95544,11 +95546,48 @@
       ]
     },
     {
+      "heading": "Moving a deadline",
+      "level": 3,
+      "file": "30-cli.org",
+      "line": 702,
+      "content": "=scimax task deadline <id> <date>= moves a task's =DEADLINE= and, like =C-c C-d= in the editor ([[file:03.6-project-management.org::*Moving a deadline moves the tasks that wait on it][Moving a deadline]]), the tasks that wait on it by the same number of days, so the gaps between them stay the same. The date is =2026-12-15=, =friday=, =next monday=, =tomorrow= and so on, or =+3d=, =-1w=, =+1m= or =+1y=, which move the current deadline (from today when the task has none). The tasks that would move",
+      "path": [
+        "Commands",
+        "Tasks"
+      ],
+      "commands": [],
+      "keybindings": [
+        "C-c C-d"
+      ],
+      "keywords": [
+        "moving",
+        "deadline",
+        "scimax",
+        "task",
+        "date",
+        "moves",
+        "like",
+        "c-c",
+        "c-d",
+        "editor",
+        "file036-project-managementorgmoving",
+        "tasks",
+        "wait",
+        "number",
+        "days",
+        "gaps",
+        "between",
+        "them",
+        "stay",
+        "2026-12-15"
+      ]
+    },
+    {
       "heading": "Options",
       "level": 3,
       "file": "30-cli.org",
-      "line": 698,
-      "content": "| Option          | Description                                     | |-----------------+-------------------------------------------------| | =--file <path>= | Only this file's tasks                          | | =--local=       | Only the task files under the current directory | | =--json=        | Structured output                               | | =--force=       | Allow =done= on a blocked task                  |",
+      "line": 745,
+      "content": "| Option          | Description                                     | |-----------------+-------------------------------------------------| | =--file <path>= | Only this file's tasks                          | | =--local=       | Only the task files under the current directory | | =--json=        | Structured output                               | | =--force=       | Allow =done= on a blocked task                  | | =--shift=       | =deadline=: also move the tasks that wait on it | | =--shift",
       "path": [
         "Commands",
         "Tasks"
@@ -95574,14 +95613,15 @@
         "--force",
         "allow",
         "done",
-        "blocked"
+        "blocked",
+        "--shift"
       ]
     },
     {
       "heading": "Limitations",
       "level": 3,
       "file": "30-cli.org",
-      "line": 707,
+      "line": 757,
       "content": "- =done= does not write a =CLOSED:= timestamp, and does not regenerate =project-table= dynamic blocks; refresh those in the editor. - =:ORDERED:= sequences direct children only, not deeper descendants. - A task needs an =:ID:= and a TODO keyword. Tasks without an =:EFFORT:= count as 0 days and are reported as unestimated.",
       "path": [
         "Commands",
@@ -95616,7 +95656,7 @@
       "heading": "Database",
       "level": 2,
       "file": "30-cli.org",
-      "line": 715,
+      "line": 765,
       "content": "Database maintenance operations.",
       "path": [
         "Commands"
@@ -95633,7 +95673,7 @@
       "heading": "Statistics",
       "level": 3,
       "file": "30-cli.org",
-      "line": 719,
+      "line": 769,
       "content": "Show database statistics: #+begin_src bash scimax db stats #+end_src Output: #+begin_example === Database Statistics === Database: /home/user/.config/Code/User/globalStorage/jkitchin.scimax-vscode/scimax-db.sqlite Root: /home/user/project Files indexed: 42 Headings: 1234 Source blocks: 317 Has embeddings: No Org files: 40 Markdown files: 2 #+end_example Add =--json= for structured output.",
       "path": [
         "Commands",
@@ -95668,7 +95708,7 @@
       "heading": "Optimize",
       "level": 3,
       "file": "30-cli.org",
-      "line": 744,
+      "line": 794,
       "content": "Remove entries for missing files and VACUUM: #+begin_src bash scimax db optimize #+end_src Close VS Code first: VACUUM needs the database to itself. It rewrites the file, so it needs free disk space about the size of the database. The output reports the size before and after: #+begin_example Database optimized: 47.0 GB -> 1.9 GB #+end_example The same as *Scimax: Optimize Database* in VS Code. See [[file:18-database-search.org][Database Search]].",
       "path": [
         "Commands",
@@ -95703,7 +95743,7 @@
       "heading": "Check Integrity",
       "level": 3,
       "file": "30-cli.org",
-      "line": 763,
+      "line": 813,
       "content": "Check for missing or stale files: #+begin_src bash scimax db check #+end_src Output: #+begin_example Checking database integrity... MISSING: old-file.org MISSING: deleted-folder/notes.org Total files in database: 42 Missing files: 2 Open VS Code to rebuild the index. #+end_example When nothing is missing, the last line is =Database looks good.= Running =scimax db sync= also removes the missing entries.",
       "path": [
         "Commands",
@@ -95738,7 +95778,7 @@
       "heading": "Sync",
       "level": 3,
       "file": "30-cli.org",
-      "line": 787,
+      "line": 837,
       "content": "Bring the database into agreement with the configured scan roots and the filesystem in one pass: pick up new files, refresh changed files (mtime-based), refresh in-scope files that are stale, and prune entries for files that no longer exist. Scan roots are unioned from: 1. =scimax.db.include= (VS Code settings) 2. =scimax.journal.directory= 3. =scimax.agenda.include= 4. NotebookManager projects (every project you have opened in VS Code, persisted in =notebooks.json=) Files in the database that d",
       "path": [
         "Commands",
@@ -95777,7 +95817,7 @@
       "heading": "Embeddings During Sync",
       "level": 4,
       "file": "30-cli.org",
-      "line": 840,
+      "line": 890,
       "content": "CLOSED: [2026-10-02 Fri 07:34] Sync uses =scimax.db.embeddingProvider=, =scimax.db.ollamaUrl=, and =scimax.db.ollamaModel= from your VS Code =settings.json=. When the provider is =ollama=, sync: 1. Tests the connection by embedding a short string and checking the vector has the size expected for the model. If the test fails, sync prints =FAILED (embeddings will be skipped)= and indexes without embeddings. 2. Queues embeddings for every file it indexes. 3. After the summary, also queues every ind",
       "path": [
         "Commands",
@@ -95817,7 +95857,7 @@
       "heading": "Clear",
       "level": 3,
       "file": "30-cli.org",
-      "line": 877,
+      "line": 927,
       "content": "CLOSED: [2026-07-11 Sat 09:08] Wipe the database. Use this before a full re-sync, after a schema change, or when troubleshooting suspected corruption. Requires confirmation. #+begin_src bash # Interactive confirmation scimax db clear # Skip the prompt scimax db clear --yes # Typical reset workflow scimax db clear --yes && scimax db sync #+end_src Output: #+begin_example Database: ~/Library/Application Support/Code/User/globalStorage/jkitchin.scimax-vscode/scimax-db.sqlite This will delete 1853 f",
       "path": [
         "Commands",
@@ -95852,7 +95892,7 @@
       "heading": "Remove and Ignore Files",
       "level": 3,
       "file": "30-cli.org",
-      "line": 902,
+      "line": 952,
       "content": "Remove files from the database by path or glob. Relative paths are resolved against the current directory. #+begin_src bash # Remove one file scimax db remove notes/scratch.org # Remove everything matching a glob scimax db remove \"~/Dropbox/archive/**\" # Remove from the database AND add to scimax.db.exclude in settings.json scimax db ignore \"~/Dropbox/archive/**\" #+end_src =remove= only deletes database entries, so a later sync adds the files back if they are under a scan root. =ignore= also app",
       "path": [
         "Commands",
@@ -95889,7 +95929,7 @@
       "heading": "Prune Excluded Files",
       "level": 3,
       "file": "30-cli.org",
-      "line": 924,
+      "line": 974,
       "content": "Remove database entries that the current exclude rules would reject. =scimax db sync= deliberately keeps an entry whose file still exists on disk, even when that file is outside the configured scan roots — otherwise files added by other means would vanish on every sync. The consequence is that tightening =scimax.db.exclude=, or upgrading to a version that adds a new built-in exclusion, leaves the old rows in place. =prune= is what clears them. #+begin_src bash # See what would go, grouped by the",
       "path": [
         "Commands",
@@ -95926,7 +95966,7 @@
       "heading": "Scan Directory",
       "level": 3,
       "file": "30-cli.org",
-      "line": 964,
+      "line": 1014,
       "content": "CLOSED: [2026-01-22 Thu 20:57] Scan a specific directory and add its files to the database. This is a simplified command that takes the directory as a direct argument, making it ideal for cron jobs and scripts. #+begin_src bash # Scan a specific directory scimax db scan /path/to/org-files # Scan multiple directories (run sequentially) scimax db scan ~/work/org-files scimax db scan ~/personal/notes #+end_src Output: #+begin_example Scanning directory: /path/to/org-files Database path: /home/user/",
       "path": [
         "Commands",
@@ -95961,7 +96001,7 @@
       "heading": "Scheduling Automatic Syncs",
       "level": 4,
       "file": "30-cli.org",
-      "line": 993,
+      "line": 1043,
       "content": "Prefer =db sync= over =db scan= for scheduled runs: it covers every configured scan root at once, refreshes changed files, and prunes entries whose files are gone. =db scan= only adds one directory.",
       "path": [
         "Commands",
@@ -95997,7 +96037,7 @@
       "heading": "macOS (launchd)",
       "level": 5,
       "file": "30-cli.org",
-      "line": 999,
+      "line": 1049,
       "content": "On a laptop, use =launchd= rather than =cron=. If the machine is asleep at the scheduled time, launchd runs the job at the next wake; cron simply misses it. A wrapper script keeps the log timestamped, bounded, and free of overlapping runs. Save it as =~/.local/bin/scimax-db-sync.sh= and =chmod +x= it: #+begin_src bash #!/bin/bash set -uo pipefail # launchd starts jobs with a bare environment, so spell out the PATH. export PATH=\"/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin\" LOG_DIR=\"$HOME/Libr",
       "path": [
         "Commands",
@@ -96034,7 +96074,7 @@
       "heading": "Linux (cron)",
       "level": 5,
       "file": "30-cli.org",
-      "line": 1099,
+      "line": 1149,
       "content": "#+begin_src bash crontab -e # 6am and 5pm daily 0 6,17 * * * /usr/local/bin/scimax db sync >> ~/.local/state/scimax/db-sync.log 2>&1 #+end_src Use an absolute path to the =scimax= launcher, and make sure cron can find =node=: cron's =PATH= is minimal (add a ~PATH=...~ line to the crontab if =node= lives somewhere like =~/.nvm=).",
       "path": [
         "Commands",
@@ -96071,7 +96111,7 @@
       "heading": "Command Comparison",
       "level": 4,
       "file": "30-cli.org",
-      "line": 1112,
+      "line": 1162,
       "content": "| Command                | Use Case                                                  | |------------------------+-----------------------------------------------------------| | =scimax db sync=       | Daily driver: discover, refresh, and prune in one pass    | | =scimax db clear=      | Wipe the database (followed by =sync= for a full rebuild) | | =scimax db scan <dir>= | Ad-hoc scan of a single directory                         | | =scimax db check=      | Read-only integrity report (no changes",
       "path": [
         "Commands",
@@ -96107,7 +96147,7 @@
       "heading": "Publish",
       "level": 2,
       "file": "30-cli.org",
-      "line": 1133,
+      "line": 1183,
       "content": "CLOSED: [2026-10-02 Fri 07:34] Publish org projects to HTML, using the same configuration as the editor's publishing commands (=_config.yml= or =.org-publish.json= in the current directory). See [[file:31-publishing.org][Publishing]] for the configuration format. #+begin_src bash # Publish all projects scimax publish # Publish one project scimax publish docs # Republish every file, even if up to date scimax publish docs --force # Show what would be published without writing files scimax publish ",
       "path": [
         "Commands"
@@ -96141,7 +96181,7 @@
       "heading": "Initializing a Configuration",
       "level": 3,
       "file": "30-cli.org",
-      "line": 1167,
+      "line": 1217,
       "content": "=--init= writes a starter configuration to the current directory. It refuses to overwrite an existing =_config.yml= or =.org-publish.json= unless =--force= is given. #+begin_src bash # .org-publish.json with defaults scimax publish --init # _config.yml instead scimax publish --init --yaml # Custom names and directories scimax publish --init --name docs --base ./docs --output ./_build/html #+end_src | Option           | Default         | Description                                | |-------------",
       "path": [
         "Commands",
@@ -96176,7 +96216,7 @@
       "heading": "Skill",
       "level": 2,
       "file": "30-cli.org",
-      "line": 1196,
+      "line": 1246,
       "content": "Scimax ships five agent skills that let an AI coding agent use the CLI and answer questions about your notes, agenda, projects, org syntax, slides and diagrams: | Skill                  | What it covers                                                  | |------------------------+-----------------------------------------------------------------| | =scimax=               | Search, agenda, TODOs, journal, export, citations, database     | | =scimax-org=           | Org-mode syntax, links, source bl",
       "path": [
         "Commands"
@@ -96210,7 +96250,7 @@
       "heading": "Installing",
       "level": 3,
       "file": "30-cli.org",
-      "line": 1213,
+      "line": 1263,
       "content": "Any of these gives the same result: #+begin_src bash scimax skill install                          # bundled with the extension, no Python needed uvx knowhow add jkitchin/scimax_vscode -g -y  # from GitHub with knowhow npx skills add jkitchin/scimax_vscode -g -y   # from GitHub with npx skills #+end_src In VS Code, run *Scimax: Install AI Agent Skills* ([[cmd:scimax.skills.install]]) and choose all projects or this workspace. Each skill is copied to =~/.agents/skills/<name>=, which VS Code, Code",
       "path": [
         "Commands",
@@ -96247,7 +96287,7 @@
       "heading": "Commands",
       "level": 3,
       "file": "30-cli.org",
-      "line": 1231,
+      "line": 1281,
       "content": "#+begin_src bash scimax skill install [name...]    # Install skills (default: all four) scimax skill update [name...]     # Reinstall the bundled version scimax skill uninstall [name...]  # Remove skills installed from scimax scimax skill list                 # Bundled skills and whether they are installed scimax skill show [name]          # Print a bundled SKILL.md (default: scimax) scimax skill path                 # Print the installation directory #+end_src | Option      | Description       ",
       "path": [
         "Commands",
@@ -96282,7 +96322,7 @@
       "heading": "Learnings",
       "level": 3,
       "file": "30-cli.org",
-      "line": 1251,
+      "line": 1301,
       "content": "When you correct the agent, it appends the correction to =~/.config/scimax/learnings.md= (=$XDG_CONFIG_HOME/scimax/learnings.md= if set), and all four skills read that file before answering. It lives outside the skill folders, so updates and uninstalls never touch it. Before 0.14 the skill was a single folder at =~/.claude/skills/scimax= with its own =learnings.md=. The first =scimax skill install= or =update= moves those entries to the new file and replaces the old folder.",
       "path": [
         "Commands",
@@ -96317,7 +96357,7 @@
       "heading": "Scripting Examples",
       "level": 1,
       "file": "30-cli.org",
-      "line": 1262,
+      "line": 1312,
       "content": "",
       "path": [],
       "commands": [],
@@ -96331,7 +96371,7 @@
       "heading": "Export All Org Files to HTML",
       "level": 2,
       "file": "30-cli.org",
-      "line": 1264,
+      "line": 1314,
       "content": "#+begin_src bash #!/bin/bash for f in docs/*.org; do scimax export \"$f\" --format html --output \"build/$(basename \"$f\" .org).html\" done #+end_src",
       "path": [
         "Scripting Examples"
@@ -96359,7 +96399,7 @@
       "heading": "Check Citations in CI",
       "level": 2,
       "file": "30-cli.org",
-      "line": 1273,
+      "line": 1323,
       "content": "#+begin_src yaml # .github/workflows/check-citations.yml name: Check Citations on: [push, pull_request] jobs: check: runs-on: ubuntu-latest steps: - uses: actions/checkout@v3 - uses: actions/setup-node@v3 with: node-version: '18' - run: npm ci - run: npm run compile - run: node out/cli/index.js cite check paper.org --bib refs.bib #+end_src",
       "path": [
         "Scripting Examples"
@@ -96393,7 +96433,7 @@
       "heading": "Daily Agenda Email",
       "level": 2,
       "file": "30-cli.org",
-      "line": 1292,
+      "line": 1342,
       "content": "#+begin_src bash #!/bin/bash # Send daily agenda via email scimax agenda today | mail -s \"Today's Agenda\" user@example.com #+end_src",
       "path": [
         "Scripting Examples"
@@ -96420,7 +96460,7 @@
       "heading": "Find Files with Specific Tags",
       "level": 2,
       "file": "30-cli.org",
-      "line": 1300,
+      "line": 1350,
       "content": "#+begin_src bash # Using search (if tag is in heading) scimax search \":research:\" --limit 50 #+end_src",
       "path": [
         "Scripting Examples"
@@ -96446,7 +96486,7 @@
       "heading": "Limitations",
       "level": 1,
       "file": "30-cli.org",
-      "line": 1307,
+      "line": 1357,
       "content": "The CLI has some limitations compared to the VS Code extension: 1. *Semantic Search*: Requires embeddings, which need an Ollama embedding provider configured in your VS Code settings (see [[*Embeddings During Sync][Embeddings During Sync]]). 2. *Live Updates*: The CLI reads a snapshot of the database. Changes made to org files won't be reflected until you run =scimax db sync= or VS Code re-indexes them. 3. *Interactive Features*: No support for interactive features like completion or live previe",
       "path": [],
       "commands": [],
@@ -96478,7 +96518,7 @@
       "heading": "Related Topics",
       "level": 1,
       "file": "30-cli.org",
-      "line": 1317,
+      "line": 1367,
       "content": "- [[file:18-database-search.org][Database & Search]] - How the database indexing works - [[file:31-publishing.org][Publishing]] - Publishing projects and the book theme - [[file:10-export.org][Export]] - Export options and configuration - [[file:19-references.org][References & Citations]] - Citation syntax and bibliography management - [[file:13-agenda.org][Agenda]] - Agenda views in VS Code - [[file:03.5-task-dependencies.org][Task Dependencies]] - =:DEPENDS:= and =:ORDERED:= in the editor - [[",
       "path": [],
       "commands": [],
@@ -114171,7 +114211,7 @@
       "level": 2,
       "file": "48-crucible.org",
       "line": 175,
-      "content": "| Command                                    | Description                                | |--------------------------------------------+--------------------------------------------| | [[cmd:scimax.crucible.search]]             | Search a crucible                          | | [[cmd:scimax.crucible.searchAll]]          | Search all registered crucibles            | | [[cmd:scimax.crucible.backlinks]]          | Articles that link to the current article  | | [[cmd:scimax.crucible.related]]       ",
+      "content": "| Command                                | Description                                | |----------------------------------------+--------------------------------------------| | [[cmd:scimax.crucible.search]]             | Search a crucible                          | | [[cmd:scimax.crucible.searchAll]]          | Search all registered crucibles            | | [[cmd:scimax.crucible.backlinks]]          | Articles that link to the current article  | | [[cmd:scimax.crucible.related]]            | A",
       "path": [
         "Crucible Knowledge Bases"
       ],
@@ -114186,7 +114226,7 @@
         "commands",
         "command",
         "description",
-        "----------------------------------------------------------------------------------------",
+        "------------------------------------------------------------------------------------",
         "cmd",
         "search",
         "crucible",

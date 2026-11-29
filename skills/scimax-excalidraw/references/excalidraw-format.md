@@ -51,6 +51,7 @@ Arrows and lines without `from`/`to`: `points` are offsets from `x`,`y`, e.g.
 | Heading in a file | `file:../notes.org::*Exact heading title` |
 | Custom id | `file:../notes.org::#custom-id` |
 | Org ID (any file) | `id:2f6a...` |
+| Heading in another notebook | `nb:project::file.org::*Heading` |
 | Line | `file:../analysis.py::42` |
 | File | `file:../data/results.csv` |
 | Citation (VS Code only) | `cite:&smith2020` |
@@ -58,7 +59,7 @@ Arrows and lines without `from`/`to`: `points` are offsets from `x`,`y`, e.g.
 
 Relative paths are relative to the drawing's folder. The heading title must match the
 heading without stars, TODO keyword, priority and tags. `build` and `check` report links
-whose file, heading or custom id does not exist (`id:` and `cite:` are not checked).
+whose file, heading or custom id does not exist (`id:`, `nb:` and `cite:` are not checked).
 
 ## Layout rules
 
