@@ -1586,6 +1586,41 @@ To style part of a slide without a build step, use a special block:
 With ~#+OPTIONS: marp-fragments:nil~, a ~#+PAUSE:~ makes no step, but a class
 still gets its ~<div>~.
 
+** ⚠️ Columns
+
+A ~***~ heading with a column width sits beside its neighbours instead of
+below them, as in Beamer. Give the width with ~:MARP_COL:~ or Beamer's own
+~:BEAMER_col:~, so a Beamer deck exports unchanged (its ~BMCOL~ tag is
+accepted and not needed):
+
+#+begin_example
+,** Results
+Text here spans the slide.
+,*** Method
+:PROPERTIES:
+:BEAMER_col: 0.4
+:END:
+Some text.
+,*** Data
+:PROPERTIES:
+:MARP_COL: 0.6
+:END:
+[[file:plot.png]]
+#+end_example
+
+Adjacent column headings make one grid, and a width is a share of the slide
+(~0.4~ and ~0.6~ give 40% and 60%). Columns without a width (a ~BMCOL~ tag
+alone, or a width that is not a number) split what the others leave. Content
+before the columns spans the slide above them; a ~***~ heading that is not a
+column ends the grid, and later columns start a new one.
+
+Each column keeps its heading and, like any ~***~ section, appears as one
+build step. ~:MARP_PAUSE: nil~ on a column shows it with the step before;
+~#+OPTIONS: marp-fragments:nil~ shows them all at once. ~#+PAUSE:~ works inside
+a column. Columns are raw HTML, like fragment sections: a deck with
+~presenter: true~ (the default) allows it; for others turn on
+~scimax.marp.enableHtml~.
+
 ** Keywords
 
 Keywords in the file override the [[*Org export settings][settings]].

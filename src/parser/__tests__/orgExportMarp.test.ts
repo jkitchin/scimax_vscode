@@ -467,4 +467,73 @@ describe('Org → Marp media links', () => {
             expect(styled).toContain('<div class="note">');
         });
     });
+
+    describe('columns (issue #97)', () => {
+        const col = (title: string, prop: string, ...body: string[]) =>
+            [`*** ${title}`, ':PROPERTIES:', prop, ':END:', ...body];
+
+        it('puts Beamer column headings side by side, with their widths', () => {
+            const md = exportToMarp(org(
+                '** Results',
+                'Above.',
+                ...col('Left', ':BEAMER_col: 0.4', 'Left text.'),
+                ...col('Right', ':MARP_COL: 0.6', 'Right text.'),
+            ), { titleSlide: false });
+            expect(md).toContain([
+                'Above.',
+                '',
+                '<div style="display: grid; grid-template-columns: 0.4fr 0.6fr; gap: 1em;">',
+                '',
+                '<div data-marpit-fragment>',
+                '',
+                '### Left',
+                '',
+                'Left text.',
+                '',
+                '</div>',
+                '',
+                '<div data-marpit-fragment>',
+                '',
+                '### Right',
+                '',
+                'Right text.',
+                '',
+                '</div>',
+                '',
+                '</div>',
+            ].join('\n'));
+            expect(md).not.toContain('BEAMER');
+        });
+
+        it('splits what is left among columns without a width, BMCOL tag included', () => {
+            const md = exportToMarp(org(
+                '** S',
+                ...col('A', ':BEAMER_col: 0.5'),
+                '*** B :BMCOL:',
+                '*** C :BMCOL:',
+            ), { titleSlide: false });
+            expect(md).toContain('grid-template-columns: 0.5fr 0.25fr 0.25fr;');
+        });
+
+        it('starts a new grid after a section that is not a column', () => {
+            const md = exportToMarp(org(
+                '** S',
+                ...col('A', ':MARP_COL: 0.5'),
+                ...col('B', ':MARP_COL: 0.5'),
+                '*** Middle',
+                ...col('C', ':MARP_COL: 1'),
+            ), { titleSlide: false });
+            expect(md.match(/display: grid/g)).toHaveLength(2);
+            expect(md).toContain('grid-template-columns: 1fr;');
+            expect(md.indexOf('### Middle')).toBeLessThan(md.indexOf('### C'));
+        });
+
+        it('shows columns together with MARP_PAUSE nil or fragments off', () => {
+            const one = exportToMarp(org('** S', ...col('A', ':MARP_COL: 1\n:MARP_PAUSE: nil', 'x')), { titleSlide: false });
+            expect(one).not.toContain('data-marpit-fragment');
+            const off = exportToMarp(org('** S', ...col('A', ':MARP_COL: 1', 'x')), { titleSlide: false, fragments: false });
+            expect(off).not.toContain('data-marpit-fragment');
+            expect(off).toContain('<div>');
+        });
+    });
 });

@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Marp export from org: `***` headings with `:MARP_COL:` or Beamer's
+  `:BEAMER_col:` become side-by-side columns with those widths, so Beamer
+  column layouts export unchanged (issue #97).
 - Project journals: a notebook whose `.scimax/config.json` sets
   `journalDirectory` gets its own journal, which the journal commands use
   while the active file is in that notebook. A relative
