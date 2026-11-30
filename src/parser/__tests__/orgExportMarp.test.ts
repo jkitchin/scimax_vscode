@@ -410,4 +410,61 @@ describe('Org → Marp media links', () => {
         const md = exportToMarp(org('* S', 'See [[marp:talks/group.md::5][the group deck]].'));
         expect(md).toContain('[the group deck](talks/group.md)');
     });
+    describe('#+PAUSE: (issue #97)', () => {
+        it('makes the content after each pause a fragment, without a list', () => {
+            const md = exportToMarp(org(
+                '* S',
+                'You buy 2 coffees and a muffin.',
+                '#+PAUSE:',
+                'To solve for the cost, build a matrix.',
+                '#+pause:',
+                'Then solve it.',
+            ), { titleSlide: false });
+            expect(md).toContain([
+                'You buy 2 coffees and a muffin.',
+                '',
+                '<div data-marpit-fragment>',
+                '',
+                'To solve for the cost, build a matrix.',
+                '',
+                '</div>',
+                '',
+                '<div data-marpit-fragment>',
+                '',
+                'Then solve it.',
+                '',
+                '</div>',
+            ].join('\n'));
+            expect(md).not.toMatch(/^\* /m);
+            expect(md).not.toContain('PAUSE');
+        });
+
+        it('uses the value as the fragment class', () => {
+            const md = exportToMarp(org('* S', 'A', '#+PAUSE: inline-frag other', 'B'), { titleSlide: false });
+            expect(md).toContain('<div data-marpit-fragment class="inline-frag other">\n\nB\n\n</div>');
+        });
+
+        it('strips unsafe characters from the class', () => {
+            const md = exportToMarp(org('* S', 'A', '#+PAUSE: x"><script>', 'B'), { titleSlide: false });
+            expect(md).toContain('<div data-marpit-fragment class="xscript">');
+        });
+
+        it('keeps code blocks inside the fragment', () => {
+            const md = exportToMarp(org('* S', 'A', '#+PAUSE:', '#+BEGIN_SRC python', 'x = 1', '#+END_SRC'), { titleSlide: false });
+            expect(md).toContain('<div data-marpit-fragment>\n\n```python\nx = 1\n```\n\n</div>');
+        });
+
+        it('makes no fragment for a pause with nothing after it', () => {
+            const md = exportToMarp(org('* S', 'A', '#+PAUSE:'), { titleSlide: false });
+            expect(md).not.toContain('data-marpit-fragment');
+        });
+
+        it('makes no fragments with marp-fragments:nil, but keeps a class div', () => {
+            const plain = exportToMarp(org('* S', 'A', '#+PAUSE:', 'B'), { titleSlide: false, fragments: false });
+            expect(plain).not.toContain('<div');
+            expect(plain).toContain('A\n\nB');
+            const styled = exportToMarp(org('* S', 'A', '#+PAUSE: note', 'B'), { titleSlide: false, fragments: false });
+            expect(styled).toContain('<div class="note">');
+        });
+    });
 });

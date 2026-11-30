@@ -1525,6 +1525,7 @@ Python cells, citations and background images.
 | ~*~ and ~**~ headings                         | Slides (~#~ and ~##~); ~headingDivider: 2~                     |
 | ~***~ heading                                 | A section revealed in one step (~<div data-marpit-fragment>~)  |
 | ~****~ and deeper headings                    | List items: ~* **Heading:** first paragraph~                   |
+| ~#+PAUSE:~ (optionally ~#+PAUSE: class~)      | What follows is revealed as one step (see [[*Pausing][Pausing]])             |
 | ~-~ and ~+~ lists                             | ~*~ lists, revealed one item at a time                         |
 | ~1.~ lists                                    | ~1)~ lists, revealed one item at a time                        |
 | ~[X]~ checkboxes, ~term :: definition~        | ~[x]~ checkboxes, ~**term:** definition~                       |
@@ -1546,6 +1547,44 @@ Python cells, citations and background images.
 Fragment sections (~***~ headings) are raw HTML. A deck with ~presenter: true~
 (the default) always allows HTML. For other decks, turn on
 ~scimax.marp.enableHtml~, or the section shows all at once.
+
+** ⚠️ Pausing
+:PROPERTIES:
+:CUSTOM_ID: marp-pausing
+:END:
+
+~#+PAUSE:~ on its own line works like Beamer's ~\pause~. Everything after it
+on the slide, up to the next ~#+PAUSE:~, is revealed as one step. Use it to
+build paragraphs, code, equations or images one at a time without making them
+into a list. Each step becomes a ~<div data-marpit-fragment>~, so the HTML note
+under the table above applies.
+
+#+begin_example
+,** Coffee and muffins
+You buy 2 coffees and a muffin and pay 10 dollars.
+,#+PAUSE:
+To find the prices, put the counts in a matrix and the costs in a vector.
+,#+PAUSE: inline-frag
+Then solve the system.
+#+end_example
+
+A value after ~#+PAUSE:~ is the CSS class of that step's ~<div>~, for styling
+just that part of the slide. Define the class with a scoped style in a
+~#+begin_export marp~ block, or in ~#+MARP_STYLE:~ / ~#+MARP_CSS:~:
+
+#+begin_example
+,#+begin_export marp
+<style scoped>
+.inline-frag, .inline-frag p { display: inline; }
+</style>
+,#+end_export
+#+end_example
+
+To style part of a slide without a build step, use a special block:
+~#+begin_highlight~ ... ~#+end_highlight~ becomes ~<div class="highlight">~.
+
+With ~#+OPTIONS: marp-fragments:nil~, a ~#+PAUSE:~ makes no step, but a class
+still gets its ~<div>~.
 
 ** Keywords
 

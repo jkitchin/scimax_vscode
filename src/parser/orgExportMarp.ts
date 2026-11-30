@@ -536,7 +536,48 @@ function nestUnderLists(elements: Node[], ctx: Context): Node[] {
     return out;
 }
 
+function isPause(el: Node): boolean {
+    return el.type === 'keyword' && String(el.properties?.key || '').toUpperCase() === 'PAUSE';
+}
+
+/**
+ * #+PAUSE: splits the content around it into build steps, like Beamer's
+ * \pause: everything after it, up to the next #+PAUSE:, is a fragment
+ * (`<div data-marpit-fragment>`), so paragraphs, code and images can appear one
+ * step at a time without being made into a list. A value is the div's CSS class
+ * (`#+PAUSE: inline-frag`), for styling just that part, e.g. with a scoped
+ * <style> in a #+begin_export marp block. With marp-fragments:nil the steps are
+ * not fragments; a class still gets its div.
+ */
 function renderBlocks(elements: Node[], ctx: Context): string[] {
+    if (!elements.some(isPause)) return renderBlockRun(elements, ctx);
+    const blocks: Array<{ kind: string; lines: string[] }> = [];
+    let run: Node[] = [];
+    let pause: Node | undefined;
+    const flush = () => {
+        const lines = renderBlockRun(run, ctx);
+        if (pause && lines.length) {
+            const cls = String(pause.properties?.value || '').split(/\s+/).map(c => c.replace(/[^\w-]/g, '')).filter(Boolean).join(' ');
+            const attrs = [ctx.opts.fragments ? 'data-marpit-fragment' : '', cls ? `class="${cls}"` : ''].filter(Boolean).join(' ');
+            blocks.push({ kind: 'pause', lines: attrs ? [`<div ${attrs}>`, '', ...lines, '', '</div>'] : lines });
+        } else {
+            blocks.push({ kind: 'pause', lines });
+        }
+        run = [];
+    };
+    for (const el of elements) {
+        if (isPause(el)) {
+            flush();
+            pause = el;
+        } else {
+            run.push(el);
+        }
+    }
+    flush();
+    return joinBlocks(blocks);
+}
+
+function renderBlockRun(elements: Node[], ctx: Context): string[] {
     const blocks: Array<{ kind: string; lines: string[] }> = [];
     for (const el of nestUnderLists(elements, ctx)) {
         if (isResults(el)) {
