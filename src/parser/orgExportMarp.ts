@@ -423,13 +423,66 @@ function headlineTitle(h: Node, ctx: Context): string {
     return title.replace(/\s*\n\s*/g, ' ').trim();
 }
 
-/** The heading's body: its section, then its subheadings. */
+/** The heading's body: its section, then its subheadings (side by side when they are columns). */
 function headlineBody(h: Node, ctx: Context): string[] {
     const lines = renderBlocks(h.section?.children || [], ctx);
-    for (const child of h.children || []) {
-        const sub = renderHeadline(child, ctx);
+    const children: Node[] = (h.children || []).filter((c: Node) => shouldExportHeadline(c, ctx));
+    for (let i = 0; i < children.length; i++) {
+        let sub: string[];
+        if (columnWidth(children[i], ctx) !== undefined) {
+            const run = [children[i]];
+            while (i + 1 < children.length && columnWidth(children[i + 1], ctx) !== undefined) run.push(children[++i]);
+            sub = renderColumns(run, ctx);
+        } else {
+            sub = renderHeadline(children[i], ctx);
+        }
         if (sub.length) lines.push(...(lines.length ? [''] : []), ...sub);
     }
+    return lines;
+}
+
+/**
+ * A section heading's column width, or undefined when it is not a column. A
+ * column is a heading one level below the slides with :MARP_COL: or
+ * :BEAMER_col: (so Beamer decks export unchanged), or the BMCOL tag alone;
+ * NaN means no width was given.
+ */
+function columnWidth(h: Node, ctx: Context): number | undefined {
+    if ((h.properties?.level || 1) !== ctx.opts.headingDivider + 1) return undefined;
+    const props: Record<string, string> = h.propertiesDrawer || {};
+    const key = Object.keys(props).find(k => /^(MARP_COL|BEAMER_COL)$/i.test(k));
+    if (key) {
+        const w = parseFloat(props[key]);
+        return w > 0 ? w : NaN;
+    }
+    return (h.properties?.tags || []).includes('BMCOL') ? NaN : undefined;
+}
+
+/**
+ * Adjacent column headings as one grid, like Beamer's columns: each width is a
+ * share of the slide (0.4 -> 0.4fr), and columns without one split what is
+ * left. Each column keeps its heading and, with fragments on, appears as one
+ * step unless it has :MARP_PAUSE: nil.
+ */
+function renderColumns(columns: Node[], ctx: Context): string[] {
+    const widths = columns.map(c => columnWidth(c, ctx) as number);
+    const given = widths.filter(w => !isNaN(w));
+    const sum = given.reduce((a, b) => a + b, 0);
+    const free = widths.length - given.length;
+    const auto = free === 0 ? 0 : sum < 1 && given.length ? (1 - sum) / free : given.length ? sum / given.length : 1;
+    const template = widths.map(w => `${+(isNaN(w) ? auto : w).toFixed(3)}fr`).join(' ');
+    const lines = [`<div style="display: grid; grid-template-columns: ${template}; gap: 1em;">`, ''];
+    for (const c of columns) {
+        const level: number = c.properties?.level || 1;
+        const props: Record<string, string> = c.propertiesDrawer || {};
+        ctx.skipResults = false;
+        const body = [`${'#'.repeat(level)} ${headlineTitle(c, ctx)}`];
+        const rest = headlineBody(c, ctx);
+        if (rest.length) body.push('', ...rest);
+        const step = ctx.opts.fragments && !isFalse(props['MARP_PAUSE']);
+        lines.push(step ? '<div data-marpit-fragment>' : '<div>', '', ...body, '', '</div>', '');
+    }
+    lines.push('</div>');
     return lines;
 }
 
