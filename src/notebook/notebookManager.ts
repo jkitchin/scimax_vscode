@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
+import type { ProjectileManager, Project } from '../projectile/projectileManager';
 
 /**
  * Project/Notebook configuration stored in .scimax/config.json
@@ -75,12 +76,20 @@ export function findProjectRoot(startPath: string): string | undefined {
 
 /**
  * Notebook Manager - Project-based organization inspired by scimax-notebook
+ *
+ * A notebook is a known project (the projectile list, the one registry of
+ * projects) seen with its optional .scimax/config.json: master file,
+ * collaborators, keywords, journal and so on. This keeps no list of its own;
+ * it rebuilds its notebooks from the projects whenever they change.
  */
 export class NotebookManager {
     private notebooks: Map<string, Notebook> = new Map();
     private currentNotebook: Notebook | undefined;
-    private dataPath: string;
+    /** The old notebooks.json registry, read once to carry its projects over. */
+    private legacyDataPath: string;
+    private migrated = false;
     private context: vscode.ExtensionContext;
+    private projectile: ProjectileManager;
     private _onNotebookChanged = new vscode.EventEmitter<Notebook | undefined>();
     public readonly onNotebookChanged = this._onNotebookChanged.event;
 
@@ -90,9 +99,10 @@ export class NotebookManager {
 
     private disposables: vscode.Disposable[] = [];
 
-    constructor(context: vscode.ExtensionContext) {
+    constructor(context: vscode.ExtensionContext, projectile: ProjectileManager) {
         this.context = context;
-        this.dataPath = path.join(context.globalStorageUri.fsPath, 'notebooks.json');
+        this.projectile = projectile;
+        this.legacyDataPath = path.join(context.globalStorageUri.fsPath, 'notebooks.json');
     }
 
     /**
@@ -101,26 +111,17 @@ export class NotebookManager {
     public async initialize(): Promise<void> {
         // Called from activate(), so nothing here may escape: a throw would abort
         // activation and leave the rest of the extension's commands unregistered.
-        try {
-            const storageDir = this.context.globalStorageUri.fsPath;
-            if (!fs.existsSync(storageDir)) {
-                fs.mkdirSync(storageDir, { recursive: true });
+        this.rebuild();
+        this.disposables.push(this.projectile.onProjectsChanged(() => {
+            this.rebuild();
+            // The projects load after the database, so the old registry is
+            // carried over on the first change rather than at construction.
+            if (!this.migrated) {
+                this.migrated = true;
+                this.migrateLegacyRegistry().catch(error =>
+                    console.error('NotebookManager: Failed to migrate notebooks.json', error));
             }
-        } catch (error) {
-            console.error('NotebookManager: Failed to create storage directory', error);
-        }
-
-        await this.load();
-
-        try {
-            this.detectWorkspaceProjects();
-        } catch (error) {
-            console.error('NotebookManager: Failed to detect workspace projects', error);
-        }
-
-        // Saved notebooks.json carries a snapshot of each config; refresh it
-        // from disk so edits made while VS Code was closed show up.
-        this.reloadConfigs();
+        }));
 
         // Pick up hand edits to .scimax/config.json (e.g. via Notebook Settings)
         this.disposables.push(
@@ -156,87 +157,76 @@ export class NotebookManager {
         this._onDidChangeNotebooks.fire();
     }
 
-    /**
-     * Load notebooks from disk
-     */
-    private async load(): Promise<void> {
-        try {
-            if (fs.existsSync(this.dataPath)) {
-                const data = JSON.parse(fs.readFileSync(this.dataPath, 'utf8'));
-                for (const nb of data.notebooks || []) {
-                    this.notebooks.set(nb.path, nb);
-                }
-            }
-        } catch (error) {
-            console.error('NotebookManager: Failed to load', error);
-        }
-    }
-
-    /**
-     * Save notebooks to disk
-     */
-    public async save(): Promise<void> {
-        try {
-            const data = {
-                notebooks: Array.from(this.notebooks.values())
-            };
-            fs.writeFileSync(this.dataPath, JSON.stringify(data, null, 2), 'utf8');
-        } catch (error) {
-            console.error('NotebookManager: Failed to save', error);
-        }
-    }
-
-    /**
-     * Detect projects in workspace folders
-     */
-    private detectWorkspaceProjects(): void {
-        const workspaceFolders = vscode.workspace.workspaceFolders || [];
-
-        for (const folder of workspaceFolders) {
-            const projectRoot = this.findProjectRoot(folder.uri.fsPath);
-            if (projectRoot) {
-                this.registerNotebook(projectRoot);
-            }
-        }
-    }
-
-    /**
-     * Find project root by looking for markers
-     */
-    private findProjectRoot(startPath: string): string | undefined {
-        return findProjectRoot(startPath);
-    }
-
-    /**
-     * Register a notebook/project
-     */
-    public registerNotebook(projectPath: string): Notebook {
-        const existing = this.notebooks.get(projectPath);
-        if (existing) {
-            existing.lastAccessed = Date.now();
-            return existing;
-        }
-
-        const config = this.loadConfig(projectPath);
-        const hasGit = fs.existsSync(path.join(projectPath, '.git'));
-        const hasProjectile = fs.existsSync(path.join(projectPath, '.projectile'));
-
-        const notebook: Notebook = {
-            id: this.generateId(projectPath),
-            name: config?.name || path.basename(projectPath),
-            path: projectPath,
+    /** The notebook for one known project, its config read from disk. */
+    private toNotebook(project: Project): Notebook {
+        const config = this.loadConfig(project.path);
+        return {
+            id: this.generateId(project.path),
+            name: config?.name || project.name || path.basename(project.path),
+            path: project.path,
             description: config?.description,
-            masterFile: this.findMasterFile(projectPath, config),
-            hasGit,
-            hasProjectile,
-            created: Date.now(),
-            lastAccessed: Date.now(),
+            masterFile: this.findMasterFile(project.path, config),
+            hasGit: fs.existsSync(path.join(project.path, '.git')),
+            hasProjectile: fs.existsSync(path.join(project.path, '.projectile')),
+            created: 0,
+            lastAccessed: project.lastOpened ?? 0,
             config
         };
+    }
 
+    /** Rebuild the notebooks from the known projects. */
+    private rebuild(): void {
+        // Keep each notebook's object (callers hold them), refreshed in place.
+        const previous = this.notebooks;
+        this.notebooks = new Map();
+        for (const project of this.projectile.getProjects()) {
+            const fresh = this.toNotebook(project);
+            const existing = previous.get(project.path);
+            this.notebooks.set(project.path, existing ? Object.assign(existing, fresh) : fresh);
+        }
+        if (this.currentNotebook && !this.notebooks.has(this.currentNotebook.path)) {
+            this.currentNotebook = undefined;
+            this._onNotebookChanged.fire(undefined);
+        }
+        this._onDidChangeNotebooks.fire();
+    }
+
+    /**
+     * Add the projects of the old notebooks.json registry to the project list
+     * once. The file stays (the CLI's `db sync` reads it for scan roots); a
+     * marker file records that it was carried over, so a project removed
+     * later is not added back.
+     */
+    private async migrateLegacyRegistry(): Promise<void> {
+        const marker = `${this.legacyDataPath}.migrated`;
+        if (!fs.existsSync(this.legacyDataPath) || fs.existsSync(marker)) return;
+        const data = JSON.parse(fs.readFileSync(this.legacyDataPath, 'utf8'));
+        for (const nb of data.notebooks || []) {
+            if (typeof nb?.path === 'string' && fs.existsSync(nb.path) && !this.notebooks.has(nb.path)) {
+                await this.projectile.addProject(nb.path);
+            }
+        }
+        fs.writeFileSync(marker, `notebooks.json carried over to the project list ${new Date().toISOString()}\n`);
+    }
+
+    /**
+     * Register a notebook/project: add it to the project list.
+     */
+    public registerNotebook(projectPath: string): Notebook {
+        projectPath = path.resolve(projectPath);
+        const existing = this.notebooks.get(projectPath);
+        if (existing) return existing;
+        const notebook = this.toNotebook({ name: path.basename(projectPath), path: projectPath, type: 'manual' });
         this.notebooks.set(projectPath, notebook);
+        this.projectile.addProject(projectPath).catch(error =>
+            console.error(`NotebookManager: Failed to add project ${projectPath}`, error));
         this._onDidChangeNotebooks.fire();
         return notebook;
+    }
+
+    /** The notebook at a project path, if that project is known. */
+    public getNotebook(projectPath: string): Notebook | undefined {
+        return this.notebooks.get(path.resolve(projectPath));
     }
 
     /**
@@ -366,10 +356,8 @@ export class NotebookManager {
         }
 
         // Register and return
-        const notebook = this.registerNotebook(projectPath);
-        await this.save();
-
-        return notebook;
+        await this.projectile.addProject(projectPath);
+        return this.registerNotebook(projectPath);
     }
 
     /**
@@ -477,15 +465,13 @@ ${config.description || ''}
         notebook.lastAccessed = Date.now();
         this.currentNotebook = notebook;
         this._onNotebookChanged.fire(notebook);
-        this._onDidChangeNotebooks.fire();
+        await this.projectile.touchProject(notebook.path);
 
         // Open master file if available
         if (notebook.masterFile && fs.existsSync(notebook.masterFile)) {
             const doc = await vscode.workspace.openTextDocument(notebook.masterFile);
             await vscode.window.showTextDocument(doc);
         }
-
-        await this.save();
     }
 
     /**
@@ -526,14 +512,16 @@ ${config.description || ''}
      * Get notebook for a file path
      */
     public getNotebookForFile(filePath: string): Notebook | undefined {
+        // The deepest known project holding the file (a nested project wins).
+        let best: Notebook | undefined;
         for (const notebook of this.notebooks.values()) {
-            if (filePath.startsWith(notebook.path)) {
-                return notebook;
-            }
+            const inside = filePath === notebook.path || filePath.startsWith(notebook.path + path.sep);
+            if (inside && (!best || notebook.path.length > best.path.length)) best = notebook;
         }
+        if (best) return best;
 
         // Try to find project root
-        const projectRoot = this.findProjectRoot(path.dirname(filePath));
+        const projectRoot = findProjectRoot(path.dirname(filePath));
         if (projectRoot) {
             return this.registerNotebook(projectRoot);
         }
@@ -660,13 +648,9 @@ ${config.description || ''}
     /**
      * Remove a notebook from tracking (doesn't delete files)
      */
-    public removeNotebook(notebook: Notebook): void {
-        this.notebooks.delete(notebook.path);
-        this._onDidChangeNotebooks.fire();
-        if (this.currentNotebook?.path === notebook.path) {
-            this.currentNotebook = undefined;
-            this._onNotebookChanged.fire(undefined);
-        }
+    public async removeNotebook(notebook: Notebook): Promise<void> {
+        // The project list's change event rebuilds the notebooks.
+        await this.projectile.removeProject(notebook.path);
     }
 
     /**

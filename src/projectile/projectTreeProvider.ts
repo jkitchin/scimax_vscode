@@ -1,6 +1,8 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import { ProjectileManager, Project } from './projectileManager';
+import type { NotebookManager } from '../notebook/notebookManager';
+import { NotebookSectionItem, notebookSections, notebookSectionChildren } from '../notebook/notebookTreeProvider';
 
 /**
  * Tree item representing a project
@@ -8,11 +10,15 @@ import { ProjectileManager, Project } from './projectileManager';
 export class ProjectItem extends vscode.TreeItem {
     constructor(
         public readonly project: Project,
-        public readonly isCurrentProject: boolean
+        public readonly isCurrentProject: boolean,
+        expandable = false,
+        description?: string,
     ) {
-        super(project.name, vscode.TreeItemCollapsibleState.None);
+        super(project.name, expandable ? vscode.TreeItemCollapsibleState.Collapsed : vscode.TreeItemCollapsibleState.None);
 
-        this.tooltip = project.path;
+        this.tooltip = description ? `${description}\n${project.path}` : project.path;
+        // Stable across refreshes, so an expanded project stays expanded.
+        this.id = project.path;
         this.description = this.getDescription();
         this.iconPath = this.getIcon();
         this.contextValue = 'project';
@@ -68,23 +74,28 @@ export type ProjectSortBy = 'recent' | 'name' | 'name-desc';
 /**
  * Tree data provider for projects sidebar
  */
-export class ProjectTreeProvider implements vscode.TreeDataProvider<ProjectItem> {
-    private _onDidChangeTreeData = new vscode.EventEmitter<ProjectItem | undefined | null | void>();
+export class ProjectTreeProvider implements vscode.TreeDataProvider<vscode.TreeItem> {
+    private _onDidChangeTreeData = new vscode.EventEmitter<vscode.TreeItem | undefined | null | void>();
     readonly onDidChangeTreeData = this._onDidChangeTreeData.event;
 
     private filterText: string = '';
     private sortBy: ProjectSortBy = 'recent';
-    private treeView: vscode.TreeView<ProjectItem> | null = null;
+    private treeView: vscode.TreeView<vscode.TreeItem> | null = null;
 
-    constructor(private manager: ProjectileManager) {
-        // Refresh when projects change
+    /**
+     * With `notebooks`, each project expands into its notebook sections
+     * (recent files, drawings, collaborators, info).
+     */
+    constructor(private manager: ProjectileManager, private notebooks?: NotebookManager) {
+        // Refresh when projects change, and when a notebook config changes
         manager.onProjectsChanged(() => this.refresh());
+        notebooks?.onDidChangeNotebooks(() => this.refresh());
     }
 
     /**
      * Set the tree view reference for updating description
      */
-    setTreeView(treeView: vscode.TreeView<ProjectItem>): void {
+    setTreeView(treeView: vscode.TreeView<vscode.TreeItem>): void {
         this.treeView = treeView;
         this.updateDescription();
     }
@@ -135,15 +146,19 @@ export class ProjectTreeProvider implements vscode.TreeDataProvider<ProjectItem>
         return this.sortBy;
     }
 
-    getTreeItem(element: ProjectItem): vscode.TreeItem {
+    getTreeItem(element: vscode.TreeItem): vscode.TreeItem {
         return element;
     }
 
-    getChildren(element?: ProjectItem): Thenable<ProjectItem[]> {
-        if (element) {
-            // Projects don't have children
-            return Promise.resolve([]);
+    async getChildren(element?: vscode.TreeItem): Promise<vscode.TreeItem[]> {
+        if (element instanceof ProjectItem) {
+            const notebook = this.notebooks?.getNotebook(element.project.path);
+            return notebook ? notebookSections(notebook) : [];
         }
+        if (element instanceof NotebookSectionItem) {
+            return this.notebooks ? notebookSectionChildren(this.notebooks, element) : [];
+        }
+        if (element) return [];
 
         let projects = this.manager.getProjects();
         const currentFolders = vscode.workspace.workspaceFolders || [];
@@ -171,10 +186,11 @@ export class ProjectTreeProvider implements vscode.TreeDataProvider<ProjectItem>
             }
         });
 
-        const items = projects.map(project =>
-            new ProjectItem(project, currentPaths.has(project.path))
-        );
-
-        return Promise.resolve(items);
+        return projects.map(project => new ProjectItem(
+            project,
+            currentPaths.has(project.path),
+            !!this.notebooks,
+            this.notebooks?.getNotebook(project.path)?.description,
+        ));
     }
 }

@@ -2,23 +2,12 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import { NotebookManager, Notebook } from './notebookManager';
 
-type NotebookTreeItem = NotebookItem | NotebookSectionItem | NotebookFileItem | CollaboratorItem | InfoItem;
+/*
+ * The notebook part of the Projects view: under each project, its recent
+ * files, drawings, collaborators (from .scimax/config.json) and info.
+ */
 
-class NotebookItem extends vscode.TreeItem {
-    constructor(
-        public readonly notebook: Notebook,
-        public readonly collapsibleState: vscode.TreeItemCollapsibleState
-    ) {
-        super(notebook.name, collapsibleState);
-        this.tooltip = notebook.description || notebook.path;
-        this.id = notebook.path;
-        this.description = notebook.description || '';
-        this.iconPath = new vscode.ThemeIcon(notebook.hasGit ? 'repo' : 'folder');
-        this.contextValue = 'notebook';
-    }
-}
-
-class NotebookSectionItem extends vscode.TreeItem {
+export class NotebookSectionItem extends vscode.TreeItem {
     constructor(
         public readonly label: string,
         public readonly notebook: Notebook,
@@ -44,7 +33,7 @@ class NotebookSectionItem extends vscode.TreeItem {
     }
 }
 
-class NotebookFileItem extends vscode.TreeItem {
+export class NotebookFileItem extends vscode.TreeItem {
     constructor(
         public readonly filePath: string,
         public readonly notebook: Notebook
@@ -72,7 +61,7 @@ class NotebookFileItem extends vscode.TreeItem {
     }
 }
 
-class CollaboratorItem extends vscode.TreeItem {
+export class CollaboratorItem extends vscode.TreeItem {
     constructor(
         public readonly name: string,
         public readonly email: string,
@@ -86,7 +75,7 @@ class CollaboratorItem extends vscode.TreeItem {
     }
 }
 
-class InfoItem extends vscode.TreeItem {
+export class InfoItem extends vscode.TreeItem {
     constructor(
         public readonly label: string,
         public readonly value: string
@@ -97,98 +86,49 @@ class InfoItem extends vscode.TreeItem {
     }
 }
 
-export class NotebookTreeProvider implements vscode.TreeDataProvider<NotebookTreeItem> {
-    private _onDidChangeTreeData = new vscode.EventEmitter<NotebookTreeItem | undefined | null | void>();
-    readonly onDidChangeTreeData = this._onDidChangeTreeData.event;
+/** The sections under a project: files and drawings always, collaborators when it has some, info. */
+export function notebookSections(notebook: Notebook): NotebookSectionItem[] {
+    const sections = [
+        new NotebookSectionItem('Recent Files', notebook, 'files'),
+        new NotebookSectionItem('Drawings', notebook, 'drawings'),
+    ];
+    if (notebook.config) sections.push(new NotebookSectionItem('Collaborators', notebook, 'collaborators'));
+    sections.push(new NotebookSectionItem('Info', notebook, 'info'));
+    return sections;
+}
 
-    constructor(private notebookManager: NotebookManager) {
-        // Refresh when notebook changes
-        notebookManager.onDidChangeNotebooks(() => this.refresh());
+/** The items in one section. */
+export async function notebookSectionChildren(
+    manager: NotebookManager,
+    section: NotebookSectionItem,
+): Promise<vscode.TreeItem[]> {
+    const notebook = section.notebook;
+    switch (section.sectionType) {
+        case 'files':
+            return (await manager.getRecentFiles(notebook, 20)).map(f => new NotebookFileItem(f, notebook));
+        case 'drawings':
+            return (await manager.listDrawings(notebook)).map(f => {
+                const item = new NotebookFileItem(f, notebook);
+                item.iconPath = new vscode.ThemeIcon('symbol-misc');
+                item.contextValue = 'notebook-drawing';
+                // vscode.open uses the drawing's editor (Scimax Excalidraw)
+                item.command = { command: 'vscode.open', title: 'Open Drawing', arguments: [vscode.Uri.file(f)] };
+                return item;
+            });
+        case 'collaborators':
+            return (notebook.config?.collaborators || []).map(c => new CollaboratorItem(c.name, c.email, c.role));
+        case 'info':
+            return infoItems(notebook);
     }
+}
 
-    refresh(): void {
-        this._onDidChangeTreeData.fire();
-    }
-
-    getTreeItem(element: NotebookTreeItem): vscode.TreeItem {
-        return element;
-    }
-
-    async getChildren(element?: NotebookTreeItem): Promise<NotebookTreeItem[]> {
-        if (!element) {
-            // Root level: show all notebooks
-            const notebooks = this.notebookManager.getNotebooks();
-            return notebooks.map(nb => new NotebookItem(
-                nb,
-                vscode.TreeItemCollapsibleState.Collapsed
-            ));
-        }
-
-        if (element instanceof NotebookItem) {
-            // Show notebook sections
-            return [
-                new NotebookSectionItem('Recent Files', element.notebook, 'files'),
-                new NotebookSectionItem('Drawings', element.notebook, 'drawings'),
-                new NotebookSectionItem('Collaborators', element.notebook, 'collaborators'),
-                new NotebookSectionItem('Info', element.notebook, 'info')
-            ];
-        }
-
-        if (element instanceof NotebookSectionItem) {
-            switch (element.sectionType) {
-                case 'files':
-                    return this.getFileItems(element.notebook);
-                case 'drawings':
-                    return this.getDrawingItems(element.notebook);
-                case 'collaborators':
-                    return this.getCollaboratorItems(element.notebook);
-                case 'info':
-                    return this.getInfoItems(element.notebook);
-            }
-        }
-
-        return [];
-    }
-
-    private async getFileItems(notebook: Notebook): Promise<NotebookFileItem[]> {
-        const files = await this.notebookManager.getRecentFiles(notebook, 20);
-        return files.map(f => new NotebookFileItem(f, notebook));
-    }
-
-    private async getDrawingItems(notebook: Notebook): Promise<NotebookFileItem[]> {
-        const drawings = await this.notebookManager.listDrawings(notebook);
-        return drawings.map(f => {
-            const item = new NotebookFileItem(f, notebook);
-            item.iconPath = new vscode.ThemeIcon('symbol-misc');
-            item.contextValue = 'notebook-drawing';
-            // vscode.open uses the drawing's editor (Scimax Excalidraw)
-            item.command = { command: 'vscode.open', title: 'Open Drawing', arguments: [vscode.Uri.file(f)] };
-            return item;
-        });
-    }
-
-    private getCollaboratorItems(notebook: Notebook): CollaboratorItem[] {
-        const collaborators = notebook.config?.collaborators || [];
-        return collaborators.map(c => new CollaboratorItem(c.name, c.email, c.role));
-    }
-
-    private getInfoItems(notebook: Notebook): InfoItem[] {
-        const items: InfoItem[] = [];
-
-        items.push(new InfoItem('Path', notebook.path));
-
-        if (notebook.masterFile) {
-            items.push(new InfoItem('Master File', path.basename(notebook.masterFile)));
-        }
-
-        items.push(new InfoItem('Git', notebook.hasGit ? 'Yes' : 'No'));
-        items.push(new InfoItem('Created', new Date(notebook.created).toLocaleDateString()));
-        items.push(new InfoItem('Last Accessed', new Date(notebook.lastAccessed).toLocaleDateString()));
-
-        if (notebook.config?.keywords?.length) {
-            items.push(new InfoItem('Keywords', notebook.config.keywords.join(', ')));
-        }
-
-        return items;
-    }
+function infoItems(notebook: Notebook): InfoItem[] {
+    const items: InfoItem[] = [new InfoItem('Path', notebook.path)];
+    if (notebook.description) items.push(new InfoItem('Description', notebook.description));
+    if (notebook.masterFile) items.push(new InfoItem('Master File', path.basename(notebook.masterFile)));
+    items.push(new InfoItem('Git', notebook.hasGit ? 'Yes' : 'No'));
+    if (notebook.lastAccessed) items.push(new InfoItem('Last Opened', new Date(notebook.lastAccessed).toLocaleDateString()));
+    if (notebook.config?.keywords?.length) items.push(new InfoItem('Keywords', notebook.config.keywords.join(', ')));
+    if (notebook.config?.journalDirectory) items.push(new InfoItem('Journal', notebook.config.journalDirectory));
+    return items;
 }

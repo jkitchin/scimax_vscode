@@ -28,8 +28,8 @@ import {
     registerCiteActionCommand
 } from './references/providers';
 import { NotebookManager } from './notebook/notebookManager';
+import { notebookJournalDirectory } from './notebook/notebookJournal';
 import { registerNotebookCommands, checkPendingNavigation } from './notebook/commands';
-import { NotebookTreeProvider } from './notebook/notebookTreeProvider';
 import { OrgLinkProvider, MarkdownHeadingLinkProvider, registerOrgLinkCommands } from './org/orgLinkProvider';
 import { registerBuiltinFollowHandlers } from './adapters/linkFollowAdapter';
 import { registerSemanticTokenProvider } from './highlighting/semanticTokenProvider';
@@ -500,6 +500,23 @@ async function activateScimax(context: vscode.ExtensionContext) {
 
     // Register Context Help
     activationStep('registerContextHelp', () => registerContextHelp(context));
+
+    // Inside a notebook that has its own journal (journalDirectory in
+    // .scimax/config.json), the journal commands use that journal.
+    activationStep('notebookJournal', () => {
+        const follow = (editor: vscode.TextEditor | undefined) => {
+            // Keep the current journal while no file editor is active (panels, output).
+            if (!editor || editor.document.uri.scheme !== 'file') return;
+            journalManager.setNotebookDirectory(notebookJournalDirectory(editor.document.uri.fsPath));
+        };
+        follow(vscode.window.activeTextEditor);
+        context.subscriptions.push(
+            vscode.window.onDidChangeActiveTextEditor(follow),
+            vscode.workspace.onDidSaveTextDocument(doc => {
+                if (doc.uri.fsPath.endsWith(path.join('.scimax', 'config.json'))) follow(vscode.window.activeTextEditor);
+            }),
+        );
+    });
 
     // Watch for configuration changes
     context.subscriptions.push(
@@ -1042,24 +1059,13 @@ async function activateScimax(context: vscode.ExtensionContext) {
 
     // Initialize Notebook Manager
     await activationStepAsync('NotebookManager', async () => {
-        notebookManager = new NotebookManager(context);
+        notebookManager = new NotebookManager(context, projectileManager);
         await notebookManager.initialize();
         context.subscriptions.push({ dispose: () => notebookManager.dispose() });
     });
 
     // Register Notebook Commands (uses projectileManager for nb: link resolution)
     activationStep('registerNotebookCommands', () => registerNotebookCommands(context, notebookManager, projectileManager));
-
-    // Register Notebooks tree view (notebooks, recent files, collaborators, info)
-    activationStep('NotebookTreeProvider', () => {
-        const notebookTreeProvider = new NotebookTreeProvider(notebookManager);
-        context.subscriptions.push(
-            vscode.window.createTreeView('scimax.notebooks', {
-                treeDataProvider: notebookTreeProvider,
-                showCollapseAll: true
-            })
-        );
-    });
 
     // Check for pending navigation from notebook links opened in new window
     checkPendingNavigation(context).catch(err => {
@@ -1077,10 +1083,11 @@ async function activateScimax(context: vscode.ExtensionContext) {
 
     // Register Project Tree View with createTreeView for better control
     let projectTreeProvider!: ProjectTreeProvider;
-    let projectTreeView!: vscode.TreeView<ProjectItem>;
+    let projectTreeView!: vscode.TreeView<vscode.TreeItem>;
     activationStep('ProjectTreeProvider', () => {
-        projectTreeProvider = new ProjectTreeProvider(projectileManager);
-        projectTreeView = vscode.window.createTreeView<ProjectItem>('scimax.projects', {
+        // Projects expand into their notebook sections (one registry, one view).
+        projectTreeProvider = new ProjectTreeProvider(projectileManager, notebookManager);
+        projectTreeView = vscode.window.createTreeView<vscode.TreeItem>('scimax.projects', {
             treeDataProvider: projectTreeProvider,
             showCollapseAll: false
         });

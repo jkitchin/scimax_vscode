@@ -394,6 +394,14 @@ Each project in the tree shows:
   - Relative time (e.g., "2h ago", "3d ago") for recent projects
   - Empty for never-opened projects
 
+** ⚠️ Notebook Sections
+
+Each project also expands into its notebook sections: Recent Files, Drawings,
+Collaborators (when it has a =.scimax/config.json=) and Info, and its
+right-click menu has the notebook commands (master file, search, agenda, run
+command, archive and so on). The project list is the one registry for both;
+see [[file:16-notebook.org::*Notebooks in the Projects View][Notebooks in the Projects View]].
+
 ** ✅ Tree Interactions
 CLOSED: [2026-01-16 Fri 21:13]
 

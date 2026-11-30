@@ -100,6 +100,7 @@ export function registerNotebookCommands(
     notebookManager: NotebookManager,
     projectileManager: ProjectileManager
 ): void {
+    argManager = notebookManager;
     // Store context reference for pending navigation storage
     extensionContext = context;
 
@@ -518,8 +519,7 @@ export function registerNotebookCommands(
             );
 
             if (confirm === 'Remove') {
-                notebookManager.removeNotebook(target);
-                await notebookManager.save();
+                await notebookManager.removeNotebook(target);
                 vscode.window.showInformationMessage(`Removed ${target.name} from tracking`);
             }
         })
@@ -667,10 +667,17 @@ async function listProjectFiles(projectPath: string): Promise<string[]> {
  */
 type NotebookArg = { notebook?: Notebook } | Notebook;
 
+/** The manager whose notebooks a Projects-view row (which carries a project) names. */
+let argManager: NotebookManager | undefined;
+
 function notebookFromArg(arg: unknown): Notebook | undefined {
     if (!arg || typeof arg !== 'object') return undefined;
-    const a = arg as { notebook?: Notebook; path?: unknown; id?: unknown };
+    const a = arg as { notebook?: Notebook; project?: { path?: unknown }; path?: unknown; id?: unknown };
     if (a.notebook && typeof a.notebook.path === 'string') return a.notebook;
+    // A Projects-view row: its project, as a notebook
+    if (typeof a.project?.path === 'string') {
+        return argManager?.getNotebook(a.project.path) ?? argManager?.registerNotebook(a.project.path);
+    }
     if (typeof a.path === 'string' && typeof a.id === 'string') return arg as Notebook;
     return undefined;
 }
