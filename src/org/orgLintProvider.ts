@@ -139,6 +139,29 @@ export function registerOrgLintCommands(
         vscode.commands.registerCommand('scimax.org.lintCheckers', () => provider.showCheckers())
     );
 
+    // Quick fix: insert the missing blank line for blank-after-heading
+    context.subscriptions.push(
+        vscode.languages.registerCodeActionsProvider(
+            { language: 'org' },
+            {
+                provideCodeActions(document, _range, ctx) {
+                    return ctx.diagnostics
+                        .filter(d => d.source === 'org-lint' && d.code === 'blank-after-heading')
+                        .map(d => {
+                            const action = new vscode.CodeAction('Insert blank line', vscode.CodeActionKind.QuickFix);
+                            action.diagnostics = [d];
+                            action.isPreferred = true;
+                            action.edit = new vscode.WorkspaceEdit();
+                            const line = d.range.start.line;
+                            action.edit.insert(document.uri, document.lineAt(line).range.end, '\n');
+                            return action;
+                        });
+                }
+            },
+            { providedCodeActionKinds: [vscode.CodeActionKind.QuickFix] }
+        )
+    );
+
     // Clear diagnostics when documents close
     context.subscriptions.push(
         vscode.workspace.onDidCloseTextDocument(doc => {

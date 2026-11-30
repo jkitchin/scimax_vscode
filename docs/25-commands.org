@@ -1743,7 +1743,7 @@ Commands for checking org-mode document quality.
 | [[cmd:scimax.org.lint]]        | Run Linter         | -                  |
 | [[cmd:scimax.org.lintCheckers]]| Show Lint Checkers | -                  |
 
-** scimax.org.lint
+** 👀 scimax.org.lint
 
 Runs the org-mode linter on the current document. The linter checks for:
 - Duplicate IDs
@@ -1752,9 +1752,28 @@ Runs the org-mode linter on the current document. The linter checks for:
 - Unbalanced brackets and quotes
 - Invalid timestamps
 - Missing required properties
+- Missing blank line after a heading's metadata (=blank-after-heading=)
 - And more
 
 Results appear in the Problems panel.
+
+The =blank-after-heading= checker expects a blank line between a heading's
+metadata and its body text. The metadata is the heading line, any
+=SCHEDULED=/=DEADLINE=/=CLOSED= planning line, and any drawers directly after
+it (=:PROPERTIES:= ... =:END:=, =:LOGBOOK:= ... =:END:=). The issue is
+reported on the last metadata line. A following heading or end of file is not
+flagged. Put the cursor on the issue and press =Ctrl+.= to use the
+"Insert blank line" quick fix. Disable it with
+=scimax.org.lint.disabledCheckers=.
+
+#+begin_example
+,* TODO Task
+DEADLINE: <2026-12-01 Tue>
+:PROPERTIES:
+:ID: abc
+:END:
+Body text   <- flagged: Missing blank line after :END: of drawer
+#+end_example
 
 ** scimax.org.lintCheckers
 

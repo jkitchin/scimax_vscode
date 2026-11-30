@@ -611,6 +611,52 @@ DEADLINE: <2024-01-20 Sat>
     // Heading Level Skip Tests
     // =============================================================================
 
+    describe('blank-after-heading checker', () => {
+        const blanks = (content: string) =>
+            lintOrgDocument(content).filter(i => i.code === 'blank-after-heading');
+
+        it('flags body text directly after a heading', () => {
+            const issues = blanks('* Heading\nSome text\n');
+            expect(issues.length).toBe(1);
+            expect(issues[0].range.start.line).toBe(0);
+        });
+
+        it('flags body text directly after a planning line', () => {
+            const issues = blanks('* TODO Task\nDEADLINE: <2026-12-01 Tue>\nSome text\n');
+            expect(issues.length).toBe(1);
+            expect(issues[0].range.start.line).toBe(1);
+        });
+
+        it('flags body text directly after a property drawer :END:', () => {
+            const issues = blanks('* Heading\nSCHEDULED: <2026-12-01 Tue>\n:PROPERTIES:\n:ID: x\n:END:\nText\n');
+            expect(issues.length).toBe(1);
+            expect(issues[0].range.start.line).toBe(4);
+            expect(issues[0].message).toContain(':END:');
+        });
+
+        it('treats a LOGBOOK drawer after properties as metadata', () => {
+            const issues = blanks('* H\n:PROPERTIES:\n:ID: x\n:END:\n:LOGBOOK:\nCLOCK: [2026-01-01 Thu 10:00]\n:END:\nText\n');
+            expect(issues.length).toBe(1);
+            expect(issues[0].range.start.line).toBe(6);
+        });
+
+        it('does not flag when a blank line is present', () => {
+            expect(blanks('* H\nSCHEDULED: <2026-12-01 Tue>\n:PROPERTIES:\n:ID: x\n:END:\n\nText\n').length).toBe(0);
+            expect(blanks('* H\n\nText\n').length).toBe(0);
+        });
+
+        it('does not flag consecutive headings or end of file', () => {
+            expect(blanks('* A\n** B\n* C').length).toBe(0);
+            expect(blanks('* A\n:PROPERTIES:\n:ID: x\n:END:').length).toBe(0);
+        });
+
+        it('checks nested headings', () => {
+            const issues = blanks('* A\n\n** B\ntext\n');
+            expect(issues.length).toBe(1);
+            expect(issues[0].range.start.line).toBe(2);
+        });
+    });
+
     describe('heading-level-skip checker', () => {
         it('should detect level skip from 1 to 3', () => {
             const content = `* Level 1

@@ -910,6 +910,78 @@ const literalDollar: OrgLintChecker = {
     }
 };
 
+/**
+ * Require a blank line between a heading's metadata and its body.
+ *
+ * The metadata of a heading is the heading line itself, followed by any
+ * planning line(s) (SCHEDULED/DEADLINE/CLOSED) and any drawers placed directly
+ * after it (:PROPERTIES: ... :END:, :LOGBOOK: ... :END:). If the first line
+ * after that metadata is body text, a blank line is expected. A following
+ * heading, a blank line, or end of file is fine.
+ */
+const blankAfterHeading: OrgLintChecker = {
+    id: 'blank-after-heading',
+    name: 'Blank Line After Heading',
+    description: 'Reports body text that directly follows a heading, planning line, or property drawer without a blank line',
+    check(doc: OrgDocumentNode, text: string, lines: string[]): LintIssue[] {
+        const issues: LintIssue[] = [];
+        const planningRe = /^\s*(SCHEDULED|DEADLINE|CLOSED):/;
+        const drawerStartRe = /^\s*:[\w-]+:\s*$/;
+        const drawerEndRe = /^\s*:END:\s*$/i;
+        const headingRe = /^\*+\s/;
+
+        function checkHeadline(headline: HeadlineElement): void {
+            let i = headline.properties.lineNumber - 1; // heading line (0-based)
+            let last = i;
+            let what = 'heading';
+            i++;
+
+            // Planning lines
+            while (i < lines.length && planningRe.test(lines[i])) {
+                last = i;
+                what = 'planning line';
+                i++;
+            }
+
+            // Drawers directly after heading/planning (PROPERTIES, LOGBOOK, ...)
+            while (i < lines.length && drawerStartRe.test(lines[i]) && !drawerEndRe.test(lines[i])) {
+                let j = i + 1;
+                while (j < lines.length && !drawerEndRe.test(lines[j]) && !headingRe.test(lines[j])) {
+                    j++;
+                }
+                if (j >= lines.length || !drawerEndRe.test(lines[j])) {
+                    break; // unclosed drawer: incomplete-drawer reports it
+                }
+                last = j;
+                what = ':END: of drawer';
+                i = j + 1;
+            }
+
+            if (i < lines.length) {
+                const next = lines[i];
+                if (next.trim() !== '' && !headingRe.test(next)) {
+                    issues.push({
+                        range: lineRange(last, 0, lines[last].length),
+                        message: `Missing blank line after ${what}`,
+                        severity: vscode.DiagnosticSeverity.Information,
+                        code: 'blank-after-heading'
+                    });
+                }
+            }
+
+            for (const child of headline.children) {
+                checkHeadline(child);
+            }
+        }
+
+        for (const headline of doc.children) {
+            checkHeadline(headline);
+        }
+
+        return issues;
+    }
+};
+
 // =============================================================================
 // Checker Registry
 // =============================================================================
@@ -932,6 +1004,7 @@ export const ALL_CHECKERS: OrgLintChecker[] = [
     planningInactive,
     headingLevelSkip,
     literalDollar,
+    blankAfterHeading,
 ];
 
 // =============================================================================
