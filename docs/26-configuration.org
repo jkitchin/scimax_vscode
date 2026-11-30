@@ -1538,6 +1538,22 @@ Configure the project-based notebook system.
   open in VS Code, TODO status on linked shapes); =pomdtr= is the Excalidraw
   Editor extension. =.excalidraw.png= always opens in the extension.
 
+*** ⚠️ scimax.links.openExternally
+
+- *Type*: array of strings
+- *Default*: Office, OpenDocument and iWork documents, Visio, Publisher,
+  Project, OneNote, =.msg=, =.eml=, =.zip=, =.dmg=, =.pkg=, =.exe=, =.msi=
+- *Description*: File extensions (without the dot) that a file link opens in
+  the system's default app instead of VS Code. Setting it replaces the
+  default list. See [[file:05-links.org::#open-externally][Office Documents and Other Files]].
+
+*Example*:
+#+begin_src json
+{
+  "scimax.links.openExternally": ["pptx", "docx", "xlsx", "pdf"]
+}
+#+end_src
+
 *** scimax.excalidraw.linkWithId
 
 - *Type*: boolean

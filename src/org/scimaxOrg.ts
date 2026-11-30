@@ -4,7 +4,7 @@
  */
 
 import * as vscode from 'vscode';
-import { isViewable, openViewable } from '../utils/openViewable';
+import { isViewable, openViewable, opensExternally, openExternally } from '../utils/openViewable';
 import { openMailto } from './mail';
 import { pushKill, killRange } from '../killRing/commands';
 import { setContextKey, trackEditorContext } from '../utils/contextKeys';
@@ -3646,6 +3646,12 @@ async function openFileLink(url: string, currentDocument: vscode.TextDocument): 
     // An image or drawing with no ::search opens as a picture, not as text
     if (!searchPart && filePath && isViewable(targetUri.fsPath)) {
         await openViewableLink(targetUri);
+        return;
+    }
+
+    // Office documents and the like open in the system's default app
+    if (filePath && opensExternally(targetUri.fsPath)) {
+        await openExternally(targetUri);
         return;
     }
 
