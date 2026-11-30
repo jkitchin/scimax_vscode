@@ -23,8 +23,10 @@ describe('notebookJournalDirectory', () => {
 
     it('keeps an absolute journalDirectory and expands ~', () => {
         const proj = path.join(home, 'proj');
-        notebook(proj, { journalDirectory: '/data/j' });
-        expect(notebookJournalDirectory(path.join(proj, 'a.org'), home)).toBe(path.resolve('/data/j'));
+        // Fully absolute on every platform (with the drive on Windows)
+        const absolute = path.join(path.parse(home).root, 'data', 'j');
+        notebook(proj, { journalDirectory: absolute });
+        expect(notebookJournalDirectory(path.join(proj, 'a.org'), home)).toBe(absolute);
         notebook(proj, { journalDirectory: '~/j' });
         expect(notebookJournalDirectory(path.join(proj, 'a.org'), home)).toBe(path.join(home, 'j'));
     });
