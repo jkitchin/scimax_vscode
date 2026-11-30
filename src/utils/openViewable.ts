@@ -54,6 +54,47 @@ export async function openViewable(uri: vscode.Uri, viewColumn?: vscode.ViewColu
     await vscode.commands.executeCommand('vscode.open', uri, viewColumn);
 }
 
+/**
+ * File types VS Code cannot show (Office and iWork documents, archives). A
+ * link to one opens it in the system's default app instead.
+ */
+export const DEFAULT_OPEN_EXTERNALLY = [
+    'doc', 'docx', 'docm', 'dot', 'dotx', 'rtf', 'odt', 'pages',
+    'ppt', 'pptx', 'pptm', 'pps', 'ppsx', 'pot', 'potx', 'odp', 'key',
+    'xls', 'xlsx', 'xlsm', 'xlsb', 'ods', 'numbers',
+    'vsd', 'vsdx', 'pub', 'mpp', 'one', 'msg', 'eml',
+    'zip', 'dmg', 'pkg', 'exe', 'msi',
+];
+
+/** Extensions (lower case, no dot) from scimax.links.openExternally. */
+function externalExtensions(): Set<string> {
+    const setting = vscode.workspace.getConfiguration('scimax.links').get<unknown>('openExternally');
+    const list = Array.isArray(setting) ? setting : DEFAULT_OPEN_EXTERNALLY;
+    return new Set(list.map(e => String(e).toLowerCase().replace(/^\*?\./, '')));
+}
+
+/** True when a link to this file should open in the system's default app. */
+export function opensExternally(filePath: string): boolean {
+    const ext = path.extname(filePath).toLowerCase().slice(1);
+    return ext !== '' && externalExtensions().has(ext);
+}
+
+/**
+ * Open a file in the system's default app (PowerPoint, Word, Keynote, ...),
+ * as `open` / `xdg-open` / `start` would. A missing file is reported, not
+ * created.
+ */
+export async function openExternally(uri: vscode.Uri): Promise<void> {
+    try {
+        await vscode.workspace.fs.stat(uri);
+    } catch {
+        vscode.window.showWarningMessage(`File not found: ${uri.fsPath}`);
+        return;
+    }
+    const ok = await vscode.env.openExternal(uri);
+    if (!ok) vscode.window.showErrorMessage(`Could not open ${path.basename(uri.fsPath)} with the system's default app`);
+}
+
 /** The file of the active tab, text or custom editor. */
 function activeFile(): vscode.Uri | undefined {
     const input = vscode.window.tabGroups.activeTabGroup.activeTab?.input;

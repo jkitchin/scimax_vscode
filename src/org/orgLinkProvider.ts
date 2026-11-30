@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { isViewable, openViewable } from '../utils/openViewable';
+import { isViewable, openViewable, opensExternally, openExternally } from '../utils/openViewable';
 import * as path from 'path';
 import * as fs from 'fs';
 import { getDatabase } from '../database/lazyDb';
@@ -1080,6 +1080,12 @@ export function registerOrgLinkCommands(context: vscode.ExtensionContext): void 
                         return;
                     }
                     await openViewable(uri);
+                    return;
+                }
+
+                // Office documents and the like open in the system's default app
+                if (opensExternally(file)) {
+                    await openExternally(uri);
                     return;
                 }
 

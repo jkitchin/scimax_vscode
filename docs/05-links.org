@@ -162,20 +162,20 @@ Click on a link or use this command to:
 - Open files in VS Code (or associated application)
 - Jump to internal targets
 
-** ✅ Link Behavior by Type
-CLOSED: [2026-10-22 Thu 09:46]
+** 👀 Link Behavior by Type
 
-| Link Type    | Behavior                              |
-|--------------+---------------------------------------|
-| https://     | Opens in default browser              |
-| http://      | Opens in default browser              |
-| file:        | Opens in VS Code or associated app    |
-| file: (dir)  | Opens the directory in dired          |
-| mailto:      | Opens default email client            |
-| #custom-id   | Jumps to heading with CUSTOM_ID       |
-| *Heading     | Jumps to heading with that title      |
-| id:          | Jumps to entry with that ID property  |
-| nb:          | Opens file in a notebook project      |
+| Link Type                 | Behavior                             |
+|---------------------------+--------------------------------------|
+| https://                  | Opens in default browser             |
+| http://                   | Opens in default browser             |
+| file:                     | Opens in VS Code or associated app   |
+| file: (dir)               | Opens the directory in dired         |
+| file: (.pptx, .docx, ...) | Opens in the system's default app    |
+| mailto:                   | Opens default email client           |
+| #custom-id                | Jumps to heading with CUSTOM_ID      |
+| *Heading                  | Jumps to heading with that title     |
+| id:                       | Jumps to entry with that ID property |
+| nb:                       | Opens file in a notebook project     |
 
 ** ✅ Link Display (Descriptive vs Literal)
 CLOSED: [2026-10-30 Fri 09:37]
@@ -301,6 +301,38 @@ A link to a directory, such as =[[file:../src/]]=, opens the directory in
 dired ([[cmd:scimax.dired.open]]) instead of the "this is a directory" page VS
 Code would otherwise show. This works for Ctrl+click, =C-c C-o=, and links in
 the agenda hover preview.
+
+** ⚠️ Office Documents and Other Files VS Code Cannot Open
+:PROPERTIES:
+:CUSTOM_ID: open-externally
+:END:
+
+A link to a file VS Code cannot show, such as a PowerPoint deck or Word
+document, opens in the system's default app (PowerPoint, Word, Keynote, ...),
+as =open= on macOS, =xdg-open= on Linux or =start= on Windows would:
+
+#+begin_example
+[[file:talks/group-meeting.pptx][Group meeting slides]]
+[[file:~/Documents/proposal.docx]]
+#+end_example
+
+This works for Ctrl+click and =C-c C-o=. A missing file is reported instead of
+being created empty, as a missing text file would be. A =::search= part is
+ignored.
+
+The extensions are set by =scimax.links.openExternally=. The default covers
+Word, PowerPoint, Excel, OpenDocument and iWork files, Visio, Publisher,
+Project, OneNote, mail files (=.msg=, =.eml=) and archives and installers
+(=.zip=, =.dmg=, =.pkg=, =.exe=, =.msi=). Add an extension to send it out too,
+for example =pdf= to read PDFs in Preview or Acrobat rather than in VS Code:
+
+#+begin_src json
+{
+  "scimax.links.openExternally": ["pptx", "docx", "xlsx", "pdf"]
+}
+#+end_src
+
+Setting the list replaces the default, so include every extension you want.
 
 ** ✅ File Links with Line Numbers
 CLOSED: [2026-01-15 Thu 19:32]

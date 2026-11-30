@@ -8709,6 +8709,12 @@
           "default": "scimax",
           "description": "Editor that clicking an Excalidraw link in an org file opens. .excalidraw.png always uses the Excalidraw extension."
         },
+        "scimax.links.openExternally": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["doc", "docx", "docm", "dot", "dotx", "rtf", "odt", "pages", "ppt", "pptx", "pptm", "pps", "ppsx", "pot", "potx", "odp", "key", "xls", "xlsx", "xlsm", "xlsb", "ods", "numbers", "vsd", "vsdx", "pub", "mpp", "one", "msg", "eml", "zip", "dmg", "pkg", "exe", "msi"],
+          "description": "File extensions (without the dot) that a file link opens in the system's default app (PowerPoint, Word, Keynote, ...) instead of VS Code"
+        },
         "scimax.excalidraw.linkWithId": {
           "type": "boolean",
           "default": true,
