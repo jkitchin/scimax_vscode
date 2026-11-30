@@ -21,7 +21,7 @@ describe('indexScope', () => {
         fs.writeFileSync(path.join(dir, 'archive', 'old.org'), '* TODO old\n');
     });
     afterEach(() => {
-        try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* Windows may hold a db open */ }
+        fs.rmSync(dir, { recursive: true, force: true });
     });
 
     it('underRoots: inside a folder root, equal to a file root, not a look-alike prefix', () => {
@@ -58,7 +58,7 @@ describe('indexScope', () => {
 
     it('indexFile indexes a forced file in an excluded folder and skips its neighbour', async () => {
         const keep = path.join(dir, 'archive', 'keep.org'), old = path.join(dir, 'archive', 'old.org');
-        const db = new ScimaxDbCore({ dbPath: path.join(dir, 'test.db'), ignorePatterns: [glob(path.join(dir, 'archive')) + '/**'] });
+        const db = new ScimaxDbCore({ dbPath: ':memory:', ignorePatterns: [glob(path.join(dir, 'archive')) + '/**'] });
         await db.initialize();
         try {
             db.setForcedFiles([keep]);

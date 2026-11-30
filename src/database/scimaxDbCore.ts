@@ -555,6 +555,7 @@ export interface IndexResult {
 }
 
 export interface ScimaxDbCoreOptions {
+    /** Database file, or ':memory:' for a private in-memory database (tests). */
     dbPath: string;
     ignorePatterns?: string[];
     /** scimax.db.fileExtensions; default DEFAULT_FILE_EXTENSIONS (org, md) */
@@ -805,15 +806,19 @@ export class ScimaxDbCore {
     // ----------------------------------------------------------
 
     public async initialize(): Promise<void> {
-        const dir = path.dirname(this.options.dbPath);
-        if (!fs.existsSync(dir)) {
-            fs.mkdirSync(dir, { recursive: true });
+        const inMemory = this.options.dbPath === ':memory:';
+        if (!inMemory) {
+            const dir = path.dirname(this.options.dbPath);
+            if (!fs.existsSync(dir)) {
+                fs.mkdirSync(dir, { recursive: true });
+            }
         }
 
         const { createClient } = await loadLibsqlClient();
-        this.db = createClient({ url: `file:${this.options.dbPath}` });
+        this.db = createClient({ url: inMemory ? ':memory:' : `file:${this.options.dbPath}` });
 
-        await this.db.execute('PRAGMA journal_mode = WAL');
+        // WAL is a file journal; an in-memory database has none
+        if (!inMemory) await this.db.execute('PRAGMA journal_mode = WAL');
         await this.db.execute('PRAGMA busy_timeout = 30000');
 
         await this.createSchema();
