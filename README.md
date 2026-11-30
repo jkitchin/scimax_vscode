@@ -5,15 +5,7 @@
 
 <img src="./media/scimax-logo.png" width="200" />
 
-A scientific computing environment for VS Code inspired by [Scimax](https://github.com/jkitchin/scimax), the Emacs-based starter kit for scientists and engineers. This project is 100% vibe-engineered with Claude Code. I have endeavored to make sure it is well tested, and used Claude Code to audit it for security and performance issues. I personally use this almost daily.
-
-## Roadmap
-
-For time being, I envision this remaining a mono-repository. That is for practical reasons. As the sole maintainer at the moment, I don't have bandwidth to manage many repositories. I also see this as a "batteries included", low friction path to get org-mode in the hands of as many people as possible.
-
-I anticipate several months of bug fixes and feature parity efforts. Those should be reported at https://github.com/jkitchin/scimax_vscode/issues. I am trying to extend some ideas from org-mode to Markdown so it is easier to go between these formats.
-
-My plan is to keep the major version at 0.x.x until it seems "stable", that is not many bug reports, or mostly feature requests. At that point, I plan to separate out the scimax  org-parser and non-extension code into a standalone library that will be available on npm to allow additional packages / extensions to be easily built using it. Then, we will have scimax 1.x.x. I do not anticipate any change in functionality for this, but it will add some maintenance and release complexity. I do not know exactly when that will be, but hopefully by Summer 2026, and sooner if all goes well.
+A scientific computing environment for VS Code inspired by [Scimax](https://github.com/jkitchin/scimax), the Emacs-based starter kit for scientists and engineers. This project is agentically engineered with Claude Code. I have endeavored to make sure it is well tested, and used Claude Code to audit it for security and performance issues. This has replaced Emacs for me, and I personally use it daily.
 
 ## Installation
 
@@ -1040,13 +1032,13 @@ The source block execution system (Babel) is inspired by org-babel, which pionee
 
 ### Thank You
 
-Special thanks to the Emacs community and all the developers who have built these incredible tools over the years. While this is a clean-room reimplementation for VS Code, the ideas and workflows we're implementing come from decades of innovation in the Emacs ecosystem.
+Special thanks to the Emacs community and all the developers who have built these incredible tools over the years. While this is a new reimplementation in Typescript for VS Code, the ideas and workflows we're implementing come from decades of innovation in the Emacs ecosystem.
 
  # Should you use this?
 
  I hope so; I use it every day. I have used the previous version of scimax for over a decade in Emacs. So why VS Code now? I have increasingly needed to use VS Code to work with a Kubernetes cluster we use in my research group, and my students have all migrated to VS Code and away from Emacs.
 
- I was never able to get anything resembling the Emacs experience on my own because I lack familiarity with Typescript and the way VS Code works. Claude Code changed that dramatically, and in just a few weeks I was able to create nearly the same Emacs experience I am accustomed to in VS Code, i.e. similar key bindings, similar functionality, across every dimension of org-mode, org-ref, and all the scimax tools I built over the past decade. VS Code is not like Emacs, and it is not generally possible to get exact feature parity; but I think we get pretty close. I was even able to extend much of this to markdown and LaTeX to provide a first-class scientific writing tool.
+ I was never able to get anything resembling the Emacs experience in VS Code on my own because I lack familiarity with Typescript and the way VS Code works. Claude Code changed that dramatically, and in just a few weeks I was able to create nearly the same Emacs experience I am accustomed to in VS Code, i.e. similar key bindings, similar functionality, across every dimension of org-mode, org-ref, and all the scimax tools I built over the past decade. VS Code is not like Emacs, and it is not generally possible to get exact feature parity; but I think we get pretty close. I was even able to extend much of this to markdown and LaTeX to provide a first-class scientific writing tool.
 
  Are there risks you should be aware of? org-mode in Emacs was created in 2003, and has over two decades of community development and experience. scimax in VS Code does not have that yet. I hope we will build that over time.
 
