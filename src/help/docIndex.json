@@ -1,6 +1,6 @@
 {
-  "buildDate": "2026-11-29T18:30:18.011Z",
-  "count": 3852,
+  "buildDate": "2026-11-30T00:33:07.850Z",
+  "count": 3855,
   "entries": [
     {
       "heading": "Scimax VS Code",
@@ -1254,7 +1254,7 @@
       "heading": "Quick Start by Use Case",
       "level": 1,
       "file": "00-index.org",
-      "line": 554,
+      "line": 555,
       "content": "",
       "path": [],
       "commands": [],
@@ -1269,7 +1269,7 @@
       "heading": "I want to...",
       "level": 2,
       "file": "00-index.org",
-      "line": 556,
+      "line": 557,
       "content": "",
       "path": [
         "Quick Start by Use Case"
@@ -1284,7 +1284,7 @@
       "heading": "Take notes and organize information",
       "level": 3,
       "file": "00-index.org",
-      "line": 558,
+      "line": 559,
       "content": "- Start with [[file:01-getting-started.org][Getting Started]] - Learn [[file:01.5-basic-syntax.org][Basic Syntax]] for formatting text - Learn [[file:02-document-structure.org][Document Structure]] for headings and organization - Use [[file:15-capture.org][Capture]] for quick note-taking - Search with [[file:18-database-search.org][Database and Search]]",
       "path": [
         "Quick Start by Use Case",
@@ -1319,7 +1319,7 @@
       "heading": "Manage tasks and projects",
       "level": 3,
       "file": "00-index.org",
-      "line": 565,
+      "line": 566,
       "content": "- Set up tasks with [[file:03-todo-items.org][TODO Items]] - Add dates with [[file:06-timestamps.org][Timestamps]] - View agenda with [[file:13-agenda.org][Agenda]] - Organize projects with [[file:17-projectile.org][Projectile]] or [[file:16-notebook.org][Notebook]]",
       "path": [
         "Quick Start by Use Case",
@@ -1353,7 +1353,7 @@
       "heading": "Write scientific documents",
       "level": 3,
       "file": "00-index.org",
-      "line": 571,
+      "line": 572,
       "content": "- Execute code with [[file:07-source-blocks.org][Source Code Blocks]] - Preview math with [[file:11-latex-preview.org][LaTeX Preview]] - Manage citations with [[file:19-references.org][References]] - Export with [[file:10-export.org][Export]]",
       "path": [
         "Quick Start by Use Case",
@@ -1386,7 +1386,7 @@
       "heading": "Keep a journal",
       "level": 3,
       "file": "00-index.org",
-      "line": 577,
+      "line": 578,
       "content": "- Set up with [[file:14-journal.org][Journal]] - Use templates from [[file:15-capture.org][Capture]] - Navigate entries with [[file:21-navigation.org][Navigation]]",
       "path": [
         "Quick Start by Use Case",
@@ -1412,7 +1412,7 @@
       "heading": "Navigate efficiently",
       "level": 3,
       "file": "00-index.org",
-      "line": 582,
+      "line": 583,
       "content": "- Learn [[file:21-navigation.org][Navigation]] techniques - Master [[file:23-speed-commands.org][Speed Commands]] - Use [[file:22-hydra-menus.org][Hydra Menus]] for discovery - Reference [[file:24-keybindings.org][Keybindings]]",
       "path": [
         "Quick Start by Use Case",
@@ -1444,7 +1444,7 @@
       "heading": "Programmatically modify org files",
       "level": 3,
       "file": "00-index.org",
-      "line": 588,
+      "line": 589,
       "content": "CLOSED: [2026-01-16 Fri 20:04] - Use the [[file:27-org-api.org][Org API]] in TypeScript source blocks - Bulk update TODO states, properties, and tags - Extract and transform table data - Automate repetitive org file operations",
       "path": [
         "Quick Start by Use Case",
@@ -1479,7 +1479,7 @@
       "heading": "Configure the extension",
       "level": 3,
       "file": "00-index.org",
-      "line": 595,
+      "line": 596,
       "content": "CLOSED: [2026-01-16 Fri 20:04] - See all options in [[file:26-configuration.org][Configuration]] - Set up keybindings with [[file:24-keybindings.org][Keybindings]] - Customize menus with [[file:22-hydra-menus.org][Hydra Menus]]",
       "path": [
         "Quick Start by Use Case",
@@ -1510,7 +1510,7 @@
       "heading": "Navigation",
       "level": 1,
       "file": "00-index.org",
-      "line": 601,
+      "line": 602,
       "content": "- Index: [[file:00-index.org][Documentation Index]] - Next: [[file:01-getting-started.org][Getting Started]]",
       "path": [],
       "commands": [],
@@ -44335,7 +44335,46 @@
       "level": 3,
       "file": "14-journal.org",
       "line": 90,
-      "content": "CLOSED: [2026-01-16 Fri 21:08] Directory where journal files are stored. If empty, defaults to ~/scimax-journal. #+begin_src json { \"scimax.journal.directory\": \"~/Documents/journal\" } #+end_src You can also use absolute paths or paths starting with ~ for your home directory.",
+      "content": "Directory where journal files are stored. If empty, defaults to ={scimax.directory}/journal=. #+begin_src json { \"scimax.journal.directory\": \"~/Documents/journal\" } #+end_src You can also use absolute paths or paths starting with ~ for your home directory. A relative path is relative to where it is set: in a project's =.vscode/settings.json= it is relative to the workspace folder (so =\"journal\"= keeps working wherever the project is cloned), and in your user settings it is relative to =scimax.di",
+      "path": [
+        "Getting Started",
+        "Configuration"
+      ],
+      "commands": [
+        "scimax.journal.directory",
+        "scimax.directory",
+        "scimax.di"
+      ],
+      "keybindings": [],
+      "keywords": [
+        "directory",
+        "journal",
+        "stored",
+        "empty",
+        "defaults",
+        "beginsrc",
+        "json",
+        "documentsjournal",
+        "endsrc",
+        "absolute",
+        "paths",
+        "starting",
+        "home",
+        "relative",
+        "path",
+        "set",
+        "project",
+        "vscodesettingsjson",
+        "workspace",
+        "folder"
+      ]
+    },
+    {
+      "heading": "Project journals",
+      "level": 3,
+      "file": "14-journal.org",
+      "line": 107,
+      "content": "A notebook can have its own journal. Set =journalDirectory= in its =.scimax/config.json= (see [[file:16-notebook.org::*Configuration Fields][Configuration Fields]]): #+begin_src json { \"name\": \"my-project\", \"journalDirectory\": \"journal\" } #+end_src While the active file is inside that notebook (the nearest directory above it with a =.scimax/config.json=), the journal commands (today, yesterday, the calendar, journal search) use =my-project/journal/= instead of =scimax.journal.directory=. Opening",
       "path": [
         "Getting Started",
         "Configuration"
@@ -44345,31 +44384,33 @@
       ],
       "keybindings": [],
       "keywords": [
-        "closed",
-        "2026-01-16",
-        "fri",
-        "2108",
-        "directory",
+        "project",
+        "journals",
+        "notebook",
+        "own",
         "journal",
-        "stored",
-        "empty",
-        "defaults",
-        "scimax-journal",
+        "set",
+        "journaldirectory",
+        "scimaxconfigjson",
+        "file16-notebookorgconfiguration",
+        "fields",
+        "configuration",
         "beginsrc",
         "json",
-        "documentsjournal",
+        "name",
+        "my-project",
         "endsrc",
-        "absolute",
-        "paths",
-        "starting",
-        "home"
+        "while",
+        "active",
+        "inside",
+        "nearest"
       ]
     },
     {
       "heading": "scimax.journal.format",
       "level": 3,
       "file": "14-journal.org",
-      "line": 103,
+      "line": 127,
       "content": "CLOSED: [2026-01-16 Fri 21:08] Choose between org-mode or Markdown format for journal entries. #+begin_src json { \"scimax.journal.format\": \"org\"  // or \"markdown\" } #+end_src Default: org",
       "path": [
         "Getting Started",
@@ -44402,7 +44443,7 @@
       "heading": "scimax.journal.template",
       "level": 3,
       "file": "14-journal.org",
-      "line": 116,
+      "line": 140,
       "content": "CLOSED: [2026-01-16 Fri 21:08] The default template to use when creating new entries. #+begin_src json { \"scimax.journal.template\": \"default\" } #+end_src Available built-in templates: default, minimal, research, meeting, standup",
       "path": [
         "Getting Started",
@@ -44438,7 +44479,7 @@
       "heading": "scimax.journal.dateFormat",
       "level": 3,
       "file": "14-journal.org",
-      "line": 129,
+      "line": 153,
       "content": "CLOSED: [2026-01-16 Fri 21:08] Date format for file names (currently only YYYY-MM-DD is supported). #+begin_src json { \"scimax.journal.dateFormat\": \"YYYY-MM-DD\" } #+end_src Default: YYYY-MM-DD",
       "path": [
         "Getting Started",
@@ -44471,7 +44512,7 @@
       "heading": "scimax.journal.autoTimestamp",
       "level": 3,
       "file": "14-journal.org",
-      "line": 142,
+      "line": 166,
       "content": "CLOSED: [2026-01-16 Fri 21:08] Automatically add timestamps when using the quick log feature. #+begin_src json { \"scimax.journal.autoTimestamp\": true } #+end_src Default: true",
       "path": [
         "Getting Started",
@@ -44503,7 +44544,7 @@
       "heading": "scimax.journal.weekStartsOn",
       "level": 3,
       "file": "14-journal.org",
-      "line": 155,
+      "line": 179,
       "content": "CLOSED: [2026-01-16 Fri 21:08] First day of the week for calendar and week views. #+begin_src json { \"scimax.journal.weekStartsOn\": \"monday\"  // or \"sunday\" } #+end_src Default: monday",
       "path": [
         "Getting Started",
@@ -44535,7 +44576,7 @@
       "heading": "Journal Templates",
       "level": 1,
       "file": "14-journal.org",
-      "line": 168,
+      "line": 192,
       "content": "CLOSED: [2026-01-16 Fri 21:08] Templates define the structure of new journal entries. Scimax provides several built-in templates and supports custom templates.",
       "path": [],
       "commands": [],
@@ -44563,7 +44604,7 @@
       "heading": "Built-in Templates",
       "level": 2,
       "file": "14-journal.org",
-      "line": 173,
+      "line": 197,
       "content": "CLOSED: [2026-01-16 Fri 21:08]",
       "path": [
         "Journal Templates"
@@ -44583,7 +44624,7 @@
       "heading": "default",
       "level": 3,
       "file": "14-journal.org",
-      "line": 176,
+      "line": 200,
       "content": "CLOSED: [2026-01-16 Fri 21:08] A balanced template suitable for general daily journaling with tasks, notes, and a timestamped log. #+begin_src org #+TITLE: {{date}} - {{weekday}} #+DATE: {{date}} ,* Tasks - [ ] ,* Notes ,* Log #+end_src",
       "path": [
         "Journal Templates",
@@ -44618,7 +44659,7 @@
       "heading": "minimal",
       "level": 3,
       "file": "14-journal.org",
-      "line": 193,
+      "line": 217,
       "content": "CLOSED: [2026-01-16 Fri 21:08] A minimal template with just a notes section, ideal for free-form journaling. #+begin_src org #+TITLE: {{date}} #+DATE: {{date}} ,* Notes #+end_src",
       "path": [
         "Journal Templates",
@@ -44649,7 +44690,7 @@
       "heading": "research",
       "level": 3,
       "file": "14-journal.org",
-      "line": 205,
+      "line": 229,
       "content": "CLOSED: [2026-01-16 Fri 21:08] Designed for research work, with sections for goals, experiments, results, and references. #+begin_src org #+TITLE: Research Log - {{date}} #+DATE: {{date}} #+AUTHOR: {{author}} ,* Goals for Today - [ ] ,* Experiments ,* Results ,* Next Steps ,* References #+end_src",
       "path": [
         "Journal Templates",
@@ -44684,7 +44725,7 @@
       "heading": "meeting",
       "level": 3,
       "file": "14-journal.org",
-      "line": 227,
+      "line": 251,
       "content": "CLOSED: [2026-01-16 Fri 21:08] Structured template for meeting notes with attendees, agenda, and action items. #+begin_src org #+TITLE: Meeting Notes - {{date}} #+DATE: {{date}} ,* Attendees - ,* Agenda 1. ,* Discussion ,* Action Items - [ ] ,* Next Meeting #+end_src",
       "path": [
         "Journal Templates",
@@ -44718,7 +44759,7 @@
       "heading": "standup",
       "level": 3,
       "file": "14-journal.org",
-      "line": 250,
+      "line": 274,
       "content": "CLOSED: [2026-01-16 Fri 21:08] Daily standup format with yesterday, today, and blockers. #+begin_src org #+TITLE: Standup - {{date}} #+DATE: {{date}} ,* Yesterday - ,* Today - ,* Blockers - #+end_src",
       "path": [
         "Journal Templates",
@@ -44748,7 +44789,7 @@
       "heading": "Template Variables",
       "level": 2,
       "file": "14-journal.org",
-      "line": 269,
+      "line": 293,
       "content": "CLOSED: [2026-01-16 Fri 21:08] Templates support the following variables that are automatically substituted: | Variable      | Description                      | Example           | |---------------+----------------------------------+-------------------| | {{date}}      | ISO date (YYYY-MM-DD)            | 2026-01-14        | | {{year}}      | Four-digit year                  | 2026              | | {{month}}     | Two-digit month                  | 01                | | {{day}}       | Two-digi",
       "path": [
         "Journal Templates"
@@ -44784,7 +44825,7 @@
       "heading": "Creating Custom Templates",
       "level": 2,
       "file": "14-journal.org",
-      "line": 285,
+      "line": 309,
       "content": "CLOSED: [2026-01-16 Fri 21:09] Custom templates are stored in <journal-directory>/.scimax/templates/. Create a new template by: 1. Create the templates directory if it doesn't exist: #+begin_src bash mkdir -p ~/scimax-journal/.scimax/templates #+end_src 2. Create a template file with the same extension as your journal format (.org or .md): #+begin_src bash # For org-mode journals touch ~/scimax-journal/.scimax/templates/weekly-review.org #+end_src 3. Edit the template file with your desired stru",
       "path": [
         "Journal Templates"
@@ -44818,7 +44859,7 @@
       "heading": "Markdown Templates",
       "level": 2,
       "file": "14-journal.org",
-      "line": 323,
+      "line": 347,
       "content": "CLOSED: [2026-01-17 Sat 14:02] If you configure the journal format as Markdown, the built-in templates use Markdown syntax: #+begin_src markdown # {{date}} - {{weekday}} ## Tasks - [ ] ## Notes ## Log #+end_src Custom Markdown templates work the same way, but use the .md extension.",
       "path": [
         "Journal Templates"
@@ -44852,7 +44893,7 @@
       "heading": "Creating Journal Entries",
       "level": 1,
       "file": "14-journal.org",
-      "line": 341,
+      "line": 365,
       "content": "CLOSED: [2026-01-17 Sat 14:02]",
       "path": [],
       "commands": [],
@@ -44871,7 +44912,7 @@
       "heading": "Today's Entry",
       "level": 2,
       "file": "14-journal.org",
-      "line": 344,
+      "line": 368,
       "content": "CLOSED: [2026-01-17 Sat 14:02] Press C-S-J or run the command Scimax: Open Today's Journal. [[cmd:scimax.journal.new]] This is the fastest way to start journaling. If today's entry doesn't exist, it will be created using your default template.",
       "path": [
         "Creating Journal Entries"
@@ -44909,7 +44950,7 @@
       "heading": "New Entry for Any Date",
       "level": 2,
       "file": "14-journal.org",
-      "line": 351,
+      "line": 375,
       "content": "CLOSED: [2026-01-17 Sat 14:03] To create an entry for a different date: 1. Run command: Scimax: New Journal Entry 2. Select a template 3. Enter a date in YYYY-MM-DD format (or leave empty for today) If an entry already exists for that date, you'll be asked if you want to open it instead. Example workflow for creating a meeting note: 1. C-S-P → Scimax: New Journal Entry 2. Select meeting template 3. Press Enter to use today's date 4. Entry is created and opened",
       "path": [
         "Creating Journal Entries"
@@ -44946,7 +44987,7 @@
       "heading": "Using Different Templates",
       "level": 2,
       "file": "14-journal.org",
-      "line": 369,
+      "line": 393,
       "content": "CLOSED: [2026-01-17 Sat 14:03] You can create multiple entries for the same date using different templates by: 1. Running Scimax: New Journal Entry multiple times 2. Selecting different templates each time However, only one file per date is stored. To use multiple templates in one day, either: - Merge content manually - Use a comprehensive custom template - Create separate files outside the journal system",
       "path": [
         "Creating Journal Entries"
@@ -44980,7 +45021,7 @@
       "heading": "Navigating Journal Entries",
       "level": 1,
       "file": "14-journal.org",
-      "line": 383,
+      "line": 407,
       "content": "CLOSED: [2026-01-17 Sat 14:03]",
       "path": [],
       "commands": [],
@@ -44999,7 +45040,7 @@
       "heading": "Keyboard Navigation",
       "level": 2,
       "file": "14-journal.org",
-      "line": 386,
+      "line": 410,
       "content": "CLOSED: [2026-10-22 Thu 09:52] =M-j j= opens today's entry from anywhere, =M-j y= opens yesterday's and =M-j m= opens tomorrow's (handy for planning ahead). =M-j d= opens the date picker described below. When viewing a journal entry, =M-j p= and =M-j n= step to the previous and next existing entry. The older shortcuts M-[ and M-] (C-Cmd-[ and C-Cmd-] on Mac) do the same and only work when the current file is a journal entry (filename matches YYYY-MM-DD.org or .md).",
       "path": [
         "Navigating Journal Entries"
@@ -45037,7 +45078,7 @@
       "heading": "Go to Specific Date",
       "level": 2,
       "file": "14-journal.org",
-      "line": 398,
+      "line": 422,
       "content": "Run Scimax: Go to Journal Date to open a calendar picker: [[cmd:scimax.journal.goto]] - Days that already have a journal entry are shown in bold with a dot underneath - Months containing entries are bold in the month picker (click the month name) - Click any day to open its entry, or create one if it does not exist yet - Type a date expression (=yesterday=, =-3d=, =jan 15=, =last friday=) and press Enter - With the text box empty, the arrow keys move the highlighted day (Left/Right a day, Up/Dow",
       "path": [
         "Navigating Journal Entries"
@@ -45073,7 +45114,7 @@
       "heading": "Calendar View",
       "level": 2,
       "file": "14-journal.org",
-      "line": 412,
+      "line": 436,
       "content": "CLOSED: [2026-01-17 Sat 14:06] The calendar view provides a visual way to navigate entries:",
       "path": [
         "Navigating Journal Entries"
@@ -45098,7 +45139,7 @@
       "heading": "Accessing the Calendar",
       "level": 3,
       "file": "14-journal.org",
-      "line": 417,
+      "line": 441,
       "content": "- Look for \"Journal Calendar\" in the Scimax sidebar (Activity Bar) - Or run: Scimax: Show Journal Calendar [[cmd:scimax.journal.calendar]]",
       "path": [
         "Navigating Journal Entries",
@@ -45126,7 +45167,7 @@
       "heading": "Calendar Features",
       "level": 3,
       "file": "14-journal.org",
-      "line": 422,
+      "line": 446,
       "content": "CLOSED: [2026-01-18 Sun 12:06] The calendar shows: - Current month with clickable days - Days with entries are highlighted with a blue dot - Today is marked with a border - Past days without entries are dimmed Calendar controls: - Click any day to open/create entry - ← → buttons - Navigate months - Today's Journal button - Jump to today - Month picker - Click month name to show month selector - Year navigation - Click year buttons to jump years",
       "path": [
         "Navigating Journal Entries",
@@ -45161,7 +45202,7 @@
       "heading": "Quick Actions in Calendar",
       "level": 3,
       "file": "14-journal.org",
-      "line": 440,
+      "line": 464,
       "content": "CLOSED: [2026-01-18 Sun 12:52] At the bottom of the calendar view: - This Week - Show this week's entries - Search - Search journal entries - Stats - Show journal statistics",
       "path": [
         "Navigating Journal Entries",
@@ -45192,7 +45233,7 @@
       "heading": "Week View",
       "level": 2,
       "file": "14-journal.org",
-      "line": 450,
+      "line": 474,
       "content": "CLOSED: [2026-01-18 Sun 12:08] To see all entries for the current week: Run Scimax: This Week's Entries [[cmd:scimax.journal.weekView]] This shows a quick-pick list with: - Each day of the current week that has an entry - Word count for each entry - Task completion statistics #+begin_example This week: 5 entries 📅 Tue 2026-01-14    450 words    3/5 tasks completed 📅 Mon 2026-01-13    320 words    5/5 tasks completed 📅 Sun 2026-01-12    280 words ... #+end_example",
       "path": [
         "Navigating Journal Entries"
@@ -45228,7 +45269,7 @@
       "heading": "Searching Journal Entries",
       "level": 1,
       "file": "14-journal.org",
-      "line": 471,
+      "line": 495,
       "content": "CLOSED: [2026-01-17 Sat 14:11]",
       "path": [],
       "commands": [],
@@ -45247,7 +45288,7 @@
       "heading": "Full-Text Search",
       "level": 2,
       "file": "14-journal.org",
-      "line": 474,
+      "line": 498,
       "content": "CLOSED: [2026-01-18 Sun 12:52] Run Scimax: Search Journal to search your entries: [[cmd:scimax.journal.search]] 1. Select a date range: - All entries - This week - This month - This year 2. Enter your search term 3. Browse results showing: - Date of entry - Matching lines (up to 3 per entry) - Line numbers 4. Select a result to jump to that entry and line Example search results: #+begin_example 3 entries found for \"machine learning\" 📄 2026-01-14    ...worked on machine learning model...    Line",
       "path": [
         "Searching Journal Entries"
@@ -45283,7 +45324,7 @@
       "heading": "Search Tips",
       "level": 2,
       "file": "14-journal.org",
-      "line": 505,
+      "line": 529,
       "content": "CLOSED: [2026-01-17 Sat 14:11] - Searches are case-insensitive - Partial word matching is supported - Search scans the entire content including headings and metadata - Results are limited to preserve performance",
       "path": [
         "Searching Journal Entries"
@@ -45317,7 +45358,7 @@
       "heading": "Advanced Search",
       "level": 2,
       "file": "14-journal.org",
-      "line": 513,
+      "line": 537,
       "content": "CLOSED: [2026-01-17 Sat 14:11] For more advanced searching, you can use the global Scimax search commands which index all journal entries: - Scimax: Search All Files - Full-text search with BM25 ranking - Scimax: Semantic Search - AI-powered semantic search - Scimax: Search Headings - Search only heading text These commands search across your entire workspace, including journal entries.",
       "path": [
         "Searching Journal Entries"
@@ -45351,7 +45392,7 @@
       "heading": "Quick Capture and Logging",
       "level": 1,
       "file": "14-journal.org",
-      "line": 524,
+      "line": 548,
       "content": "CLOSED: [2026-01-17 Sat 14:17]",
       "path": [],
       "commands": [],
@@ -45370,7 +45411,7 @@
       "heading": "Quick Log Entry",
       "level": 2,
       "file": "14-journal.org",
-      "line": 527,
+      "line": 551,
       "content": "CLOSED: [2026-10-22 Thu 09:52] The quick log feature lets you capture a timestamped note without opening a file: [[cmd:scimax.journal.quickLog]] 1. Press =M-j l= (or run Scimax: Quick Log Entry) 2. Type your note 3. Press Enter The note is automatically appended to today's journal under the * Log section with a timestamp: #+begin_src org ,* Log - [14:30] Started work on documentation - [15:45] Meeting with team about project timeline - [16:20] Fixed bug in parser module #+end_src This is perfect",
       "path": [
         "Quick Capture and Logging"
@@ -45408,7 +45449,7 @@
       "heading": "Insert Timestamp",
       "level": 2,
       "file": "14-journal.org",
-      "line": 551,
+      "line": 575,
       "content": "CLOSED: [2026-01-17 Sat 14:18] When editing a journal entry, run Scimax: Insert Timestamp to insert a timestamp at the cursor: Org format: #+begin_example [2026-01-14 10:30] #+end_example Markdown format: #+begin_example 2026-01-14 10:30 #+end_example Useful for: - Manual time tracking - Marking when you started/finished tasks - Adding temporal context to notes",
       "path": [
         "Quick Capture and Logging"
@@ -45442,7 +45483,7 @@
       "heading": "Journal Statistics",
       "level": 1,
       "file": "14-journal.org",
-      "line": 571,
+      "line": 595,
       "content": "CLOSED: [2026-01-17 Sat 14:18]",
       "path": [],
       "commands": [],
@@ -45460,7 +45501,7 @@
       "heading": "Viewing Statistics",
       "level": 2,
       "file": "14-journal.org",
-      "line": 574,
+      "line": 598,
       "content": "CLOSED: [2026-01-17 Sat 14:18] Run Scimax: Show Journal Statistics to see:  [[cmd:scimax.journal.stats]] #+begin_example Total entries: 45 | Total words: 32,450 | Current streak: 7 days | Longest streak: 12 days #+end_example",
       "path": [
         "Journal Statistics"
@@ -45496,7 +45537,7 @@
       "heading": "Statistics Tracked",
       "level": 2,
       "file": "14-journal.org",
-      "line": 583,
+      "line": 607,
       "content": "CLOSED: [2026-01-17 Sat 14:18]",
       "path": [
         "Journal Statistics"
@@ -45516,7 +45557,7 @@
       "heading": "Entry Count",
       "level": 3,
       "file": "14-journal.org",
-      "line": 586,
+      "line": 610,
       "content": "CLOSED: [2026-01-17 Sat 14:18] Total number of journal entries you've written.",
       "path": [
         "Journal Statistics",
@@ -45542,7 +45583,7 @@
       "heading": "Total Words",
       "level": 3,
       "file": "14-journal.org",
-      "line": 590,
+      "line": 614,
       "content": "CLOSED: [2026-01-17 Sat 14:18] Combined word count across all entries. Only counts actual words, not markup.",
       "path": [
         "Journal Statistics",
@@ -45571,7 +45612,7 @@
       "heading": "Current Streak",
       "level": 3,
       "file": "14-journal.org",
-      "line": 594,
+      "line": 618,
       "content": "CLOSED: [2026-01-17 Sat 14:18] Number of consecutive days you've written an entry (including today or ending yesterday).",
       "path": [
         "Journal Statistics",
@@ -45601,7 +45642,7 @@
       "heading": "Longest Streak",
       "level": 3,
       "file": "14-journal.org",
-      "line": 598,
+      "line": 622,
       "content": "CLOSED: [2026-01-17 Sat 14:18] Your best streak of consecutive journaling days.",
       "path": [
         "Journal Statistics",
@@ -45626,7 +45667,7 @@
       "heading": "Streak Calculation",
       "level": 2,
       "file": "14-journal.org",
-      "line": 602,
+      "line": 626,
       "content": "CLOSED: [2026-01-17 Sat 14:18] A streak is maintained if you create entries on consecutive days: - Writing today extends your streak - Missing today but having written yesterday keeps the streak at yesterday's count - Missing two days in a row breaks the streak The streak counter helps build a journaling habit through positive reinforcement.",
       "path": [
         "Journal Statistics"
@@ -45660,7 +45701,7 @@
       "heading": "Status Bar Integration",
       "level": 2,
       "file": "14-journal.org",
-      "line": 613,
+      "line": 637,
       "content": "CLOSED: [2026-01-18 Sun 12:52] The status bar (bottom of window) shows journal information: When viewing a journal entry: #+begin_example 📓 Tue 01/14 | 450 words | 3/5 tasks #+end_example When viewing other files: #+begin_example 📓 Journal | 7 day streak #+end_example Click the status bar item to quickly open today's journal. Hover over it to see: - Total entries - Total words - Quick link to today's entry",
       "path": [
         "Journal Statistics"
@@ -45694,7 +45735,7 @@
       "heading": "Integration with Other Features",
       "level": 1,
       "file": "14-journal.org",
-      "line": 635,
+      "line": 659,
       "content": "CLOSED: [2026-01-17 Sat 14:20]",
       "path": [],
       "commands": [],
@@ -45712,7 +45753,7 @@
       "heading": "Agenda Integration",
       "level": 2,
       "file": "14-journal.org",
-      "line": 638,
+      "line": 662,
       "content": "CLOSED: [2026-01-17 Sat 14:20] Journal entries are automatically indexed by the Scimax database if your journal directory is included in the search scope. This means journal entries with TODO items, scheduled items, and deadlines will appear in: - Scimax: Show Agenda - Daily agenda view - Scimax: Show TODO Items - All TODO items - Scimax: Show Upcoming Deadlines - Deadline tracking The journal directory is automatically indexed in the database by default (via =scimax.db.includeJournal=). Because",
       "path": [
         "Integration with Other Features"
@@ -45748,7 +45789,7 @@
       "heading": "Cross-Referencing",
       "level": 2,
       "file": "14-journal.org",
-      "line": 658,
+      "line": 682,
       "content": "CLOSED: [2026-01-17 Sat 14:20] Use org-mode links to cross-reference between journal entries: #+begin_src org ,* Follow-up from yesterday See [[file:2026/01/13/2026-01-13.org::*Meeting Notes][yesterday's meeting notes]] for context. #+end_src Or use relative paths: #+begin_src org [[file:../13/2026-01-13.org][Previous entry]] #+end_src",
       "path": [
         "Integration with Other Features"
@@ -45782,7 +45823,7 @@
       "heading": "Embedding Code Blocks",
       "level": 2,
       "file": "14-journal.org",
-      "line": 675,
+      "line": 699,
       "content": "CLOSED: [2026-01-17 Sat 14:20] Journal entries support full Babel functionality. Execute code blocks directly in your journal: #+begin_src org ,* Analysis for Today ,#+begin_src python import pandas as pd data = pd.read_csv('daily_metrics.csv') print(data.describe()) ,#+end_src #+end_src Press C-<return> (s-<return> on Mac) to execute blocks. See [[file:07-source-blocks.org][Source Blocks documentation]] for details.",
       "path": [
         "Integration with Other Features"
@@ -45816,7 +45857,7 @@
       "heading": "Citations and References",
       "level": 2,
       "file": "14-journal.org",
-      "line": 694,
+      "line": 718,
       "content": "CLOSED: [2026-01-17 Sat 14:20] Use org-ref features to add citations to journal entries: #+begin_src org ,* Reading Notes Read interesting paper about neural networks cite:lecun2015deep. The architecture described in cite:he2016deep could be useful for our project. ,* References bibliography:~/references.bib #+end_src Press C-c ] to insert citations. See [[file:19-references.org][References documentation]] for details.",
       "path": [
         "Integration with Other Features"
@@ -45852,7 +45893,7 @@
       "heading": "Commands Reference",
       "level": 1,
       "file": "14-journal.org",
-      "line": 713,
+      "line": 737,
       "content": "CLOSED: [2026-01-17 Sat 14:20]",
       "path": [],
       "commands": [],
@@ -45870,7 +45911,7 @@
       "heading": "All Journal Commands",
       "level": 2,
       "file": "14-journal.org",
-      "line": 716,
+      "line": 740,
       "content": "CLOSED: [2026-10-22 Thu 09:52] | Command                          | Keybinding   | Description                          | |----------------------------------+--------------+--------------------------------------| | Scimax: Open Today's Journal     | M-j j, C-S-J | Open or create today's entry         | | Scimax: Open Yesterday's Journal | M-j y        | Open or create yesterday's entry     | | Scimax: Open Tomorrow's Journal  | M-j m        | Open or create tomorrow's entry      | | Scimax: New ",
       "path": [
         "Commands Reference"
@@ -45907,7 +45948,7 @@
       "heading": "Command Palette",
       "level": 2,
       "file": "14-journal.org",
-      "line": 738,
+      "line": 762,
       "content": "CLOSED: [2026-01-17 Sat 14:23] Access all commands via Command Palette (C-S-P): 1. Press C-S-P 2. Type \"journal\" 3. Select command from filtered list",
       "path": [
         "Commands Reference"
@@ -45939,7 +45980,7 @@
       "heading": "Keyboard Shortcuts",
       "level": 1,
       "file": "14-journal.org",
-      "line": 747,
+      "line": 771,
       "content": "CLOSED: [2026-01-17 Sat 14:23]",
       "path": [],
       "commands": [],
@@ -45957,7 +45998,7 @@
       "heading": "The M-j Prefix",
       "level": 2,
       "file": "14-journal.org",
-      "line": 750,
+      "line": 774,
       "content": "All journal commands are bound under =M-j= (Option-J on Mac), and they work from any file, not only from inside the journal. They are disabled while the terminal has focus, so the terminal still receives Option-J. If you forget a key, =M-j ?= lists the journal commands with their keys and runs the one you choose; the keys it shows are read from the extension manifest, so they always match what is bound. | Key     | Action                                   | |---------+---------------------------",
       "path": [
         "Keyboard Shortcuts"
@@ -45993,7 +46034,7 @@
       "heading": "Default Keybindings",
       "level": 2,
       "file": "14-journal.org",
-      "line": 775,
+      "line": 799,
       "content": "CLOSED: [2026-01-17 Sat 14:23] #+begin_src json { \"command\": \"scimax.journal.today\", \"key\": \"ctrl+shift+j\", \"mac\": \"cmd+shift+j\" } { \"command\": \"scimax.journal.prev\", \"key\": \"alt+[\", \"when\": \"resourceFilename =~ /^\\\\d{4}-\\\\d{2}-\\\\d{2}\\\\.(org|md)$/\" } { \"command\": \"scimax.journal.next\", \"key\": \"alt+]\", \"when\": \"resourceFilename =~ /^\\\\d{4}-\\\\d{2}-\\\\d{2}\\\\.(org|md)$/\" } #+end_src",
       "path": [
         "Keyboard Shortcuts"
@@ -46028,7 +46069,7 @@
       "heading": "Custom Keybindings",
       "level": 2,
       "file": "14-journal.org",
-      "line": 798,
+      "line": 822,
       "content": "CLOSED: [2026-01-17 Sat 14:23] Add custom keybindings in keybindings.json (File > Preferences > Keyboard Shortcuts, then click the icon in the top right): #+begin_src json { \"key\": \"ctrl+alt+l\", \"command\": \"scimax.journal.quickLog\" } { \"key\": \"ctrl+alt+t\", \"command\": \"scimax.journal.insertTimestamp\" } { \"key\": \"ctrl+alt+c\", \"command\": \"scimax.journal.calendar\" } #+end_src",
       "path": [
         "Keyboard Shortcuts"
@@ -46066,7 +46107,7 @@
       "heading": "Tips and Best Practices",
       "level": 1,
       "file": "14-journal.org",
-      "line": 820,
+      "line": 844,
       "content": "CLOSED: [2026-01-17 Sat 14:23]",
       "path": [],
       "commands": [],
@@ -46085,7 +46126,7 @@
       "heading": "Daily Journaling Workflow",
       "level": 2,
       "file": "14-journal.org",
-      "line": 823,
+      "line": 847,
       "content": "CLOSED: [2026-10-22 Thu 09:52] 1. *Morning*: Open today's journal (M-j j), review yesterday's entry (M-j y), plan today's tasks 2. *Throughout the day*: Use quick log (M-j l) to capture notes 3. *Evening*: Review entry, mark tasks complete, add reflections 4. *Weekly*: Use This Week's Entries to review the week",
       "path": [
         "Tips and Best Practices"
@@ -46121,7 +46162,7 @@
       "heading": "Building the Habit",
       "level": 2,
       "file": "14-journal.org",
-      "line": 831,
+      "line": 855,
       "content": "CLOSED: [2026-01-17 Sat 14:21] - Set a reminder to journal at the same time each day - Start small - even a single sentence counts - Watch your streak grow for motivation - Use the minimal template if the default feels overwhelming - Pin the Journal tree view for easy access",
       "path": [
         "Tips and Best Practices"
@@ -46155,7 +46196,7 @@
       "heading": "Organizing Information",
       "level": 2,
       "file": "14-journal.org",
-      "line": 840,
+      "line": 864,
       "content": "CLOSED: [2026-01-17 Sat 14:21] - Use consistent heading structures for easier searching - Tag entries with hashtags: #projectname #meeting #idea - Link related entries together - Use the Log section for quick captures, Notes for longer form - Create custom templates for recurring entry types",
       "path": [
         "Tips and Best Practices"
@@ -46189,7 +46230,7 @@
       "heading": "Performance Tips",
       "level": 2,
       "file": "14-journal.org",
-      "line": 849,
+      "line": 873,
       "content": "CLOSED: [2026-01-17 Sat 14:21] - The journal system caches entries for 30 seconds, so browsing is fast - Large journals (1000+ entries) may take a moment to load the tree view - Search is optimized but searching \"all entries\" on large journals may be slow - Statistics are cached for 1 minute and updated asynchronously",
       "path": [
         "Tips and Best Practices"
@@ -46223,7 +46264,7 @@
       "heading": "Backup and Sync",
       "level": 2,
       "file": "14-journal.org",
-      "line": 857,
+      "line": 881,
       "content": "CLOSED: [2026-01-17 Sat 14:21] Since journal entries are plain text files in a standard directory structure: - Easy to backup with any file backup system - Can sync via Dropbox, iCloud, or git - Simple to migrate or export - Future-proof format (plain text) Example git setup for version control: #+begin_src bash cd ~/scimax-journal git init echo \".scimax/cache\" > .gitignore git add . git commit -m \"Initial journal\" #+end_src Then periodically: #+begin_src bash cd ~/scimax-journal git add . git c",
       "path": [
         "Tips and Best Practices"
@@ -46257,7 +46298,7 @@
       "heading": "Privacy and Security",
       "level": 2,
       "file": "14-journal.org",
-      "line": 886,
+      "line": 910,
       "content": "CLOSED: [2026-01-17 Sat 14:21] Journal entries are stored as plain text on your local filesystem. For sensitive information: - Encrypt your journal directory using OS-level encryption - Use a private git repository if syncing - Consider using org-crypt for encrypting specific entries - Be mindful of what you commit to version control",
       "path": [
         "Tips and Best Practices"
@@ -46291,7 +46332,7 @@
       "heading": "Troubleshooting",
       "level": 1,
       "file": "14-journal.org",
-      "line": 896,
+      "line": 920,
       "content": "CLOSED: [2026-01-17 Sat 14:21]",
       "path": [],
       "commands": [],
@@ -46308,7 +46349,7 @@
       "heading": "Journal Directory Not Found",
       "level": 2,
       "file": "14-journal.org",
-      "line": 899,
+      "line": 923,
       "content": "CLOSED: [2026-01-17 Sat 14:21] If you see errors about missing directory: 1. Check scimax.journal.directory setting 2. Ensure the parent directory exists 3. Restart VS Code 4. The directory will be created automatically on first use",
       "path": [
         "Troubleshooting"
@@ -46344,7 +46385,7 @@
       "heading": "Templates Not Working",
       "level": 2,
       "file": "14-journal.org",
-      "line": 909,
+      "line": 933,
       "content": "CLOSED: [2026-01-17 Sat 14:22] If custom templates aren't appearing: 1. Verify template location: <journal-directory>/.scimax/templates/ 2. Check file extension matches format (.org for org-mode, .md for Markdown) 3. Run Scimax: Refresh Journal View 4. Restart VS Code",
       "path": [
         "Troubleshooting"
@@ -46378,7 +46419,7 @@
       "heading": "Navigation Shortcuts Not Working",
       "level": 2,
       "file": "14-journal.org",
-      "line": 919,
+      "line": 943,
       "content": "CLOSED: [2026-01-17 Sat 14:22] M-[ and M-] only work when: - Current file is a journal entry - Filename matches YYYY-MM-DD.org or YYYY-MM-DD.md - File is inside the configured journal directory",
       "path": [
         "Troubleshooting"
@@ -46412,7 +46453,7 @@
       "heading": "Statistics Not Updating",
       "level": 2,
       "file": "14-journal.org",
-      "line": 928,
+      "line": 952,
       "content": "CLOSED: [2026-01-17 Sat 14:22] Statistics are cached for performance: - Refresh calendar view to force update - Statistics update automatically after 1 minute - Saving a journal file triggers update",
       "path": [
         "Troubleshooting"
@@ -46445,7 +46486,7 @@
       "heading": "Calendar Not Showing Entries",
       "level": 2,
       "file": "14-journal.org",
-      "line": 937,
+      "line": 961,
       "content": "CLOSED: [2026-01-17 Sat 14:22] If the calendar appears empty: 1. Check that entries exist in the correct directory structure 2. Run Scimax: Refresh Journal View 3. Verify file naming matches YYYY-MM-DD.org or .md 4. Check for file system permissions issues",
       "path": [
         "Troubleshooting"
@@ -46481,7 +46522,7 @@
       "heading": "Advanced Usage",
       "level": 1,
       "file": "14-journal.org",
-      "line": 947,
+      "line": 971,
       "content": "CLOSED: [2026-01-17 Sat 14:22]",
       "path": [],
       "commands": [],
@@ -46499,7 +46540,7 @@
       "heading": "Scripting and Automation",
       "level": 2,
       "file": "14-journal.org",
-      "line": 950,
+      "line": 974,
       "content": "CLOSED: [2026-01-17 Sat 14:22] Since journal entries are plain text files in a predictable structure, you can script operations:",
       "path": [
         "Advanced Usage"
@@ -46528,7 +46569,7 @@
       "heading": "Auto-generate Weekly Summary",
       "level": 3,
       "file": "14-journal.org",
-      "line": 955,
+      "line": 979,
       "content": "CLOSED: [2026-01-17 Sat 14:22] #+begin_src python #!/usr/bin/env python3 import os from datetime import datetime, timedelta import glob journal_dir = os.path.expanduser(\"~/scimax-journal\") today = datetime.now() week_start = today - timedelta(days=today.weekday()) # Collect this week's entries entries = [] for i in range(7): day = week_start + timedelta(days=i) path = os.path.join( journal_dir, f\"{day.year}/{day.month:02d}/{day.day:02d}\", f\"{day.year}-{day.month:02d}-{day.day:02d}.org\"",
       "path": [
         "Advanced Usage",
@@ -46563,7 +46604,7 @@
       "heading": "Export to PDF",
       "level": 3,
       "file": "14-journal.org",
-      "line": 992,
+      "line": 1016,
       "content": "CLOSED: [2026-01-17 Sat 14:22] #+begin_src bash #!/bin/bash # Export recent journal entries to PDF cd ~/scimax-journal # Find entries from last 30 days find . -name \"*.org\" -mtime -30 | while read file; do pandoc \"$file\" -o \"${file%.org}.pdf\" done #+end_src",
       "path": [
         "Advanced Usage",
@@ -46598,7 +46639,7 @@
       "heading": "Custom Template Variables",
       "level": 2,
       "file": "14-journal.org",
-      "line": 1007,
+      "line": 1031,
       "content": "CLOSED: [2026-01-17 Sat 14:22] Currently, template variables are fixed, but you can post-process entries: #+begin_src bash # Add custom metadata after creation sed -i '3i#+TAGS: daily' ~/scimax-journal/2026/01/14/2026-01-14.org #+end_src",
       "path": [
         "Advanced Usage"
@@ -46632,7 +46673,7 @@
       "heading": "Integration with External Tools",
       "level": 2,
       "file": "14-journal.org",
-      "line": 1017,
+      "line": 1041,
       "content": "CLOSED: [2026-01-17 Sat 14:22]",
       "path": [
         "Advanced Usage"
@@ -46653,7 +46694,7 @@
       "heading": "Obsidian Daily Notes",
       "level": 3,
       "file": "14-journal.org",
-      "line": 1020,
+      "line": 1044,
       "content": "CLOSED: [2026-01-17 Sat 14:22] To use the same directory structure with Obsidian: 1. Set Obsidian's daily notes folder to your journal directory 2. Use the same date format (YYYY-MM-DD) 3. Adjust template format as needed",
       "path": [
         "Advanced Usage",
@@ -46688,7 +46729,7 @@
       "heading": "Emacs org-journal",
       "level": 3,
       "file": "14-journal.org",
-      "line": 1029,
+      "line": 1053,
       "content": "CLOSED: [2026-01-17 Sat 14:22] The directory structure is compatible with some org-journal configurations: #+begin_src elisp (setq org-journal-dir \"~/scimax-journal\" org-journal-file-format \"%Y-%m-%d.org\" org-journal-file-type 'daily) #+end_src",
       "path": [
         "Advanced Usage",
@@ -46723,7 +46764,7 @@
       "heading": "Future Enhancements",
       "level": 1,
       "file": "14-journal.org",
-      "line": 1040,
+      "line": 1064,
       "content": "CLOSED: [2026-01-17 Sat 14:22] Potential future features under consideration: - Weekly and monthly journal entries (not just daily) - Journal entry templates based on day of week - Automatic tagging based on content - Integration with time tracking - Habit tracking visualizations - Export entire journal to single file - Import from other journal systems - Template preview before creation - AI-powered journal prompts and summaries",
       "path": [],
       "commands": [],
@@ -46755,7 +46796,7 @@
       "heading": "See Also",
       "level": 1,
       "file": "14-journal.org",
-      "line": 1055,
+      "line": 1079,
       "content": "CLOSED: [2026-01-17 Sat 14:22] - [[file:13-agenda.org][Agenda]] - Task management and scheduling - [[file:07-source-blocks.org][Source Blocks]] - Execute code in journal entries - [[file:19-references.org][References]] - Citations in journal entries - [[file:18-database-search.org][Database Search]] - Search and indexing system - [[file:24-keybindings.org][Keybindings]] - The =M-j= journal keys alongside every other binding",
       "path": [],
       "commands": [],
@@ -46786,10 +46827,32 @@
       ]
     },
     {
+      "heading": "Related Topics",
+      "level": 1,
+      "file": "14-journal.org",
+      "line": 1088,
+      "content": "- [[file:16-notebook.org][Notebook]]: notebooks and their =journalDirectory= - [[file:15-capture.org][Capture]] - [[file:26-configuration.org][Configuration]]",
+      "path": [],
+      "commands": [],
+      "keybindings": [],
+      "keywords": [
+        "related",
+        "topics",
+        "file16-notebookorg",
+        "notebook",
+        "notebooks",
+        "journaldirectory",
+        "file15-captureorg",
+        "capture",
+        "file26-configurationorg",
+        "configuration"
+      ]
+    },
+    {
       "heading": "Navigation",
       "level": 1,
       "file": "14-journal.org",
-      "line": 1064,
+      "line": 1094,
       "content": "- Previous: [[file:13-agenda.org][Agenda]] - Index: [[file:00-index.org][Documentation Index]] - Next: [[file:15-capture.org][Capture]]",
       "path": [],
       "commands": [],
@@ -50283,7 +50346,7 @@
       "level": 2,
       "file": "16-notebook.org",
       "line": 13,
-      "content": "CLOSED: [2026-01-16 Fri 20:15] A notebook is a project directory with: - A `.scimax' configuration directory - Optional master/entry file (README.org, index.org, etc.) - Project markers (`.projectile', `.git', etc.) - Organized subdirectories for content - Metadata including collaborators, keywords, and custom settings Notebooks can be used for: - Research projects with notes, data, and analysis - Software development projects - Personal knowledge management - Course materials and teaching resou",
+      "content": "A notebook is a known project (see [[file:17-projectile.org][Projectile]]) seen with its optional =.scimax/config.json=. There is one list of projects: every project in the *Projects* view is a notebook, and a notebook you create is added to that list. The config adds a name, master file, collaborators, keywords, journal and custom commands; a project without one still has recent files, drawings, search and agenda. A notebook can have: - A `.scimax' configuration directory - Optional master/entr",
       "path": [
         "Overview"
       ],
@@ -50291,32 +50354,32 @@
       "keybindings": [],
       "keywords": [
         "notebook",
-        "closed",
-        "2026-01-16",
-        "fri",
-        "2015",
+        "known",
         "project",
-        "directory",
-        "scimax",
-        "configuration",
-        "optional",
-        "masterentry",
-        "readmeorg",
-        "indexorg",
-        "etc",
-        "markers",
+        "file17-projectileorg",
         "projectile",
-        "git",
-        "organized",
-        "subdirectories",
-        "content"
+        "seen",
+        "optional",
+        "scimaxconfigjson",
+        "there",
+        "one",
+        "list",
+        "projects",
+        "view",
+        "create",
+        "added",
+        "config",
+        "adds",
+        "name",
+        "master",
+        "collaborators"
       ]
     },
     {
       "heading": "Key Features",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 32,
+      "line": 36,
       "content": "CLOSED: [2026-01-16 Fri 20:16] - *Project Templates*: Start with pre-configured structures for research, software, or notes - *Master Files*: Central entry point for each notebook - *Automatic Detection*: Discovers existing projects in your workspace - *Search & Navigation*: Full-text search and agenda views scoped to the notebook - *Collaboration*: Track collaborators with roles - *Integration*: Works with projectile markers and git repositories - *Archiving*: Create zip archives of committed f",
       "path": [
         "Overview"
@@ -50350,7 +50413,7 @@
       "heading": "Creating Notebooks",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 43,
+      "line": 47,
       "content": "CLOSED: [2026-01-16 Fri 20:16]",
       "path": [],
       "commands": [],
@@ -50368,7 +50431,7 @@
       "heading": "New Notebook Command",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 46,
+      "line": 50,
       "content": "CLOSED: [2026-01-16 Fri 20:16] Create a new notebook with `Scimax: New Notebook': #+begin_src Command Palette → Scimax: New Notebook #+end_src You'll be prompted for: 1. *Name*: The notebook directory name (e.g., \"my-research-project\") 2. *Description*: Optional brief description 3. *Parent Directory*: Where to create the notebook (defaults to `scimax.notebook.directory' setting) 4. *Template*: Choose from empty, research, software, or notes 5. *Initialize Git*: Whether to run `git init' in the ",
       "path": [
         "Creating Notebooks"
@@ -50404,7 +50467,7 @@
       "heading": "Project Templates",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 63,
+      "line": 67,
       "content": "CLOSED: [2026-01-16 Fri 20:17]",
       "path": [
         "Creating Notebooks"
@@ -50424,7 +50487,7 @@
       "heading": "Empty Template",
       "level": 3,
       "file": "16-notebook.org",
-      "line": 66,
+      "line": 70,
       "content": "CLOSED: [2026-01-16 Fri 20:17] Minimal structure with a `README.org' file: #+begin_example my-notebook/ ├── .scimax/ │   └── config.json ├── .projectile └── README.org #+end_example The `README.org' contains: #+begin_src org ,#+TITLE: My Notebook ,#+DATE: 2026-01-13 ,* My Notebook [Project description] #+end_src",
       "path": [
         "Creating Notebooks",
@@ -50459,7 +50522,7 @@
       "heading": "Research Template",
       "level": 3,
       "file": "16-notebook.org",
-      "line": 90,
+      "line": 94,
       "content": "CLOSED: [2026-01-16 Fri 20:17] For scientific research projects: #+begin_example research-project/ ├── .scimax/ │   └── config.json ├── .projectile ├── README.org ├── references.bib ├── data/ ├── figures/ └── scripts/ #+end_example The `README.org' is structured with research sections: #+begin_src org ,#+TITLE: Research Project ,#+AUTHOR: ,#+DATE: 2026-01-13 ,#+DESCRIPTION: Research project description ,* Overview ,* Literature Review ,* Methods ,* Results ,* Discussion ,* References #+end_src",
       "path": [
         "Creating Notebooks",
@@ -50494,7 +50557,7 @@
       "heading": "Software Template",
       "level": 3,
       "file": "16-notebook.org",
-      "line": 128,
+      "line": 132,
       "content": "CLOSED: [2026-01-16 Fri 20:17] For software development projects: #+begin_example software-project/ ├── .scimax/ │   └── config.json ├── .projectile ├── README.md ├── src/ ├── tests/ └── docs/ #+end_example The `README.md' contains standard software documentation sections: #+begin_src markdown # Software Project ## Installation ## Usage ## Development ## License #+end_src",
       "path": [
         "Creating Notebooks",
@@ -50529,7 +50592,7 @@
       "heading": "Notes Template",
       "level": 3,
       "file": "16-notebook.org",
-      "line": 158,
+      "line": 162,
       "content": "CLOSED: [2026-01-16 Fri 20:17] For note-taking and personal knowledge management: #+begin_example notes-project/ ├── .scimax/ │   └── config.json ├── .projectile ├── index.org └── journal/ #+end_example The `index.org' file: #+begin_src org ,#+TITLE: My Notes ,#+DATE: 2026-01-13 ,* Topics ,* Journal See [[file:journal/][journal entries]]. ,* References #+end_src",
       "path": [
         "Creating Notebooks",
@@ -50564,7 +50627,7 @@
       "heading": "Manual Notebook Setup",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 186,
+      "line": 190,
       "content": "CLOSED: [2026-01-16 Fri 20:17] You can also manually create a notebook directory: 1. Create a project directory 2. Add a `.projectile' file (can be empty) 3. Optionally create `.scimax/config.json' 4. Add a master file (README.org, index.org, etc.) Scimax will automatically detect the project when you open it in VS Code.",
       "path": [
         "Creating Notebooks"
@@ -50598,7 +50661,7 @@
       "heading": "Notebook Structure",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 198,
+      "line": 202,
       "content": "CLOSED: [2026-01-16 Fri 20:18]",
       "path": [],
       "commands": [],
@@ -50616,7 +50679,7 @@
       "heading": "Directory Layout",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 201,
+      "line": 205,
       "content": "CLOSED: [2026-01-16 Fri 20:18] A typical notebook has this structure: #+begin_example notebook-name/ ├── .scimax/                  # Scimax configuration │   └── config.json          # Notebook metadata and settings ├── .projectile              # Projectile marker (can be empty) ├── .git/                    # Optional git repository ├── README.org               # Master file (entry point) ├── notes/                   # Subdirectories for content ├── data/                    # Project-specific di",
       "path": [
         "Notebook Structure"
@@ -50650,7 +50713,7 @@
       "heading": "Configuration File",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 218,
+      "line": 222,
       "content": "CLOSED: [2026-01-16 Fri 20:18] The `.scimax/config.json' file contains notebook metadata: #+begin_src json { \"name\": \"My Research Project\", \"description\": \"A study of molecular dynamics\", \"keywords\": [\"physics\", \"molecular-dynamics\", \"simulation\"], \"collaborators\": [ { \"name\": \"Dr. Jane Smith\", \"email\": \"jane@university.edu\", \"role\": \"Principal Investigator\" }, { \"name\": \"Bob Johnson\", \"email\": \"bob@university.edu\", \"role\": \"Graduate Student\" } ], \"masterFile\": \"README.org\",",
       "path": [
         "Notebook Structure"
@@ -50684,8 +50747,8 @@
       "heading": "Configuration Fields",
       "level": 3,
       "file": "16-notebook.org",
-      "line": 250,
-      "content": "CLOSED: [2026-01-16 Fri 20:18] - `name' (string): Display name for the notebook - `description' (string, optional): Brief description - `keywords' (array, optional): Tags for searching and categorization - `collaborators' (array, optional): List of project collaborators - `masterFile' (string, optional): Path to the main entry file (relative to notebook root) - `journalDirectory' (string, optional): Directory for journal entries - `bibliographyFiles' (array, optional): Bibliography files for org",
+      "line": 254,
+      "content": "- `name' (string): Display name for the notebook - `description' (string, optional): Brief description - `keywords' (array, optional): Tags for searching and categorization - `collaborators' (array, optional): List of project collaborators - `masterFile' (string, optional): Path to the main entry file (relative to notebook root) - `journalDirectory' (string, optional): The notebook's own journal, relative to the notebook root. While you edit a file in the notebook the journal commands use it ins",
       "path": [
         "Notebook Structure",
         "Configuration File"
@@ -50695,10 +50758,6 @@
       "keywords": [
         "configuration",
         "fields",
-        "closed",
-        "2026-01-16",
-        "fri",
-        "2018",
         "name",
         "string",
         "display",
@@ -50712,14 +50771,18 @@
         "searching",
         "categorization",
         "collaborators",
-        "list"
+        "list",
+        "project",
+        "masterfile",
+        "path",
+        "main"
       ]
     },
     {
       "heading": "Master Files",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 262,
+      "line": 265,
       "content": "CLOSED: [2026-01-16 Fri 20:18] The master file is the main entry point for your notebook. When you open a notebook, Scimax automatically opens this file. Scimax looks for master files in this order: 1. File specified in `config.json' (`masterFile' field) 2. `README.org' 3. `README.md' 4. `index.org' 5. `index.md' 6. `main.org' 7. `main.md' Best practices for master files: - Include project overview and goals - Link to other important files - Maintain a table of contents - Document the project st",
       "path": [
         "Notebook Structure"
@@ -50753,7 +50816,7 @@
       "heading": "Project Markers",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 321,
+      "line": 324,
       "content": "CLOSED: [2026-01-16 Fri 20:18] Scimax detects projects by looking for marker files: - `.projectile' - Projectile project marker - `.git' - Git repository - `.scimax' - Scimax configuration directory - `package.json' - Node.js project - `pyproject.toml' - Python project (PEP 518) - `Cargo.toml' - Rust project - `go.mod' - Go module - `pom.xml' - Maven project - `build.gradle' - Gradle project - `.project' - Eclipse project When you open a directory with any of these markers, Scimax automatically ",
       "path": [
         "Notebook Structure"
@@ -50787,7 +50850,7 @@
       "heading": "Managing Notebooks",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 339,
+      "line": 342,
       "content": "CLOSED: [2026-01-16 Fri 20:18]",
       "path": [],
       "commands": [],
@@ -50805,7 +50868,7 @@
       "heading": "Opening Notebooks",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 342,
+      "line": 345,
       "content": "CLOSED: [2026-01-16 Fri 20:18]",
       "path": [
         "Managing Notebooks"
@@ -50825,7 +50888,7 @@
       "heading": "Open Notebook Command",
       "level": 3,
       "file": "16-notebook.org",
-      "line": 345,
+      "line": 348,
       "content": "`Scimax: Open Notebook' shows a quick pick menu of all registered notebooks: #+begin_src Command Palette → Scimax: Open Notebook #+end_src The list shows: - Notebook name - Description - Full path Notebooks are sorted by last accessed time (most recent first).",
       "path": [
         "Managing Notebooks",
@@ -50860,7 +50923,7 @@
       "heading": "Open Master File",
       "level": 3,
       "file": "16-notebook.org",
-      "line": 361,
+      "line": 364,
       "content": "CLOSED: [2026-01-16 Fri 20:18] Directly open the master file of the current or selected notebook: #+begin_src Command Palette → Scimax: Open Notebook Master File #+end_src If no current notebook, you'll be prompted to select one.",
       "path": [
         "Managing Notebooks",
@@ -50893,7 +50956,7 @@
       "heading": "Notebook Detection",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 372,
+      "line": 375,
       "content": "CLOSED: [2026-01-16 Fri 20:18] Scimax automatically detects projects when: 1. VS Code starts (scans workspace folders) 2. You open a file in a project directory 3. You manually create a notebook To disable automatic detection: #+begin_src json { \"scimax.notebook.autoDetect\": false } #+end_src",
       "path": [
         "Managing Notebooks"
@@ -50929,7 +50992,7 @@
       "heading": "Switching Notebooks",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 389,
+      "line": 392,
       "content": "CLOSED: [2026-01-16 Fri 20:18] Opening a notebook sets it as the \"current notebook\" which affects: - Scoped search results - Agenda views - Recent files list - Status bar indicators The current notebook persists across VS Code sessions.",
       "path": [
         "Managing Notebooks"
@@ -50963,7 +51026,7 @@
       "heading": "Recent Files",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 401,
+      "line": 404,
       "content": "CLOSED: [2026-01-16 Fri 20:18] View recently modified files in the current notebook: #+begin_src Command Palette → Scimax: Recent Files in Notebook #+end_src Shows up to 20 files sorted by modification time, with: - File name - Relative path from notebook root - File type icon",
       "path": [
         "Managing Notebooks"
@@ -50997,7 +51060,7 @@
       "heading": "Listing Notebook Files",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 416,
+      "line": 419,
       "content": "CLOSED: [2026-01-16 Fri 20:18] Scimax tracks all `.org' and `.md' files in the notebook, automatically excluding: - Hidden directories (starting with `.') - `node_modules/' - `dist/' and `build/' - `.git/'",
       "path": [
         "Managing Notebooks"
@@ -51026,45 +51089,45 @@
       ]
     },
     {
-      "heading": "Notebooks Sidebar View",
+      "heading": "Notebooks in the Projects View",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 426,
-      "content": "The *Notebooks* view in the Scimax activity bar lists every tracked notebook, most recently used first. Notebooks that are git repositories show a repository icon; others show a folder. Each notebook expands into: - *Recent Files*: the 20 most recently modified =.org= / =.md= files (click to open) - *Drawings*: the notebook's Excalidraw drawings (click to open); the $(type-hierarchy) button draws a notebook map - *Collaborators*: people from =.scimax/config.json=, with their role or email - *Inf",
+      "line": 429,
+      "content": "There is no separate Notebooks view: each row of the *Projects* view (see [[file:17-projectile.org::*Projects Tree View][Projects Tree View]]) expands into: - *Recent Files*: the 20 most recently modified =.org= / =.md= files (click to open) - *Drawings*: the project's Excalidraw drawings (click to open); the $(type-hierarchy) button draws a notebook map - *Collaborators* (with a =.scimax/config.json=): people from the config, with their role or email - *Info*: path, description, master file, gi",
       "path": [],
       "commands": [],
       "keybindings": [],
       "keywords": [
         "notebooks",
-        "sidebar",
+        "projects",
         "view",
-        "scimax",
-        "activity",
-        "bar",
-        "lists",
-        "tracked",
-        "notebook",
-        "recently",
-        "first",
-        "git",
-        "repositories",
-        "show",
-        "repository",
-        "icon",
-        "others",
-        "folder",
+        "there",
+        "separate",
+        "row",
+        "file17-projectileorgprojects",
+        "tree",
         "expands",
-        "into"
+        "into",
+        "recent",
+        "recently",
+        "modified",
+        "org",
+        "click",
+        "open",
+        "drawings",
+        "project",
+        "excalidraw",
+        "type-hierarchy"
       ]
     },
     {
       "heading": "Actions",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 438,
-      "content": "| Where                      | Action                                         | |----------------------------+------------------------------------------------| | View title bar             | New Notebook ($(add)), Refresh ($(refresh))    | | Notebook row (inline)      | Open Master File, Run Notebook Command         | | Notebook row (right-click) | Open, Recent Files, Search, Agenda, Index, Run | |                            | Command, Notebook Map, Settings, Info,         | |                   ",
+      "line": 447,
+      "content": "| Where                      | Action                                         | |----------------------------+------------------------------------------------| | View title bar (...)       | New Notebook                                   | | Project row (inline)       | Open Master File, Run Notebook Command         | | Project row (right-click)  | Open, Recent Files, Search, Agenda, Index, Run | |                            | Command, Notebook Map, Settings, Info,         | |                   ",
       "path": [
-        "Notebooks Sidebar View"
+        "Notebooks in the Projects View"
       ],
       "commands": [],
       "keybindings": [],
@@ -51077,8 +51140,7 @@
         "bar",
         "new",
         "notebook",
-        "add",
-        "refresh",
+        "project",
         "row",
         "inline",
         "open",
@@ -51088,14 +51150,15 @@
         "right-click",
         "recent",
         "search",
-        "agenda"
+        "agenda",
+        "index"
       ]
     },
     {
       "heading": "Searching and Navigation",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 457,
+      "line": 467,
       "content": "",
       "path": [],
       "commands": [],
@@ -51109,7 +51172,7 @@
       "heading": "Search in Notebook",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 459,
+      "line": 469,
       "content": "Search within a specific notebook using full-text search: #+begin_src Command Palette → Scimax: Search in Notebook #+end_src This command: 1. Prompts for a notebook (or uses current notebook) 2. Asks for search query 3. Sets database search scope to the notebook directory 4. Displays results with: - File name and line number - Context preview - Relative path Results are limited to 100 matches and use FTS5 full-text search with BM25 ranking.",
       "path": [
         "Searching and Navigation"
@@ -51143,7 +51206,7 @@
       "heading": "Notebook Agenda",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 479,
+      "line": 489,
       "content": "View agenda items (TODOs, scheduled, deadlines) scoped to a notebook: #+begin_src Command Palette → Scimax: Notebook Agenda #+end_src Shows: - TODO items with state (TODO, DONE, etc.) - Scheduled items with dates - Deadlines with countdown/overdue indicators - Priority indicators ([#A], [#B], [#C]) The agenda includes items up to 2 weeks in the future and all unscheduled TODOs.",
       "path": [
         "Searching and Navigation"
@@ -51177,7 +51240,7 @@
       "heading": "Notebook Index",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 496,
+      "line": 506,
       "content": "Index all files in a notebook for search: #+begin_src Command Palette → Scimax: Index Notebook #+end_src This recursively indexes all `.org' and `.md' files in the notebook directory, updating the Scimax database for fast full-text and semantic search. Progress is shown in a notification with a progress bar.",
       "path": [
         "Searching and Navigation"
@@ -51211,8 +51274,8 @@
       "heading": "Running Notebook Commands",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 508,
-      "content": "Put shell commands you run often in the =customCommands= field of =.scimax/config.json=: #+begin_src json { \"customCommands\": { \"build\": \"make all\", \"test\": \"pytest -q\", \"report\": \"python scripts/generate_report.py\" } } #+end_src Then run =Scimax: Run Notebook Command= (=scimax.notebook.runCommand=), or click the $(play) button on a notebook in the Notebooks view. Pick a command from the list, which shows the full command line, and it runs as a VS Code task in the notebook root with output in a ",
+      "line": 518,
+      "content": "Put shell commands you run often in the =customCommands= field of =.scimax/config.json=: #+begin_src json { \"customCommands\": { \"build\": \"make all\", \"test\": \"pytest -q\", \"report\": \"python scripts/generate_report.py\" } } #+end_src Then run =Scimax: Run Notebook Command= (=scimax.notebook.runCommand=), or click the $(play) button on a project in the Projects view. Pick a command from the list, which shows the full command line, and it runs as a VS Code task in the notebook root with output in a de",
       "path": [],
       "commands": [
         "scimax.notebook.runCommand"
@@ -51245,7 +51308,7 @@
       "heading": "Linking Between Notebooks",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 536,
+      "line": 546,
       "content": "Link to a file, and optionally a location in it, in another project with an =nb:= link: #+begin_src org [[nb:my-research::notes/methods.org::*Sample Prep][sample prep]] [[nb:my-research::README.org::#goals]] [[nb:my-research::analysis.org::42]] #+end_src The target after the second =::= can be a line number, =c<offset>=, =*Heading= or =#custom-id=. Insert one interactively with =Scimax: Insert Notebook Link= (=scimax.notebook.insertLink=), and open it with =C-c C-o= or a click. The project name ",
       "path": [],
       "commands": [
@@ -51281,7 +51344,7 @@
       "heading": "Notebook Maps and Drawings",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 559,
+      "line": 569,
       "content": "=Scimax: Notebook Map (Excalidraw)= (=scimax.notebook.map=) draws the notebook's org files and their top-level headings as =diagrams/notebook-map.excalidraw.svg=, each box linked to its file or heading, with arrows where one section links to another. Linked boxes show their heading's TODO state in Scimax's Excalidraw editor, and a heading lists every drawing that links to it among its back-links. See [[file:32-excalidraw.org::*Notebook Maps][Excalidraw: Notebook Maps]].",
       "path": [],
       "commands": [
@@ -51315,7 +51378,7 @@
       "heading": "Collaboration",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 569,
+      "line": 579,
       "content": "",
       "path": [],
       "commands": [],
@@ -51328,8 +51391,8 @@
       "heading": "Adding Collaborators",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 571,
-      "content": "Track project collaborators with: #+begin_src Command Palette → Scimax: Add Collaborator #+end_src You'll be prompted for: - Name - Email address - Role (optional, e.g., \"Principal Investigator\", \"Developer\") Collaborators are stored in `.scimax/config.json' and can be viewed in: - Notebook tree view - Notebook info command",
+      "line": 581,
+      "content": "Track project collaborators with: #+begin_src Command Palette → Scimax: Add Collaborator #+end_src You'll be prompted for: - Name - Email address - Role (optional, e.g., \"Principal Investigator\", \"Developer\") Collaborators are stored in `.scimax/config.json' and can be viewed in: - The Projects view (expand a project) - Notebook info command",
       "path": [
         "Collaboration"
       ],
@@ -51362,8 +51425,8 @@
       "heading": "Viewing Collaborators",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 590,
-      "content": "Collaborators appear in: 1. *Notebook Tree View*: Expand a notebook → Collaborators section 2. *Notebook Info*: Run `Scimax: Notebook Info' 3. *Config File*: View `.scimax/config.json' Example collaborators in config: #+begin_src json { \"collaborators\": [ { \"name\": \"Dr. Alice Chen\", \"email\": \"alice@institution.edu\", \"role\": \"PI\" }, { \"name\": \"Bob Martinez\", \"email\": \"bob@student.edu\", \"role\": \"PhD Student\" } ] } #+end_src",
+      "line": 600,
+      "content": "Collaborators appear in: 1. *Projects View*: Expand a project → Collaborators section 2. *Notebook Info*: Run `Scimax: Notebook Info' 3. *Config File*: View `.scimax/config.json' Example collaborators in config: #+begin_src json { \"collaborators\": [ { \"name\": \"Dr. Alice Chen\", \"email\": \"alice@institution.edu\", \"role\": \"PI\" }, { \"name\": \"Bob Martinez\", \"email\": \"bob@student.edu\", \"role\": \"PhD Student\" } ] } #+end_src",
       "path": [
         "Collaboration"
       ],
@@ -51373,11 +51436,12 @@
         "viewing",
         "collaborators",
         "appear",
-        "notebook",
-        "tree",
+        "projects",
         "view",
         "expand",
+        "project",
         "section",
+        "notebook",
         "info",
         "run",
         "scimax",
@@ -51388,15 +51452,14 @@
         "json",
         "name",
         "alice",
-        "chen",
-        "email"
+        "chen"
       ]
     },
     {
       "heading": "Notebook Commands",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 617,
+      "line": 627,
       "content": "",
       "path": [],
       "commands": [],
@@ -51410,7 +51473,7 @@
       "heading": "Core Commands",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 619,
+      "line": 629,
       "content": "| Command                             | Description                         | |-------------------------------------+-------------------------------------| | =Scimax: New Notebook=              | Create a new notebook               | | =Scimax: Open Notebook=             | Open/switch to a notebook           | | =Scimax: Open Notebook Master File= | Open the master file                | | =Scimax: Recent Files in Notebook=  | View recently modified files        | | =Scimax: Run Notebook Command=",
       "path": [
         "Notebook Commands"
@@ -51441,7 +51504,7 @@
       "heading": "Search and Organization",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 632,
+      "line": 642,
       "content": "| Command                      | Description                          | |------------------------------+--------------------------------------| | =Scimax: Search in Notebook= | Full-text search within notebook     | | =Scimax: Notebook Agenda=    | View agenda items (TODOs, deadlines) | | =Scimax: Index Notebook=     | Index files for search               |",
       "path": [
         "Notebook Commands"
@@ -51470,7 +51533,7 @@
       "heading": "Management",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 640,
+      "line": 650,
       "content": "| Command                                 | Description                         | |-----------------------------------------+-------------------------------------| | =Scimax: Notebook Settings=             | Edit =.scimax/config.json=          | | =Scimax: Notebook Info=                 | Show notebook metadata              | | =Scimax: Add Collaborator=              | Add project collaborator            | | =Scimax: Archive Notebook=              | Create zip archive (git repos only) | | =Scima",
       "path": [
         "Notebook Commands"
@@ -51504,7 +51567,7 @@
       "heading": "Notebook Info",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 650,
+      "line": 660,
       "content": "View detailed notebook information: #+begin_src Command Palette → Scimax: Notebook Info #+end_src Displays: - Notebook name and description - File system path - Number of tracked files - Number of collaborators - Git repository status - Creation date - Last accessed date",
       "path": [
         "Notebook Commands"
@@ -51538,7 +51601,7 @@
       "heading": "Notebook Settings",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 668,
+      "line": 678,
       "content": "Edit notebook configuration: #+begin_src Command Palette → Scimax: Notebook Settings #+end_src Opens `.scimax/config.json' in the editor. If the file doesn't exist, Scimax creates a default configuration first. After editing, save the file to apply changes.",
       "path": [
         "Notebook Commands"
@@ -51572,7 +51635,7 @@
       "heading": "Archive Notebook",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 680,
+      "line": 690,
       "content": "Create a zip archive of all committed files (requires git): #+begin_src Command Palette → Scimax: Archive Notebook #+end_src This runs `git archive' to create a zip file containing the current HEAD state. The archive is saved to the parent directory with the name: #+begin_example notebook-name-2026-01-13.zip #+end_example Only works for notebooks that are git repositories. Uncommitted files are not included.",
       "path": [
         "Notebook Commands"
@@ -51606,7 +51669,7 @@
       "heading": "Remove from Tracking",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 696,
+      "line": 706,
       "content": "Stop tracking a notebook without deleting files: #+begin_src Command Palette → Scimax: Remove Notebook from Tracking #+end_src This removes the notebook from Scimax's registry but leaves all files on disk unchanged. Use this to clean up notebooks you no longer work with.",
       "path": [
         "Notebook Commands"
@@ -51640,7 +51703,7 @@
       "heading": "Configuration",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 706,
+      "line": 716,
       "content": "",
       "path": [],
       "commands": [],
@@ -51653,7 +51716,7 @@
       "heading": "Settings",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 708,
+      "line": 718,
       "content": "Configure notebook behavior in VS Code settings: #+begin_src json { // Default parent directory for new notebooks \"scimax.notebook.directory\": \"~/notebooks\", // Default template: empty, research, software, notes \"scimax.notebook.defaultTemplate\": \"research\", // Automatically detect projects in workspace \"scimax.notebook.autoDetect\": true, // Open nb: links to other projects in a new window \"scimax.notebook.openLinksInNewWindow\": true } #+end_src",
       "path": [
         "Configuration"
@@ -51692,7 +51755,7 @@
       "heading": "`scimax.notebook.directory'",
       "level": 3,
       "file": "16-notebook.org",
-      "line": 728,
+      "line": 738,
       "content": "Default parent directory for new notebooks. If not set, defaults to `~/notebooks'. Example: #+begin_src json { \"scimax.notebook.directory\": \"/home/user/projects\" } #+end_src",
       "path": [
         "Configuration",
@@ -51721,7 +51784,7 @@
       "heading": "`scimax.notebook.defaultTemplate'",
       "level": 3,
       "file": "16-notebook.org",
-      "line": 739,
+      "line": 749,
       "content": "Default template for new notebooks. Options: - `empty' - Minimal structure with README.org - `research' - Scientific research project - `software' - Software development project - `notes' - Note-taking with journal Example: #+begin_src json { \"scimax.notebook.defaultTemplate\": \"research\" } #+end_src",
       "path": [
         "Configuration",
@@ -51758,7 +51821,7 @@
       "heading": "`scimax.notebook.autoDetect'",
       "level": 3,
       "file": "16-notebook.org",
-      "line": 755,
+      "line": 765,
       "content": "Whether to automatically detect projects in workspace folders. Default: `true'. Example: #+begin_src json { \"scimax.notebook.autoDetect\": false } #+end_src",
       "path": [
         "Configuration",
@@ -51788,7 +51851,7 @@
       "heading": "`scimax.notebook.openLinksInNewWindow'",
       "level": 3,
       "file": "16-notebook.org",
-      "line": 766,
+      "line": 776,
       "content": "Whether an =nb:= link into a different project opens a new VS Code window. Default: `true'. See [[*Linking Between Notebooks]].",
       "path": [
         "Configuration",
@@ -51819,7 +51882,7 @@
       "heading": "Integration with Projectile",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 771,
+      "line": 781,
       "content": "The notebook system integrates with projectile project management:",
       "path": [],
       "commands": [],
@@ -51838,7 +51901,7 @@
       "heading": "Projectile Markers",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 775,
+      "line": 785,
       "content": "When creating a notebook, Scimax automatically creates a `.projectile' file, which: - Marks the directory as a project root - Works with projectile commands - Helps tools identify project boundaries",
       "path": [
         "Integration with Projectile"
@@ -51869,7 +51932,7 @@
       "heading": "Compatible with Projectile",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 783,
+      "line": 793,
       "content": "All notebooks are compatible with projectile. The `.projectile' file can contain: - Ignore patterns (one per line, starting with -) - Include patterns (one per line) Example `.projectile': #+begin_example -node_modules -*.pyc -__pycache__ -.venv -dist -build #+end_example",
       "path": [
         "Integration with Projectile"
@@ -51903,7 +51966,7 @@
       "heading": "Project Root Detection",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 801,
+      "line": 811,
       "content": "Scimax uses the same markers as projectile to detect project roots: 1. `.projectile' 2. `.git' 3. Language-specific markers (package.json, Cargo.toml, etc.) This ensures consistent behavior between scimax notebooks and projectile commands.",
       "path": [
         "Integration with Projectile"
@@ -51937,7 +52000,7 @@
       "heading": "Practical Workflows",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 811,
+      "line": 821,
       "content": "",
       "path": [],
       "commands": [],
@@ -51951,7 +52014,7 @@
       "heading": "Research Project Workflow",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 813,
+      "line": 823,
       "content": "1. *Create Research Notebook*: #+begin_src Scimax: New Notebook → Name: \"protein-folding-study\" → Template: Research → Initialize git: Yes #+end_src 2. *Set Up Structure*: - Edit README.org with project overview - Add bibliography to references.bib - Create subdirectories: `experiments/', `analysis/' 3. *Add Collaborators*: #+begin_src Scimax: Add Collaborator → Name: Dr. Sarah Lee → Email: slee@university.edu → Role: Co-PI #+end_src 4. *Daily Work*: - Use `Scimax: Open Notebook' to switch proje",
       "path": [
         "Practical Workflows"
@@ -51985,7 +52048,7 @@
       "heading": "Software Development Workflow",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 852,
+      "line": 862,
       "content": "1. *Create Software Notebook*: #+begin_src Scimax: New Notebook → Name: \"api-client\" → Template: Software → Initialize git: Yes #+end_src 2. *Document Architecture*: - Edit README.md with setup instructions - Create `docs/architecture.org' for design notes - Link code examples in org files with source blocks 3. *Integrate with Tools*: - Add custom commands to `.scimax/config.json': #+begin_src json { \"customCommands\": { \"test\": \"npm test\", \"build\": \"npm run build\",",
       "path": [
         "Practical Workflows"
@@ -52019,7 +52082,7 @@
       "heading": "Personal Knowledge Base Workflow",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 888,
+      "line": 898,
       "content": "1. *Create Notes Notebook*: #+begin_src Scimax: New Notebook → Name: \"knowledge-base\" → Template: Notes #+end_src 2. *Organize Topics*: - Create topic directories: `programming/', `research/', `books/' - Use `index.org' as a map of knowledge areas - Link between related notes 3. *Daily Journal*: - Use journal directory for daily notes - Link journal entries to topic notes - Tag entries with keywords 4. *Search and Discovery*: - Use `Scimax: Search in Notebook' to find notes by keyword",
       "path": [
         "Practical Workflows"
@@ -52053,7 +52116,7 @@
       "heading": "Multi-Notebook Workflow",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 917,
+      "line": 927,
       "content": "1. *Project Switching*: - Use `Scimax: Open Notebook' to switch between projects - Recent notebooks appear first in the list - Master file opens automatically 2. *Cross-Notebook Search*: - Use database search (not notebook-scoped) to search all projects - Use `Scimax: Search in Notebook' for focused searches 3. *Notebook Organization*: - Keep notebooks in `~/notebooks/' or custom directory - Use consistent naming: `project-name' format - Add descriptions and keywords for easy identification",
       "path": [
         "Practical Workflows"
@@ -52087,7 +52150,7 @@
       "heading": "Troubleshooting",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 938,
+      "line": 948,
       "content": "",
       "path": [],
       "commands": [],
@@ -52100,7 +52163,7 @@
       "heading": "Notebook Not Detected",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 940,
+      "line": 950,
       "content": "If Scimax doesn't detect your project: 1. Check for project markers (`.projectile', `.git', etc.) 2. Verify the directory is in your workspace 3. Check `scimax.notebook.autoDetect' setting 4. Manually create a `.projectile' file 5. Reload VS Code window",
       "path": [
         "Troubleshooting"
@@ -52136,7 +52199,7 @@
       "heading": "Master File Not Found",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 950,
+      "line": 960,
       "content": "If master file doesn't open: 1. Check `masterFile' in `.scimax/config.json' 2. Verify the file exists at the specified path 3. Use one of the default names (README.org, index.org, etc.) 4. Path should be relative to notebook root",
       "path": [
         "Troubleshooting"
@@ -52170,7 +52233,7 @@
       "heading": "Search Not Working",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 959,
+      "line": 969,
       "content": "If notebook search returns no results: 1. Run `Scimax: Index Notebook' to rebuild index 2. Check that files have `.org' or `.md' extensions 3. Verify database is initialized 4. Check search scope is set to notebook directory",
       "path": [
         "Troubleshooting"
@@ -52202,7 +52265,7 @@
       "heading": "Archive Command Fails",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 968,
+      "line": 978,
       "content": "If archiving fails: 1. Verify notebook is a git repository (`git status' works) 2. Ensure you have committed changes 3. Check git is in your PATH 4. Review error message in VS Code notifications",
       "path": [
         "Troubleshooting"
@@ -52236,7 +52299,7 @@
       "heading": "Advanced Usage",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 977,
+      "line": 987,
       "content": "",
       "path": [],
       "commands": [],
@@ -52250,7 +52313,7 @@
       "heading": "Custom Templates",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 979,
+      "line": 989,
       "content": "While Scimax provides built-in templates, you can create custom setups: 1. Create a notebook with empty template 2. Set up your desired structure 3. Save as a template repository 4. Clone for new projects",
       "path": [
         "Advanced Usage"
@@ -52283,7 +52346,7 @@
       "heading": "Automation with Custom Commands",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 988,
+      "line": 998,
       "content": "Add custom commands to `.scimax/config.json' and run them with =Scimax: Run Notebook Command= (see [[*Running Notebook Commands]]): #+begin_src json { \"customCommands\": { \"setup\": \"chmod +x scripts/*.sh && npm install\", \"deploy\": \"./scripts/deploy.sh\", \"backup\": \"rsync -av data/ backup/\", \"report\": \"python scripts/generate_report.py\" } } #+end_src Each runs as a VS Code task in the notebook root.",
       "path": [
         "Advanced Usage"
@@ -52317,7 +52380,7 @@
       "heading": "Nested Notebooks",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 1006,
+      "line": 1016,
       "content": "Scimax supports nested projects: #+begin_example parent-notebook/ ├── .projectile ├── README.org └── sub-project/ ├── .projectile └── README.org #+end_example Each level is detected as a separate notebook, useful for: - Monorepo structures - Research programs with multiple studies - Course materials with per-chapter projects",
       "path": [
         "Advanced Usage"
@@ -52351,7 +52414,7 @@
       "heading": "Integration with Bibliography",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 1025,
+      "line": 1035,
       "content": "For research notebooks, integrate with org-ref: 1. Add bibliography files to config: #+begin_src json { \"bibliographyFiles\": [\"references.bib\", \"papers.bib\"] } #+end_src 2. Reference citations in org files: #+begin_src org See cite:Einstein1905 for details. bibliography:references.bib #+end_src 3. Use `Scimax: Open Bibliography' to manage references",
       "path": [
         "Advanced Usage"
@@ -52385,7 +52448,7 @@
       "heading": "Version Control Best Practices",
       "level": 2,
       "file": "16-notebook.org",
-      "line": 1045,
+      "line": 1055,
       "content": "For notebooks with git: 1. Commit `.scimax/config.json' to share configuration 2. Add `.gitignore' for generated files: #+begin_example *.aux *.log *.pdf .ob-jupyter/ __pycache__/ #+end_example 3. Use branches for experimental work 4. Archive important milestones with tags: #+begin_src bash git tag -a v1.0 -m \"Phase 1 complete\" #+end_src 5. Use `Scimax: Archive Notebook' to create portable snapshots",
       "path": [
         "Advanced Usage"
@@ -52419,7 +52482,7 @@
       "heading": "Summary",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 1067,
+      "line": 1077,
       "content": "The Scimax notebook system provides powerful project organization for research, development, and knowledge management: - *Templates* help you start with the right structure - *Master files* provide clear entry points - *Scoped search* and *agenda views* keep you focused - *Collaboration features* track team members - *Projectile integration* works with existing tools - *Flexible configuration* adapts to your workflow Start by creating your first notebook with `Scimax: New Notebook' and exploring",
       "path": [],
       "commands": [],
@@ -52451,7 +52514,7 @@
       "heading": "Related Topics",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 1080,
+      "line": 1090,
       "content": "- [[file:17-projectile.org][Projectile]] - switching between projects; resolves =nb:= link project names - [[file:05-links.org][Links]] - full =nb:= link syntax - [[file:26-configuration.org][Configuration]] - all notebook settings - [[file:32-excalidraw.org][Excalidraw]] - notebook maps and drawings linked to notes - [[file:18-database-search.org][Database Search]] - searching a notebook's files - [[file:14-journal.org][Journal]] - date-based notes alongside notebooks",
       "path": [],
       "commands": [],
@@ -52483,7 +52546,7 @@
       "heading": "Navigation",
       "level": 1,
       "file": "16-notebook.org",
-      "line": 1089,
+      "line": 1099,
       "content": "- Previous: [[file:15-capture.org][Capture]] - Index: [[file:00-index.org][Documentation Index]] - Next: [[file:17-projectile.org][Projectile]]",
       "path": [],
       "commands": [],
@@ -53256,10 +53319,44 @@
       ]
     },
     {
-      "heading": "Tree Interactions",
+      "heading": "Notebook Sections",
       "level": 2,
       "file": "17-projectile.org",
       "line": 397,
+      "content": "Each project also expands into its notebook sections: Recent Files, Drawings, Collaborators (when it has a =.scimax/config.json=) and Info, and its right-click menu has the notebook commands (master file, search, agenda, run command, archive and so on). The project list is the one registry for both; see [[file:16-notebook.org::*Notebooks in the Projects View][Notebooks in the Projects View]].",
+      "path": [
+        "Projects Tree View"
+      ],
+      "commands": [],
+      "keybindings": [],
+      "keywords": [
+        "notebook",
+        "sections",
+        "project",
+        "expands",
+        "into",
+        "recent",
+        "drawings",
+        "collaborators",
+        "scimaxconfigjson",
+        "info",
+        "right-click",
+        "menu",
+        "commands",
+        "master",
+        "search",
+        "agenda",
+        "run",
+        "command",
+        "archive",
+        "list"
+      ]
+    },
+    {
+      "heading": "Tree Interactions",
+      "level": 2,
+      "file": "17-projectile.org",
+      "line": 405,
       "content": "CLOSED: [2026-01-16 Fri 21:13] Click a project to open it: - Same behavior as `C-c p p' (Switch Project) - Choose New Window, Current Window, or Add to Workspace Right-click (context menu) actions: - Refresh tree view - Remove project - Show project info",
       "path": [
         "Projects Tree View"
@@ -53295,7 +53392,7 @@
       "heading": "Refreshing the Tree",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 409,
+      "line": 417,
       "content": "CLOSED: [2026-01-16 Fri 21:13] The tree auto-refreshes when: - Projects are added or removed - Workspace folders change - Projects are accessed (last opened time updates) Manual refresh: #+begin_src Command: Scimax: Refresh Projects Icon: Refresh button in tree view toolbar #+end_src",
       "path": [
         "Projects Tree View"
@@ -53329,7 +53426,7 @@
       "heading": "Recent Projects",
       "level": 1,
       "file": "17-projectile.org",
-      "line": 424,
+      "line": 432,
       "content": "CLOSED: [2026-01-16 Fri 21:13]",
       "path": [],
       "commands": [],
@@ -53347,7 +53444,7 @@
       "heading": "Sorting by Last Access",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 427,
+      "line": 435,
       "content": "CLOSED: [2026-01-16 Fri 21:13] Projects are sorted by last opened time, with the most recently accessed appearing first: #+begin_example Project List: 1. scimax_vscode        (just now)     # ← Currently open 2. my-research          (2h ago)       # ← Recently used 3. client-website       (3d ago) 4. old-notes            (2024-11-15)   # ← Long time ago #+end_example This ordering makes it quick to switch back to recently used projects.",
       "path": [
         "Recent Projects"
@@ -53381,7 +53478,7 @@
       "heading": "Automatic Time Tracking",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 442,
+      "line": 450,
       "content": "CLOSED: [2026-01-16 Fri 21:13] Last opened time is updated automatically when: - Opening a project via `C-c p p' (Switch Project) - Clicking a project in the tree view - Opening a workspace folder that's a known project The timestamp is stored in VS Code's global state, persisting across sessions.",
       "path": [
         "Recent Projects"
@@ -53417,7 +53514,7 @@
       "heading": "Time Format",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 453,
+      "line": 461,
       "content": "CLOSED: [2026-01-16 Fri 21:13] Relative times are shown for recent access: | Time Difference | Format         | Example    | |-----------------+----------------+------------| | < 1 minute      | \"just now\"     | just now   | | < 60 minutes    | minutes ago    | 23m ago    | | < 24 hours      | hours ago      | 5h ago     | | < 30 days       | days ago       | 12d ago    | | ≥ 30 days       | date           | 11/23/2024 |",
       "path": [
         "Recent Projects"
@@ -53451,7 +53548,7 @@
       "heading": "Commands Reference",
       "level": 1,
       "file": "17-projectile.org",
-      "line": 466,
+      "line": 474,
       "content": "CLOSED: [2026-01-16 Fri 21:13]",
       "path": [],
       "commands": [],
@@ -53469,7 +53566,7 @@
       "heading": "All Projectile Commands",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 469,
+      "line": 477,
       "content": "CLOSED: [2026-01-16 Fri 21:13] | Command                                    | Keybinding  | Hydra Key | Description                        | |--------------------------------------------+-------------+-----------+------------------------------------| | =Scimax: Switch Project=                   | =C-c p p=   | p         | Switch to another project          | | =Scimax: Find File in Project=             | =C-c p f=   | f         | Find file in current project       | | =Scimax: Find File in Known",
       "path": [
         "Commands Reference"
@@ -53505,7 +53602,7 @@
       "heading": "Keybindings",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 487,
+      "line": 495,
       "content": "CLOSED: [2026-01-16 Fri 21:13] All projectile keybindings use the =C-c p= prefix, matching Emacs Projectile conventions: #+begin_src C-c p p    Switch project C-c p f    Find file in current project C-c p F    Find file in all known projects C-c p s    Search in project C-c p d    Open project root (directory) C-c p a    Add project #+end_src These bindings work in all editors, regardless of file type.",
       "path": [
         "Commands Reference"
@@ -53541,7 +53638,7 @@
       "heading": "Hydra Menu Access",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 503,
+      "line": 511,
       "content": "CLOSED: [2026-01-16 Fri 21:13] Open the Projects hydra menu: #+begin_src 1. Open main hydra: C-c m (or Command Palette → Scimax: Hydra Menu) 2. Press 'p' for Projects #+end_src The hydra shows all projectile commands with single-key access: #+begin_example ┌─────────────────────────────────────┐ │ Projects (Projectile)               │ ├─────────────────────────────────────┤ │ Switch                              │ │  p  Switch Project                  │ │                                     │ │ M",
       "path": [
         "Commands Reference"
@@ -53577,7 +53674,7 @@
       "heading": "Integration with Notebook System",
       "level": 1,
       "file": "17-projectile.org",
-      "line": 533,
+      "line": 541,
       "content": "CLOSED: [2026-01-16 Fri 21:14]",
       "path": [],
       "commands": [],
@@ -53596,7 +53693,7 @@
       "heading": "Notebook-Projectile Relationship",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 536,
+      "line": 544,
       "content": "CLOSED: [2026-01-16 Fri 21:14] The notebook and projectile systems work together: - *Notebooks are projects*: Creating a notebook automatically creates a `.projectile' marker - *Projects can be notebooks*: Any project can have a `.scimax/' directory to become a notebook - *Shared markers*: Both systems recognize `.projectile' files - *Unified workflow*: Switch projects with projectile, manage research structure with notebooks",
       "path": [
         "Integration with Notebook System"
@@ -53630,7 +53727,7 @@
       "heading": "Creating Projectile-Enabled Notebooks",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 546,
+      "line": 554,
       "content": "CLOSED: [2026-01-16 Fri 21:14] When you create a notebook with `Scimax: New Notebook': #+begin_src org my-notebook/ ├── .scimax/ │   └── config.json        # Notebook metadata ├── .projectile            # ← Projectile marker (auto-created) ├── .git/                  # Optional: if \"Initialize Git\" was checked └── README.org #+end_src The notebook is automatically: 1. Added to the projectile projects list 2. Detected as type \"projectile\" (or \"git\" if git was initialized) 3. Available via `C-c p p",
       "path": [
         "Integration with Notebook System"
@@ -53666,7 +53763,7 @@
       "heading": "Converting Projects to Notebooks",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 565,
+      "line": 573,
       "content": "CLOSED: [2026-01-16 Fri 21:14] Convert any existing project into a notebook: #+begin_src 1. Open the project 2. Run: Scimax: New Notebook 3. Choose the project directory as the location → Adds .scimax/ configuration → Project becomes a full notebook with metadata #+end_src The project remains in your projectile list and gains notebook features: - Master file tracking - Collaborator management - Notebook-scoped agenda - Archive capabilities",
       "path": [
         "Integration with Notebook System"
@@ -53700,7 +53797,7 @@
       "heading": "Notebook Metadata in Projects",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 584,
+      "line": 592,
       "content": "CLOSED: [2026-01-16 Fri 21:14] Notebooks store additional metadata in `.scimax/config.json': #+begin_src json { \"name\": \"Research Project\", \"description\": \"My research on topic X\", \"masterFile\": \"README.org\", \"collaborators\": [ { \"name\": \"Jane Doe\", \"email\": \"jane@example.com\", \"role\": \"lead\" } ], \"keywords\": [\"research\", \"machine-learning\"], \"custom\": { \"grant\": \"NSF-12345\" } } #+end_src This metadata is available to both systems: - Projectile shows the project in its list",
       "path": [
         "Integration with Notebook System"
@@ -53734,7 +53831,7 @@
       "heading": "Workflow Example: Research Projects",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 612,
+      "line": 620,
       "content": "CLOSED: [2026-01-16 Fri 21:14] Typical workflow for managing multiple research projects: #+begin_example # Create notebooks for each research topic Scimax: New Notebook → \"ml-experiments\" Scimax: New Notebook → \"paper-writing\" Scimax: New Notebook → \"data-analysis\" # Each is now in projectile list C-c p p → Shows all three projects # Quick switching between research C-c p p → ml-experiments → open README.org (run experiments, update notes) C-c p p → paper-writing → edit paper.org (write, cite re",
       "path": [
         "Integration with Notebook System"
@@ -53770,7 +53867,7 @@
       "heading": "Best Practices",
       "level": 1,
       "file": "17-projectile.org",
-      "line": 644,
+      "line": 652,
       "content": "CLOSED: [2026-01-16 Fri 21:14]",
       "path": [],
       "commands": [],
@@ -53788,7 +53885,7 @@
       "heading": "Project Organization",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 647,
+      "line": 655,
       "content": "CLOSED: [2026-01-16 Fri 21:14]",
       "path": [
         "Best Practices"
@@ -53808,7 +53905,7 @@
       "heading": "Use Consistent Markers",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 650,
+      "line": 658,
       "content": "CLOSED: [2026-01-16 Fri 21:14] Choose one marker style per project: - Git projects: Let `.git/' serve as the marker - Non-git projects: Add `.projectile' explicitly - Notebooks: Use notebook creation (adds both `.projectile' and `.scimax/')",
       "path": [
         "Best Practices",
@@ -53843,7 +53940,7 @@
       "heading": "Project Naming",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 659,
+      "line": 667,
       "content": "CLOSED: [2026-01-16 Fri 21:14] Use descriptive, scannable directory names: #+begin_example Good: my-research-project/ client-website-2024/ ml-experiments/ Less good: proj1/ tmp/ stuff/ #+end_example Project names appear in the quick pick list, so clarity helps with quick selection.",
       "path": [
         "Best Practices",
@@ -53878,7 +53975,7 @@
       "heading": "Directory Structure",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 678,
+      "line": 686,
       "content": "CLOSED: [2026-01-16 Fri 21:14] Organize related projects together: #+begin_example ~/projects/ ├── research/ │   ├── ml-experiments/ │   ├── data-analysis/ │   └── paper-writing/ ├── work/ │   ├── client-a/ │   └── client-b/ └── personal/ ├── blog/ └── dotfiles/ #+end_example Use `Scimax: Scan Directory for Projects' on parent directories to bulk-add.",
       "path": [
         "Best Practices",
@@ -53913,7 +54010,7 @@
       "heading": "Efficient Workflows",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 699,
+      "line": 707,
       "content": "CLOSED: [2026-01-16 Fri 21:14]",
       "path": [
         "Best Practices"
@@ -53933,7 +54030,7 @@
       "heading": "Quick Switching Pattern",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 702,
+      "line": 710,
       "content": "CLOSED: [2026-01-16 Fri 21:14] Develop muscle memory for `C-c p p': #+begin_example C-c p p → type few chars → Enter → choose window option # Takes ~2 seconds to switch projects #+end_example This is faster than: - File → Open Folder → navigate → select - Clicking through GUI menus",
       "path": [
         "Best Practices",
@@ -53970,7 +54067,7 @@
       "heading": "Recent Project Access",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 716,
+      "line": 724,
       "content": "The most recent 3-5 projects appear at the top of the list. Use this for: #+begin_example Morning: Open project A (becomes #1) Afternoon: Switch to project B (becomes #1, A becomes #2) Evening: Back to A (already #2, quick to select) #+end_example",
       "path": [
         "Best Practices",
@@ -54005,7 +54102,7 @@
       "heading": "Search Before Switching",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 726,
+      "line": 734,
       "content": "If you know what file you need: #+begin_example 1. C-c p p → select project 2. C-c p f → find file 3. Start working # Faster than navigating manually #+end_example",
       "path": [
         "Best Practices",
@@ -54038,7 +54135,7 @@
       "heading": "Maintenance",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 738,
+      "line": 746,
       "content": "",
       "path": [
         "Best Practices"
@@ -54053,7 +54150,7 @@
       "heading": "Regular Cleanup",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 740,
+      "line": 748,
       "content": "Run cleanup monthly: #+begin_src Scimax: Cleanup Non-existent Projects #+end_src This prevents clutter from: - Deleted temporary projects - Moved directories - External drive projects (when unmounted)",
       "path": [
         "Best Practices",
@@ -54086,7 +54183,7 @@
       "heading": "Curate Your List",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 753,
+      "line": 761,
       "content": "Remove projects you no longer use: - Old experiments - Completed client work - Temporary test projects A smaller project list means faster selection in `C-c p p'.",
       "path": [
         "Best Practices",
@@ -54121,7 +54218,7 @@
       "heading": "Backup Project List",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 763,
+      "line": 771,
       "content": "The project list is stored in VS Code's global state. To backup: #+begin_src sh # Find VS Code's storage location # Linux: ~/.config/Code/User/globalStorage/ # macOS: ~/Library/Application Support/Code/User/globalStorage/ # Windows: %APPDATA%\\Code\\User\\globalStorage\\ # Project list is in state.vscdb # Backup this file to preserve project list #+end_src",
       "path": [
         "Best Practices",
@@ -54156,7 +54253,7 @@
       "heading": "Multi-Root Workspaces",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 777,
+      "line": 785,
       "content": "",
       "path": [
         "Best Practices"
@@ -54172,7 +54269,7 @@
       "heading": "When to Use Multi-Root",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 779,
+      "line": 787,
       "content": "Use multi-root workspaces for: - Related projects that share context - Monorepo management - Cross-project refactoring Example: #+begin_example Workspace: \"Full Stack App\" Folders: - frontend/  (React app) - backend/   (Node API) - shared/    (TypeScript types) Benefits: - Search across all three - Shared settings - Unified git operations #+end_example",
       "path": [
         "Best Practices",
@@ -54207,7 +54304,7 @@
       "heading": "When to Use Separate Windows",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 802,
+      "line": 810,
       "content": "Use separate windows for: - Unrelated projects - Context switching between different work modes - Performance with large projects Example: #+begin_example Window 1: Research project (Jupyter, org files) Window 2: Client website (HTML, CSS, JS) Window 3: Personal blog (Markdown, static site) Benefits: - Mental separation - Independent configurations - Clearer taskbar #+end_example",
       "path": [
         "Best Practices",
@@ -54242,7 +54339,7 @@
       "heading": "Advanced Usage",
       "level": 1,
       "file": "17-projectile.org",
-      "line": 823,
+      "line": 831,
       "content": "",
       "path": [],
       "commands": [],
@@ -54256,7 +54353,7 @@
       "heading": "Custom Project Markers",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 825,
+      "line": 833,
       "content": "While `.projectile' is the standard marker, you can manually add any directory: #+begin_src Scimax: Add Project → select any folder #+end_src Use this for: - Projects without version control - Shared network directories - Temporary project workspaces",
       "path": [
         "Advanced Usage"
@@ -54290,7 +54387,7 @@
       "heading": "Scanning Large Directories",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 838,
+      "line": 846,
       "content": "When scanning directories with many subdirectories: #+begin_example Directory: ~/dev/ (contains 100+ repos) Max depth: 1 # Only scans immediate children # Fast, finds top-level projects #+end_example #+begin_example Directory: ~/dev/ Max depth: 3 # Scans deeper # Slower, finds nested projects # Useful for monorepos or organized hierarchies #+end_example Balance depth vs. speed based on your directory structure.",
       "path": [
         "Advanced Usage"
@@ -54324,7 +54421,7 @@
       "heading": "Project Type Prioritization",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 861,
+      "line": 869,
       "content": "If a directory has multiple markers: #+begin_example my-project/ ├── .git/          # Git marker └── .projectile    # Projectile marker Type: git (git takes priority) #+end_example Priority order: 1. `.git/' → type \"git\" 2. `.projectile' → type \"projectile\" 3. Manual add → type \"manual\" This ensures git projects are recognized as such, even if they also have `.projectile' markers.",
       "path": [
         "Advanced Usage"
@@ -54358,7 +54455,7 @@
       "heading": "Programmatic Access",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 880,
+      "line": 888,
       "content": "Other extensions can access the projectile manager: #+begin_src typescript // Get the projectile manager from extension context const scimaxExt = vscode.extensions.getExtension('scimax.scimax-vscode'); if (scimaxExt?.isActive) { const api = scimaxExt.exports; const projects = api.projectileManager.getProjects(); // Use project list... } #+end_src This enables: - Custom project selection UIs - Integration with external tools - Automated project management",
       "path": [
         "Advanced Usage"
@@ -54394,7 +54491,7 @@
       "heading": "Troubleshooting",
       "level": 1,
       "file": "17-projectile.org",
-      "line": 899,
+      "line": 907,
       "content": "",
       "path": [],
       "commands": [],
@@ -54407,7 +54504,7 @@
       "heading": "Projects Not Appearing",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 901,
+      "line": 909,
       "content": "",
       "path": [
         "Troubleshooting"
@@ -54423,7 +54520,7 @@
       "heading": "Symptom",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 903,
+      "line": 911,
       "content": "Project doesn't appear in `C-c p p' list.",
       "path": [
         "Troubleshooting",
@@ -54446,7 +54543,7 @@
       "heading": "Solutions",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 906,
+      "line": 914,
       "content": "1. Check if directory exists: #+begin_src sh ls -la /path/to/project #+end_src 2. Manually add the project: #+begin_src Scimax: Add Project → select directory #+end_src 3. Check for markers: #+begin_src sh cd /path/to/project ls -la | grep -E '\\.git|\\.projectile' #+end_src 4. Run cleanup to remove stale entries: #+begin_src Scimax: Cleanup Non-existent Projects #+end_src",
       "path": [
         "Troubleshooting",
@@ -54481,7 +54578,7 @@
       "heading": "Project List Too Long",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 929,
+      "line": 937,
       "content": "CLOSED: [2026-10-03 Sat 09:01]",
       "path": [
         "Troubleshooting"
@@ -54502,7 +54599,7 @@
       "heading": "Symptom",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 932,
+      "line": 940,
       "content": "`C-c p p' shows dozens of old projects.",
       "path": [
         "Troubleshooting",
@@ -54525,7 +54622,7 @@
       "heading": "Solutions",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 935,
+      "line": 943,
       "content": "1. Remove unused projects, several at once (stalest are listed first): #+begin_src Scimax: Remove Project → tick each → Enter #+end_src 2. Clean up non-existent projects: #+begin_src Scimax: Cleanup Non-existent Projects #+end_src 3. Start fresh: #+begin_src # Clear global state (requires extension reload) # Open VS Code settings JSON # Remove scimax.projects entry #+end_src",
       "path": [
         "Troubleshooting",
@@ -54562,7 +54659,7 @@
       "heading": "Tree View Not Updating",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 954,
+      "line": 962,
       "content": "",
       "path": [
         "Troubleshooting"
@@ -54579,7 +54676,7 @@
       "heading": "Symptom",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 956,
+      "line": 964,
       "content": "Projects tree shows outdated information.",
       "path": [
         "Troubleshooting",
@@ -54600,7 +54697,7 @@
       "heading": "Solutions",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 959,
+      "line": 967,
       "content": "1. Manual refresh: #+begin_src Scimax: Refresh Projects # Or click refresh icon in tree view toolbar #+end_src 2. Close and reopen sidebar: #+begin_src View → Close Sidebar View → Open View → Scimax Projects #+end_src 3. Reload window: #+begin_src Developer: Reload Window #+end_src",
       "path": [
         "Troubleshooting",
@@ -54634,7 +54731,7 @@
       "heading": "Scanning Not Finding Projects",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 978,
+      "line": 986,
       "content": "",
       "path": [
         "Troubleshooting"
@@ -54651,7 +54748,7 @@
       "heading": "Symptom",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 980,
+      "line": 988,
       "content": "`Scimax: Scan Directory for Projects' reports \"Found 0 projects\".",
       "path": [
         "Troubleshooting",
@@ -54673,7 +54770,7 @@
       "heading": "Solutions",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 983,
+      "line": 991,
       "content": "1. Increase scan depth: #+begin_example Try depth 2, 3, or 4 #+end_example 2. Check directory structure: #+begin_src sh # Find git repos manually find /path/to/scan -name .git -type d #+end_src 3. Manually add projects: #+begin_src Scimax: Add Project #+end_src 4. Verify permissions: #+begin_src sh # Ensure you have read access to directories ls -la /path/to/scan #+end_src",
       "path": [
         "Troubleshooting",
@@ -54708,7 +54805,7 @@
       "heading": "Slow Project Operations",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 1007,
+      "line": 1015,
       "content": "",
       "path": [
         "Troubleshooting"
@@ -54725,7 +54822,7 @@
       "heading": "Symptom",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 1009,
+      "line": 1017,
       "content": "`C-c p p' or tree view is slow to load.",
       "path": [
         "Troubleshooting",
@@ -54748,7 +54845,7 @@
       "heading": "Causes & Solutions",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 1012,
+      "line": 1020,
       "content": "1. *Too many projects*: - Remove unused projects - Run cleanup command 2. *Network drives*: - Projects on network shares are slower - Consider removing or using local copies 3. *Deep scanning*: - Reduce max depth when scanning - Use depth 1-2 for most use cases 4. *Large project count*: - Keep project list under 50-100 entries - Archive old projects",
       "path": [
         "Troubleshooting",
@@ -54783,7 +54880,7 @@
       "heading": "Comparison with Emacs Projectile",
       "level": 1,
       "file": "17-projectile.org",
-      "line": 1030,
+      "line": 1038,
       "content": "For users familiar with Emacs Projectile:",
       "path": [],
       "commands": [],
@@ -54800,7 +54897,7 @@
       "heading": "Similarities",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 1034,
+      "line": 1042,
       "content": "| Emacs Projectile           | Scimax VS Code          | Notes                           | |----------------------------+-------------------------+---------------------------------| | =C-c p p= switch           | =C-c p p= switch        | Same keybinding                 | | =C-c p f= find file        | =C-c p f= find file     | Delegates to VS Code picker     | | =C-c p s= search           | =C-c p s= search        | Opens VS Code search panel      | | =.projectile= marker       | =.projectile= ",
       "path": [
         "Comparison with Emacs Projectile"
@@ -54833,7 +54930,7 @@
       "heading": "Differences",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 1046,
+      "line": 1054,
       "content": "",
       "path": [
         "Comparison with Emacs Projectile"
@@ -54848,7 +54945,7 @@
       "heading": "File Finding",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 1048,
+      "line": 1056,
       "content": "- *Emacs*: Custom projectile completion - *VS Code*: Uses built-in Quick Open (`C-p') - *Advantage*: VS Code's picker is faster and more familiar",
       "path": [
         "Comparison with Emacs Projectile",
@@ -54880,7 +54977,7 @@
       "heading": "Search",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 1053,
+      "line": 1061,
       "content": "- *Emacs*: helm-projectile or ivy integration - *VS Code*: Uses built-in Search panel - *Advantage*: VS Code's search is more visual with inline results",
       "path": [
         "Comparison with Emacs Projectile",
@@ -54908,7 +55005,7 @@
       "heading": "Project Caching",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 1058,
+      "line": 1066,
       "content": "- *Emacs*: Caches project file lists - *VS Code*: Uses VS Code's file indexing - *Advantage*: Automatic, no manual cache management",
       "path": [
         "Comparison with Emacs Projectile",
@@ -54936,7 +55033,7 @@
       "heading": "Buffer Management",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 1063,
+      "line": 1071,
       "content": "- *Emacs*: `C-c C-p b' switch buffer within project - *VS Code*: Not needed (tabs and Quick Open serve this role)",
       "path": [
         "Comparison with Emacs Projectile",
@@ -54968,7 +55065,7 @@
       "heading": "Project Commands",
       "level": 3,
       "file": "17-projectile.org",
-      "line": 1067,
+      "line": 1075,
       "content": "- *Emacs*: Many specialized commands (`C-c C-p c' compile, `C-c C-p t' test) - *VS Code*: Fewer commands, uses VS Code's task system instead",
       "path": [
         "Comparison with Emacs Projectile",
@@ -55000,7 +55097,7 @@
       "heading": "Migration Tips",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 1071,
+      "line": 1079,
       "content": "If migrating from Emacs Projectile: 1. *Muscle memory*: Core keybindings (`C-c p p', `C-c p f', `C-c p s') are the same 2. *Markers*: Your `.projectile' files work without changes 3. *Workflows*: File finding and search feel similar but use VS Code UI 4. *Project list*: Use `Scimax: Scan Directory for Projects' to import existing projects 5. *Customization*: VS Code settings replace most projectile variables",
       "path": [
         "Comparison with Emacs Projectile"
@@ -55036,7 +55133,7 @@
       "heading": "Configuration",
       "level": 1,
       "file": "17-projectile.org",
-      "line": 1081,
+      "line": 1089,
       "content": "Projectile settings in VS Code settings (`settings.json'):",
       "path": [],
       "commands": [],
@@ -55053,7 +55150,7 @@
       "heading": "No Configuration Required",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 1085,
+      "line": 1093,
       "content": "Projectile works out-of-the-box with no configuration. The extension: - Automatically detects current workspace folders - Persists project list in global state - Uses sensible defaults for all operations",
       "path": [
         "Configuration"
@@ -55087,7 +55184,7 @@
       "heading": "Future Configuration Options",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 1093,
+      "line": 1101,
       "content": "Potential future settings (not currently implemented): #+begin_src json { // Default depth for scanning directories \"scimax.projectile.scanDepth\": 2, // Auto-scan directories on startup \"scimax.projectile.autoScan\": false, // Paths to scan for projects \"scimax.projectile.scanPaths\": [ \"~/projects/\", \"~/dev/\" ], // Max number of recent projects to show \"scimax.projectile.maxRecentProjects\": 50 } #+end_src Note: These settings are planned but not yet available. Check extension documentation for cu",
       "path": [
         "Configuration"
@@ -55126,7 +55223,7 @@
       "heading": "Conclusion",
       "level": 1,
       "file": "17-projectile.org",
-      "line": 1118,
+      "line": 1126,
       "content": "The Scimax projectile system brings Emacs-style project management to VS Code, enabling: - Fast switching between projects with familiar keybindings - Intelligent automatic detection of git repos and marked directories - Project-scoped file finding and text search - Integration with the notebook system for research workflows - Visual project management through the tree view sidebar Whether you're managing multiple research projects, client work, or personal repositories, projectile streamlines y",
       "path": [],
       "commands": [],
@@ -55158,7 +55255,7 @@
       "heading": "Next Steps",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 1130,
+      "line": 1138,
       "content": "- Create a `.projectile' marker in your important projects - Use `C-c p p' to build muscle memory for project switching - Scan your development directory to populate the project list - Explore integration with notebooks for research projects - Set up keybindings for your most-used projectile commands",
       "path": [
         "Conclusion"
@@ -55194,7 +55291,7 @@
       "heading": "Related Documentation",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 1138,
+      "line": 1146,
       "content": "- [[file:16-notebook.org][Notebook (Project Organization)]] - Research project structure with notebooks - [[file:24-keybindings.org][Keybindings]] - Complete keybinding reference - [[file:26-configuration.org][Configuration]] - Extension settings and customization",
       "path": [
         "Conclusion"
@@ -55227,7 +55324,7 @@
       "heading": "Feedback",
       "level": 2,
       "file": "17-projectile.org",
-      "line": 1144,
+      "line": 1152,
       "content": "If you encounter issues or have feature requests for projectile: - GitHub Issues: [[https://github.com/your-repo/scimax-vscode/issues]] - Discussion: [[https://github.com/your-repo/scimax-vscode/discussions]]",
       "path": [
         "Conclusion"
@@ -55251,7 +55348,7 @@
       "heading": "Navigation",
       "level": 1,
       "file": "17-projectile.org",
-      "line": 1151,
+      "line": 1159,
       "content": "- Previous: [[file:16-notebook.org][Notebook]] - Index: [[file:00-index.org][Documentation Index]] - Next: [[file:18-database-search.org][Database and Search]]",
       "path": [],
       "commands": [],
@@ -79029,7 +79126,7 @@
       "level": 2,
       "file": "25-commands.org",
       "line": 151,
-      "content": "| Command ID                  | Description                     | Default Keybinding | |-----------------------------+---------------------------------+--------------------| | [[cmd:scimax.org.cycleTodo]]    | Cycle TODO State                | C-c C-t            | | [[cmd:scimax.org.todo]]         | TODO (Fast Selection or Cycle)  | t (speed command)  | | [[cmd:scimax.org.setTodoState]] | Set TODO State (Fast Selection) | T (speed command)  | | [[cmd:scimax.org.showTodos]]    | Show TODOs in Doc",
+      "content": "| Command ID                      | Description                     | Default Keybinding | |---------------------------------+---------------------------------+--------------------| | [[cmd:scimax.org.cycleTodo]]    | Cycle TODO State                | C-c C-t            | | [[cmd:scimax.org.todo]]         | TODO (Fast Selection or Cycle)  | t (speed command)  | | [[cmd:scimax.org.setTodoState]] | Set TODO State (Fast Selection) | T (speed command)  | | [[cmd:scimax.org.showTodos]]    | Show TODO",
       "path": [
         "TODO and Tasks"
       ],
@@ -79049,7 +79146,7 @@
         "description",
         "default",
         "keybinding",
-        "----------------------------------------------------------------------------------",
+        "--------------------------------------------------------------------------------------",
         "cmd",
         "cycle",
         "state",
@@ -79059,9 +79156,7 @@
         "selection",
         "speed",
         "set",
-        "show",
-        "todos",
-        "doc"
+        "show"
       ]
     },
     {
@@ -114211,7 +114306,7 @@
       "level": 2,
       "file": "48-crucible.org",
       "line": 175,
-      "content": "| Command                                | Description                                | |----------------------------------------+--------------------------------------------| | [[cmd:scimax.crucible.search]]             | Search a crucible                          | | [[cmd:scimax.crucible.searchAll]]          | Search all registered crucibles            | | [[cmd:scimax.crucible.backlinks]]          | Articles that link to the current article  | | [[cmd:scimax.crucible.related]]            | A",
+      "content": "| Command                                    | Description                                | |--------------------------------------------+--------------------------------------------| | [[cmd:scimax.crucible.search]]             | Search a crucible                          | | [[cmd:scimax.crucible.searchAll]]          | Search all registered crucibles            | | [[cmd:scimax.crucible.backlinks]]          | Articles that link to the current article  | | [[cmd:scimax.crucible.related]]       ",
       "path": [
         "Crucible Knowledge Bases"
       ],
@@ -114226,7 +114321,7 @@
         "commands",
         "command",
         "description",
-        "------------------------------------------------------------------------------------",
+        "----------------------------------------------------------------------------------------",
         "cmd",
         "search",
         "crucible",

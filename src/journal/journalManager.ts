@@ -41,6 +41,9 @@ export class JournalManager {
     // Cached stats for status bar
     private statsCache: { entryCount: number; totalWords: number; streak: number; longestStreak: number } | null = null;
     private statsCacheTimestamp: number = 0;
+
+    /** The active notebook's journal directory, which replaces the configured one. */
+    private notebookDirectory: string | undefined;
     private readonly STATS_CACHE_TTL = 5 * 60000;
 
     constructor(context: vscode.ExtensionContext) {
@@ -102,7 +105,7 @@ export class JournalManager {
 
     private loadConfig(): JournalConfig {
         const vsConfig = vscode.workspace.getConfiguration('scimax.journal');
-        const directory = resolveScimaxPath('scimax.journal.directory', 'journal');
+        const directory = this.notebookDirectory ?? resolveScimaxPath('scimax.journal.directory', 'journal');
 
         return {
             directory,
@@ -126,7 +129,18 @@ export class JournalManager {
         if (oldDirectory !== this.config.directory) {
             this.fileWatcher?.dispose();
             this.setupFileWatcher();
+            this._onDidChangeEntries.fire();
         }
+    }
+
+    /**
+     * Use a notebook's own journal (its .scimax/config.json journalDirectory)
+     * instead of scimax.journal.directory; undefined goes back to the setting.
+     */
+    public setNotebookDirectory(directory: string | undefined): void {
+        if (directory === this.notebookDirectory) return;
+        this.notebookDirectory = directory;
+        this.reloadConfig();
     }
 
     private ensureDirectoryExists(): void {

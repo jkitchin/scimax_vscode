@@ -10,10 +10,14 @@ CLOSED: [2026-01-16 Fri 20:15]
 
 The Scimax notebook system provides project-based document organization inspired by Emacs Scimax's `scimax-notebook' package. A notebook is a structured project directory that can contain research notes, documentation, code, data, and other project materials.
 
-** ✅ What is a Notebook?
-CLOSED: [2026-01-16 Fri 20:15]
+** 👀 What is a Notebook?
 
-A notebook is a project directory with:
+A notebook is a known project (see [[file:17-projectile.org][Projectile]]) seen with its optional
+=.scimax/config.json=. There is one list of projects: every project in the
+*Projects* view is a notebook, and a notebook you create is added to that
+list. The config adds a name, master file, collaborators, keywords, journal
+and custom commands; a project without one still has recent files, drawings,
+search and agenda. A notebook can have:
 
 - A `.scimax' configuration directory
 - Optional master/entry file (README.org, index.org, etc.)
@@ -247,15 +251,14 @@ The `.scimax/config.json' file contains notebook metadata:
 }
 #+end_src
 
-*** ✅ Configuration Fields
-CLOSED: [2026-01-16 Fri 20:18]
+*** 👀 Configuration Fields
 
 - `name' (string): Display name for the notebook
 - `description' (string, optional): Brief description
 - `keywords' (array, optional): Tags for searching and categorization
 - `collaborators' (array, optional): List of project collaborators
 - `masterFile' (string, optional): Path to the main entry file (relative to notebook root)
-- `journalDirectory' (string, optional): Directory for journal entries
+- `journalDirectory' (string, optional): The notebook's own journal, relative to the notebook root. While you edit a file in the notebook the journal commands use it instead of =scimax.journal.directory= (see [[file:14-journal.org::*Project journals][Project journals]])
 - `bibliographyFiles' (array, optional): Bibliography files for org-ref
 - `customCommands' (object, optional): Custom shell commands
 
@@ -423,36 +426,43 @@ Scimax tracks all `.org' and `.md' files in the notebook, automatically excludin
 - `dist/' and `build/'
 - `.git/'
 
-* Notebooks Sidebar View
+* 👀 Notebooks in the Projects View
 
-The *Notebooks* view in the Scimax activity bar lists every tracked notebook,
-most recently used first. Notebooks that are git repositories show a repository
-icon; others show a folder. Each notebook expands into:
+There is no separate Notebooks view: each row of the *Projects* view (see
+[[file:17-projectile.org::*Projects Tree View][Projects Tree View]]) expands into:
 
 - *Recent Files*: the 20 most recently modified =.org= / =.md= files (click to open)
-- *Drawings*: the notebook's Excalidraw drawings (click to open); the
+- *Drawings*: the project's Excalidraw drawings (click to open); the
   $(type-hierarchy) button draws a notebook map
-- *Collaborators*: people from =.scimax/config.json=, with their role or email
-- *Info*: path, master file, git status, created/last-accessed dates and keywords
+- *Collaborators* (with a =.scimax/config.json=): people from the config,
+  with their role or email
+- *Info*: path, description, master file, git status, last opened date,
+  keywords and journal
 
-** Actions
+Clicking a project opens it, as before; expand it with the arrow.
+
+Projects registered with the old Notebooks view (=notebooks.json=) are added
+to the project list once, the first time the extension starts.
+
+** 👀 Actions
 
 | Where                      | Action                                         |
 |----------------------------+------------------------------------------------|
-| View title bar             | New Notebook ($(add)), Refresh ($(refresh))    |
-| Notebook row (inline)      | Open Master File, Run Notebook Command         |
-| Notebook row (right-click) | Open, Recent Files, Search, Agenda, Index, Run |
+| View title bar (...)       | New Notebook                                   |
+| Project row (inline)       | Open Master File, Run Notebook Command         |
+| Project row (right-click)  | Open, Recent Files, Search, Agenda, Index, Run |
 |                            | Command, Notebook Map, Settings, Info,         |
 |                            | Archive, Remove                                |
 | Drawings row (inline)      | Notebook Map                                   |
 | Collaborators row (inline) | Add Collaborator                               |
 
-Commands run from the view act on the notebook you clicked, not on the current
-notebook.
+Commands run from the view act on the project you clicked, not on the current
+notebook. Remove takes the project off the project list (no files are
+deleted), the same as =scimax.projectile.remove=.
 
-The view refreshes when notebooks are added, removed or opened, and when any
-=.scimax/config.json= is saved in VS Code. Use Refresh (=scimax.notebook.refresh=)
-after editing a config outside VS Code.
+The view refreshes when projects are added, removed or opened, and when any
+=.scimax/config.json= is saved in VS Code. Use =Scimax: Refresh Notebooks=
+(=scimax.notebook.refresh=) after editing a config outside VS Code.
 
 * Searching and Navigation
 
@@ -521,7 +531,7 @@ Put shell commands you run often in the =customCommands= field of
 #+end_src
 
 Then run =Scimax: Run Notebook Command= (=scimax.notebook.runCommand=), or click
-the $(play) button on a notebook in the Notebooks view. Pick a command from the
+the $(play) button on a project in the Projects view. Pick a command from the
 list, which shows the full command line, and it runs as a VS Code task in the
 notebook root with output in a dedicated terminal. Re-run it with
 =Tasks: Rerun Last Task=. If no folder is open in the window, the command runs
@@ -584,14 +594,14 @@ You'll be prompted for:
 
 Collaborators are stored in `.scimax/config.json' and can be viewed in:
 
-- Notebook tree view
+- The Projects view (expand a project)
 - Notebook info command
 
 ** Viewing Collaborators
 
 Collaborators appear in:
 
-1. *Notebook Tree View*: Expand a notebook → Collaborators section
+1. *Projects View*: Expand a project → Collaborators section
 2. *Notebook Info*: Run `Scimax: Notebook Info'
 3. *Config File*: View `.scimax/config.json'
 

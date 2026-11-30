@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Project journals: a notebook whose `.scimax/config.json` sets
+  `journalDirectory` gets its own journal, which the journal commands use
+  while the active file is in that notebook. A relative
+  `scimax.journal.directory` in a workspace's `.vscode/settings.json` is now
+  relative to the workspace folder (and in user settings, to
+  `scimax.directory`), so a project can carry `"journal"`.
 - `scimax task deadline <id> <date>` moves a task's deadline and, as `C-c C-d`
   does in the editor, the unfinished tasks that wait on it (directly or
   through others, across files) by the same days, keeping times, repeaters
@@ -49,6 +55,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Notebooks and projects share one registry: a notebook is a known project
+  (the projectile list) with an optional `.scimax/config.json`. The separate
+  *Notebooks* view is gone; each row of the *Projects* view expands into the
+  notebook sections (recent files, drawings, collaborators, info) and has the
+  notebook commands in its menu. Projects from the old `notebooks.json` are
+  added to the project list once.
 - Agent skills brought up to date: *scimax-projects* drops the stale
   "ids resolve within one file" and "no cycle detection" limitations, reports
   `scimax task` warnings, and covers `:CAPACITY:`, time away and the team

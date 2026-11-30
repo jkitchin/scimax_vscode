@@ -63,7 +63,16 @@ export function resolveScimaxPath(settingPath: string, defaultSubdir: string): s
 
     if (specificPath) {
         // User has explicitly set this directory
-        return expandTilde(specificPath);
+        const expanded = expandTilde(specificPath);
+        if (path.isAbsolute(expanded)) return expanded;
+        // A relative path is relative to where it was set: the workspace
+        // folder for a workspace (.vscode/settings.json) value, so a project
+        // can carry "journal" and work wherever it is cloned; the scimax
+        // directory for a user setting.
+        const info = config.inspect<string>(property);
+        const folder = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+        const fromWorkspace = !!(info?.workspaceFolderValue || info?.workspaceValue);
+        return path.resolve(fromWorkspace && folder ? folder : getScimaxDirectory(), expanded);
     }
 
     // Fall back to scimax.directory/defaultSubdir
