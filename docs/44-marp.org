@@ -1484,7 +1484,7 @@ style: |
 - PDF and PowerPoint exports show a movie's poster and an empty box for a web
   page. Put the link under it for a handout.
 
-* 👀 Writing Slides in Org
+* Writing Slides in Org
 
 You can write a talk as an org file and export it to a Marp deck. In the org
 file, =C-c C-e m s= writes ~talk.md~ next to ~talk.org~. =C-c C-e m S= also

@@ -263,7 +263,7 @@ button to see which move it acts on. The view remembers the last 50 drags while
 it is open. If a changed line was edited since, the undo is refused with a
 message rather than overwriting the edit.
 
-*** 👀 Moving a deadline moves the tasks that wait on it
+*** Moving a deadline moves the tasks that wait on it
 
 Changing a task's deadline in the editor offers the same list as the project
 view:
@@ -343,7 +343,7 @@ mark behind rows. The Excel sheet gains a *% done* column and a *Status* column
 (=behind=, =done= or =on track=); the PDF legend explains the hatch, the summary
 bar and the behind mark. Folded rows, Depth and Behind only are respected.
 
-** ⚠️ Team view
+** Team view
 :PROPERTIES:
 :CUSTOM_ID: team-view
 :END:
@@ -455,7 +455,7 @@ The tag must be on the person's own heading. Subheadings that only inherit
 Assignees feed the table's =assignee= column and grouping (=:groupby assignee=),
 the project view's assignee filter and grouping, and the agenda's =@= filter.
 
-** 👀 Configuration
+** Configuration
 
 | Setting                            | Default | Description                                                  |
 |------------------------------------+---------+--------------------------------------------------------------|

@@ -655,7 +655,7 @@ Beyond citations, Scimax supports cross-references to figures, tables, equations
 | nameref | nameref:methods | Name/title of section                    |
 | autoref | autoref:tbl-1   | Auto-formatted (Figure 1, Table 2, etc.) |
 
-** 👀 Insert Cross-Reference
+** Insert Cross-Reference
 
 | Key       | Command                           |
 |-----------+-----------------------------------|

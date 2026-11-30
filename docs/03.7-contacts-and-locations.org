@@ -19,7 +19,7 @@ Run [[cmd:scimax.contacts]] (*Scimax: Contacts*, =C-c S-c=, or =c= in the main
 menu =C-c m=) and pick a contact. Check several with Space to act on all of
 them at once. Then choose an action (see the table below).
 
-** ⚠️ Filtering contacts
+** Filtering contacts
 
 What you type in the picker filters the contacts:
 
@@ -38,7 +38,7 @@ changing the filter.
 The notes are read from the files when the picker opens, so they are current
 even before the database is synced.
 
-** ⚠️ Contact actions
+** Contact actions
 
 | Action                    | What it does                                                                                        |
 |---------------------------+-----------------------------------------------------------------------------------------------------|

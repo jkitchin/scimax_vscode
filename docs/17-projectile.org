@@ -394,7 +394,7 @@ Each project in the tree shows:
   - Relative time (e.g., "2h ago", "3d ago") for recent projects
   - Empty for never-opened projects
 
-** ⚠️ Notebook Sections
+** Notebook Sections
 
 Each project also expands into its notebook sections: Recent Files, Drawings,
 Collaborators (when it has a =.scimax/config.json=) and Info, and its

@@ -87,7 +87,7 @@ CLOSED: [2026-01-16 Fri 21:08]
 
 Configure the journal system through VS Code settings (File > Preferences > Settings or Cmd/C-,):
 
-*** 👀 scimax.journal.directory
+*** scimax.journal.directory
 
 Directory where journal files are stored. If empty, defaults to
 ={scimax.directory}/journal=.
@@ -104,7 +104,7 @@ directory. A relative path is relative to where it is set: in a project's
 ="journal"= keeps working wherever the project is cloned), and in your user
 settings it is relative to =scimax.directory=.
 
-*** ⚠️ Project journals
+*** Project journals
 
 A notebook can have its own journal. Set =journalDirectory= in its
 =.scimax/config.json= (see [[file:16-notebook.org::*Configuration Fields][Configuration Fields]]):
@@ -1085,7 +1085,7 @@ CLOSED: [2026-01-17 Sat 14:22]
 - [[file:18-database-search.org][Database Search]] - Search and indexing system
 - [[file:24-keybindings.org][Keybindings]] - The =M-j= journal keys alongside every other binding
 
-* ⚠️ Related Topics
+* Related Topics
 
 - [[file:16-notebook.org][Notebook]]: notebooks and their =journalDirectory=
 - [[file:15-capture.org][Capture]]

@@ -10,7 +10,7 @@ CLOSED: [2026-01-16 Fri 20:15]
 
 The Scimax notebook system provides project-based document organization inspired by Emacs Scimax's `scimax-notebook' package. A notebook is a structured project directory that can contain research notes, documentation, code, data, and other project materials.
 
-** 👀 What is a Notebook?
+** What is a Notebook?
 
 A notebook is a known project (see [[file:17-projectile.org][Projectile]]) seen with its optional
 =.scimax/config.json=. There is one list of projects: every project in the
@@ -251,7 +251,7 @@ The `.scimax/config.json' file contains notebook metadata:
 }
 #+end_src
 
-*** 👀 Configuration Fields
+*** Configuration Fields
 
 - `name' (string): Display name for the notebook
 - `description' (string, optional): Brief description
@@ -426,7 +426,7 @@ Scimax tracks all `.org' and `.md' files in the notebook, automatically excludin
 - `dist/' and `build/'
 - `.git/'
 
-* 👀 Notebooks in the Projects View
+* Notebooks in the Projects View
 
 There is no separate Notebooks view: each row of the *Projects* view (see
 [[file:17-projectile.org::*Projects Tree View][Projects Tree View]]) expands into:
@@ -444,7 +444,7 @@ Clicking a project opens it, as before; expand it with the arrow.
 Projects registered with the old Notebooks view (=notebooks.json=) are added
 to the project list once, the first time the extension starts.
 
-** 👀 Actions
+** Actions
 
 | Where                      | Action                                         |
 |----------------------------+------------------------------------------------|

@@ -242,7 +242,7 @@ Deep Learning Overview (score: 10.21)
   "...introduction to machine learning and..."
 #+end_example
 
-** 👀 Export
+** Export
 
 Export org files to HTML, LaTeX, PDF, Beamer, or a Marp deck.
 
@@ -359,7 +359,7 @@ on: =[[url][desc]]= counts as =desc=. Pass =--raw-links= to measure links as
 written, which is how Emacs =org-table-align= lines them up. Tables inside
 blocks (=#+begin_src= ... =#+end_src=, Markdown code fences) are not touched.
 
-** 👀 Marp Slides
+** Marp Slides
 
 Build a Marp deck into one self-contained HTML file with the presenter tools
 (pen, laser, spotlight, sticky notes, talk timer, saving with ink, live Python
@@ -653,7 +653,7 @@ scimax task deadline synth +3d --shift    # moves them all
 scimax task files
 #+end_src
 
-*** 👀 Task Model
+*** Task Model
 
 A task is a heading with a TODO keyword and an =:ID:= property. The relevant properties are:
 
@@ -669,7 +669,7 @@ Both blocking sources are honored, so =--ready= and =--blocked= match what the
 editor enforces. =scimax task done= refuses a blocked task unless =--force= is
 passed, and reports which tasks the completion unblocked.
 
-*** 👀 Scope
+*** Scope
 
 Tasks are read from the org files with the same parser as the editor's project
 view, so assignees (own, inherited and =@name= tags), efforts and =:ORDERED:=
@@ -699,7 +699,7 @@ several assignees is split evenly between them.
 
 Run =scimax task files= to see the files with their task counts.
 
-*** ⚠️ Moving a deadline
+*** Moving a deadline
 
 =scimax task deadline <id> <date>= moves a task's =DEADLINE= and, like
 =C-c C-d= in the editor ([[file:03.6-project-management.org::*Moving a deadline moves the tasks that wait on it][Moving a deadline]]), the tasks that wait on it by the
@@ -742,7 +742,7 @@ written and reindexed.
 =scimax task show <id>= lists, after what finishing it unblocks, the tasks
 further downstream that wait on it through others, with their dates.
 
-*** 👀 Options
+*** Options
 
 | Option          | Description                                     |
 |-----------------+-------------------------------------------------|
@@ -754,7 +754,7 @@ further downstream that wait on it through others, with their dates.
 | =--shift-only=  | =deadline=: also move only these ids            |
 | =--no-shift=    | =deadline=: move only this task's deadline      |
 
-*** 👀 Limitations
+*** Limitations
 
 - =done= does not write a =CLOSED:= timestamp, and does not regenerate
   =project-table= dynamic blocks; refresh those in the editor.

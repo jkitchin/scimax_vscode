@@ -95,7 +95,7 @@ excluded from exports. See [[file:43-notes.org][Dialog Notes]].
 | [[cmd:scimax.org.addNote]]  | Add a Note/Decision/Question footnote on the selection  | -                  |
 | [[cmd:scimax.notes.refresh]] | Refresh the Notes panel                                | -                  |
 
-** 👀 Crucible Knowledge Bases
+** Crucible Knowledge Bases
 
 Browse and search [[https://github.com/jkitchin/crucible][crucible]] wikis, show the graph around an article, ingest files and distill sources.
 See [[file:48-crucible.org][Crucible Knowledge Bases]].
@@ -148,10 +148,10 @@ Commands for manipulating org-mode and markdown lists.
 
 * TODO and Tasks
 
-** 👀 TODO Keywords
+** TODO Keywords
 
-| Command ID                  | Description                     | Default Keybinding |
-|-----------------------------+---------------------------------+--------------------|
+| Command ID                      | Description                     | Default Keybinding |
+|---------------------------------+---------------------------------+--------------------|
 | [[cmd:scimax.org.cycleTodo]]    | Cycle TODO State                | C-c C-t            |
 | [[cmd:scimax.org.todo]]         | TODO (Fast Selection or Cycle)  | t (speed command)  |
 | [[cmd:scimax.org.setTodoState]] | Set TODO State (Fast Selection) | T (speed command)  |

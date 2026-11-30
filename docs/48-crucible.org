@@ -75,7 +75,7 @@ the entries live in the crucible's =.crucible/references.bib=. Opening an
 article loads that bibliography, so citation hovers, completion and
 navigation work in it (see [[file:19-references.org][References]]).
 
-** ⚠️ The Crucible Graph
+** The Crucible Graph
 
 *Scimax: Show Crucible Graph* ([[cmd:scimax.crucible.graph]], also the graph
 button on a crucible's row in the panel) opens the crucible's knowledge
@@ -114,7 +114,7 @@ yellow ring); *Clear* shows everything again. The graph fits the matches as
 you filter. Tags are matched as they are on articles, without the tags under
 them in a =taxonomy.org=.
 
-** ⚠️ Ingesting, Distilling and Asking
+** Ingesting, Distilling and Asking
 
 *Scimax: Ingest File into Crucible* ([[cmd:scimax.crucible.ingest]]) runs
 =crucible ingest= on the active file, or on the file you right-click in the
@@ -172,10 +172,10 @@ after each sync. *Scimax: Lint Crucible* ([[cmd:scimax.crucible.lint]], also
 on a crucible's right-click menu in the panel) checks again and opens the
 Problems panel. Set ~scimax.crucible.showLint~ to =false= to hide them.
 
-** 👀 Commands
+** Commands
 
-| Command                                | Description                                |
-|----------------------------------------+--------------------------------------------|
+| Command                                    | Description                                |
+|--------------------------------------------+--------------------------------------------|
 | [[cmd:scimax.crucible.search]]             | Search a crucible                          |
 | [[cmd:scimax.crucible.searchAll]]          | Search all registered crucibles            |
 | [[cmd:scimax.crucible.backlinks]]          | Articles that link to the current article  |
