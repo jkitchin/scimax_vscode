@@ -95,6 +95,39 @@ export async function openExternally(uri: vscode.Uri): Promise<void> {
     if (!ok) vscode.window.showErrorMessage(`Could not open ${path.basename(uri.fsPath)} with the system's default app`);
 }
 
+export const OPEN_EXTERNALLY_VIEW_TYPE = 'scimax.openExternally';
+
+/**
+ * The default editor for .docx, .pptx and the other types VS Code cannot show
+ * (package.json customEditors). Instead of VS Code's "file is not displayed"
+ * page, opening one from the Explorer, Quick Open or a link hands it to the
+ * system's default app and closes the tab. A type taken out of
+ * scimax.links.openExternally reopens in VS Code's own editor.
+ */
+export class OpenExternallyEditorProvider implements vscode.CustomReadonlyEditorProvider {
+    openCustomDocument(uri: vscode.Uri): vscode.CustomDocument {
+        return { uri, dispose: () => { /* nothing held */ } };
+    }
+
+    async resolveCustomEditor(document: vscode.CustomDocument, panel: vscode.WebviewPanel): Promise<void> {
+        const uri = document.uri;
+        const name = path.basename(uri.fsPath);
+        panel.webview.html = `<!DOCTYPE html><html><body style="font-family: var(--vscode-font-family); padding: 1em;">Opening ${escapeHtml(name)} in the system's default app&hellip;</body></html>`;
+        if (opensExternally(uri.fsPath)) {
+            panel.dispose();
+            await openExternally(uri);
+        } else {
+            const column = panel.viewColumn;
+            panel.dispose();
+            await vscode.commands.executeCommand('vscode.openWith', uri, 'default', column);
+        }
+    }
+}
+
+function escapeHtml(s: string): string {
+    return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+}
+
 /** The file of the active tab, text or custom editor. */
 function activeFile(): vscode.Uri | undefined {
     const input = vscode.window.tabGroups.activeTabGroup.activeTab?.input;
@@ -129,5 +162,6 @@ export function registerViewableCommands(context: vscode.ExtensionContext): void
     context.subscriptions.push(
         vscode.commands.registerCommand('scimax.file.showPreview', showPreview),
         vscode.commands.registerCommand('scimax.file.showSource', showSource),
+        vscode.window.registerCustomEditorProvider(OPEN_EXTERNALLY_VIEW_TYPE, new OpenExternallyEditorProvider()),
     );
 }

@@ -21,7 +21,7 @@ vi.mock('vscode', () => ({
 import * as fs from 'fs';
 import * as path from 'path';
 import {
-    DEFAULT_OPEN_EXTERNALLY, isViewable, openExternally, opensExternally, openViewable, previewEditorFor,
+    DEFAULT_OPEN_EXTERNALLY, OpenExternallyEditorProvider, isViewable, openExternally, opensExternally, openViewable, previewEditorFor,
 } from '../openViewable';
 
 describe('previewEditorFor', () => {
@@ -96,5 +96,46 @@ describe('opensExternally', () => {
         await openExternally({ fsPath: '/a/missing.pptx' } as never);
         expect(openExternal).not.toHaveBeenCalled();
         expect(showWarningMessage).toHaveBeenCalled();
+    });
+});
+
+describe('OpenExternallyEditorProvider', () => {
+    beforeEach(() => {
+        externalSetting = undefined;
+        fileExists = true;
+        openExternal.mockClear();
+        executeCommand.mockReset();
+    });
+
+    const panel = () => ({ webview: { html: '' }, viewColumn: 2, dispose: vi.fn() });
+
+    it('hands a .docx to the system app and closes its tab', async () => {
+        const provider = new OpenExternallyEditorProvider();
+        const uri = { fsPath: '/a/Nomination Information.docx' };
+        const doc = provider.openCustomDocument(uri as never);
+        const p = panel();
+        await provider.resolveCustomEditor(doc, p as never);
+        expect(p.dispose).toHaveBeenCalled();
+        expect(openExternal).toHaveBeenCalledWith(uri);
+        expect(executeCommand).not.toHaveBeenCalled();
+    });
+
+    it('reopens in VS Code a type taken out of the setting', async () => {
+        externalSetting = ['pptx'];
+        const provider = new OpenExternallyEditorProvider();
+        const uri = { fsPath: '/a/report.docx' };
+        const p = panel();
+        await provider.resolveCustomEditor(provider.openCustomDocument(uri as never), p as never);
+        expect(openExternal).not.toHaveBeenCalled();
+        expect(p.dispose).toHaveBeenCalled();
+        expect(executeCommand).toHaveBeenCalledWith('vscode.openWith', uri, 'default', 2);
+    });
+
+    it('is the default editor for every default type (package.json)', () => {
+        const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../package.json'), 'utf8'));
+        const editor = pkg.contributes.customEditors.find((e: { viewType: string }) => e.viewType === 'scimax.openExternally');
+        expect(editor.priority).toBe('default');
+        expect(editor.selector.map((s: { filenamePattern: string }) => s.filenamePattern))
+            .toEqual(DEFAULT_OPEN_EXTERNALLY.map(e => `*.${e}`));
     });
 });
