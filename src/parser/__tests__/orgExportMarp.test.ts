@@ -536,4 +536,107 @@ describe('Org → Marp media links', () => {
             expect(off).toContain('<div>');
         });
     });
+
+    describe('keyword-based two-column layouts', () => {
+        it('exports #+MARP_LEFT_IMG and #+MARP_RIGHT_TEXT as a native split background', () => {
+            const md = exportToMarp(org(
+                '** Storks',
+                '#+MARP_LEFT_IMG: 0.4 # = 40% textwidth',
+                '#+ATTR_MARP: :fit',
+                '[[./stork1.png]]',
+                '#+MARP_RIGHT_TEXT:',
+                '- Point 1',
+                '- Point 2',
+            ), { titleSlide: false });
+            const front = md.split('\n---\n')[0];
+            expect(front).not.toContain('leftImg');
+            expect(front).not.toContain('rightText');
+            expect(md).toContain('![bg left:40% fit](./stork1.png)');
+            expect(md).toContain('* Point 1\n* Point 2');
+        });
+
+        it('exports #+MARP_RIGHT_IMG and #+MARP_LEFT_TEXT with default width', () => {
+            const md = exportToMarp(org(
+                '** Right image',
+                '#+MARP_RIGHT_IMG:',
+                '[[./fig.png]]',
+                '#+MARP_LEFT_TEXT:',
+                'Body text.',
+            ), { titleSlide: false });
+            expect(md).toContain('![bg right](./fig.png)');
+            expect(md).toContain('Body text.');
+        });
+
+        it('exports #+MARP_LEFT_COL and #+MARP_RIGHT_COL as a CSS grid', () => {
+            const md = exportToMarp(org(
+                '** Revisiting the storks story',
+                'Intro text.',
+                '#+MARP_LEFT_COL: 0.5 # column width',
+                '#+attr_org: :width 700',
+                '[[./stork1.png]]',
+                '#+MARP_RIGHT_COL: 0.5',
+                '- Point 1',
+                '- Point 2',
+            ), { titleSlide: false });
+            const front = md.split('\n---\n')[0];
+            expect(front).not.toContain('leftCol');
+            expect(front).not.toContain('rightCol');
+            expect(md).toContain([
+                'Intro text.',
+                '',
+                '<div style="display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 0.5fr); gap: 1em;">',
+                '',
+                '<div>',
+                '',
+                '![w:700](./stork1.png)',
+                '',
+                '</div>',
+                '',
+                '<div>',
+                '',
+                '* Point 1',
+                '* Point 2',
+                '',
+                '</div>',
+                '',
+                '</div>',
+            ].join('\n'));
+        });
+
+        it('auto-computes omitted column width and terminates at --- or #+MARP_END_COL:', () => {
+            const md = exportToMarp(org(
+                '** Slide 1',
+                '#+MARP_LEFT_COL: 0.4',
+                'Left.',
+                '#+MARP_RIGHT_COL:',
+                'Right.',
+                '-----',
+                'Next slide content.',
+                '** Slide 2',
+                '#+MARP_LEFT_COL:',
+                'A',
+                '#+MARP_RIGHT_COL:',
+                'B',
+                '#+MARP_END_COL:',
+                'Full width footer.',
+            ), { titleSlide: false });
+            expect(md).toContain('grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);');
+            expect(md).toContain('</div>\n\n---\n\nNext slide content.');
+            expect(md).toContain('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);');
+            expect(md).toContain('</div>\n\nFull width footer.');
+        });
+
+        it('supports #+PAUSE: inside keyword columns', () => {
+            const md = exportToMarp(org(
+                '** Pause in cols',
+                '#+MARP_LEFT_COL: 0.5',
+                'Left 1',
+                '#+MARP_RIGHT_COL: 0.5',
+                'Right 1',
+                '#+PAUSE:',
+                'Right 2',
+            ), { titleSlide: false });
+            expect(md).toContain('Right 1\n\n<div data-marpit-fragment>\n\nRight 2\n\n</div>');
+        });
+    });
 });
