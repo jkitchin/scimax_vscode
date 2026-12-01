@@ -141,9 +141,15 @@
         "viewType": "scimax.excalidraw",
         "displayName": "Scimax Excalidraw",
         "selector": [
-          { "filenamePattern": "*.excalidraw" },
-          { "filenamePattern": "*.excalidraw.json" },
-          { "filenamePattern": "*.excalidraw.svg" }
+          {
+            "filenamePattern": "*.excalidraw"
+          },
+          {
+            "filenamePattern": "*.excalidraw.json"
+          },
+          {
+            "filenamePattern": "*.excalidraw.svg"
+          }
         ],
         "priority": "default"
       },
@@ -151,41 +157,111 @@
         "viewType": "scimax.openExternally",
         "displayName": "System Default App (Scimax)",
         "selector": [
-          { "filenamePattern": "*.doc" },
-          { "filenamePattern": "*.docx" },
-          { "filenamePattern": "*.docm" },
-          { "filenamePattern": "*.dot" },
-          { "filenamePattern": "*.dotx" },
-          { "filenamePattern": "*.rtf" },
-          { "filenamePattern": "*.odt" },
-          { "filenamePattern": "*.pages" },
-          { "filenamePattern": "*.ppt" },
-          { "filenamePattern": "*.pptx" },
-          { "filenamePattern": "*.pptm" },
-          { "filenamePattern": "*.pps" },
-          { "filenamePattern": "*.ppsx" },
-          { "filenamePattern": "*.pot" },
-          { "filenamePattern": "*.potx" },
-          { "filenamePattern": "*.odp" },
-          { "filenamePattern": "*.key" },
-          { "filenamePattern": "*.xls" },
-          { "filenamePattern": "*.xlsx" },
-          { "filenamePattern": "*.xlsm" },
-          { "filenamePattern": "*.xlsb" },
-          { "filenamePattern": "*.ods" },
-          { "filenamePattern": "*.numbers" },
-          { "filenamePattern": "*.vsd" },
-          { "filenamePattern": "*.vsdx" },
-          { "filenamePattern": "*.pub" },
-          { "filenamePattern": "*.mpp" },
-          { "filenamePattern": "*.one" },
-          { "filenamePattern": "*.msg" },
-          { "filenamePattern": "*.eml" },
-          { "filenamePattern": "*.zip" },
-          { "filenamePattern": "*.dmg" },
-          { "filenamePattern": "*.pkg" },
-          { "filenamePattern": "*.exe" },
-          { "filenamePattern": "*.msi" }
+          {
+            "filenamePattern": "*.doc"
+          },
+          {
+            "filenamePattern": "*.docx"
+          },
+          {
+            "filenamePattern": "*.docm"
+          },
+          {
+            "filenamePattern": "*.dot"
+          },
+          {
+            "filenamePattern": "*.dotx"
+          },
+          {
+            "filenamePattern": "*.rtf"
+          },
+          {
+            "filenamePattern": "*.odt"
+          },
+          {
+            "filenamePattern": "*.pages"
+          },
+          {
+            "filenamePattern": "*.ppt"
+          },
+          {
+            "filenamePattern": "*.pptx"
+          },
+          {
+            "filenamePattern": "*.pptm"
+          },
+          {
+            "filenamePattern": "*.pps"
+          },
+          {
+            "filenamePattern": "*.ppsx"
+          },
+          {
+            "filenamePattern": "*.pot"
+          },
+          {
+            "filenamePattern": "*.potx"
+          },
+          {
+            "filenamePattern": "*.odp"
+          },
+          {
+            "filenamePattern": "*.key"
+          },
+          {
+            "filenamePattern": "*.xls"
+          },
+          {
+            "filenamePattern": "*.xlsx"
+          },
+          {
+            "filenamePattern": "*.xlsm"
+          },
+          {
+            "filenamePattern": "*.xlsb"
+          },
+          {
+            "filenamePattern": "*.ods"
+          },
+          {
+            "filenamePattern": "*.numbers"
+          },
+          {
+            "filenamePattern": "*.vsd"
+          },
+          {
+            "filenamePattern": "*.vsdx"
+          },
+          {
+            "filenamePattern": "*.pub"
+          },
+          {
+            "filenamePattern": "*.mpp"
+          },
+          {
+            "filenamePattern": "*.one"
+          },
+          {
+            "filenamePattern": "*.msg"
+          },
+          {
+            "filenamePattern": "*.eml"
+          },
+          {
+            "filenamePattern": "*.zip"
+          },
+          {
+            "filenamePattern": "*.dmg"
+          },
+          {
+            "filenamePattern": "*.pkg"
+          },
+          {
+            "filenamePattern": "*.exe"
+          },
+          {
+            "filenamePattern": "*.msi"
+          }
         ],
         "priority": "default"
       }
@@ -8743,7 +8819,10 @@
         },
         "scimax.excalidraw.editor": {
           "type": "string",
-          "enum": ["scimax", "pomdtr"],
+          "enum": [
+            "scimax",
+            "pomdtr"
+          ],
           "enumDescriptions": [
             "Scimax's Excalidraw editor: org links open in VS Code, Link to note picker, TODO status on linked shapes",
             "The Excalidraw Editor extension (pomdtr.excalidraw-editor)"
@@ -8753,8 +8832,46 @@
         },
         "scimax.links.openExternally": {
           "type": "array",
-          "items": { "type": "string" },
-          "default": ["doc", "docx", "docm", "dot", "dotx", "rtf", "odt", "pages", "ppt", "pptx", "pptm", "pps", "ppsx", "pot", "potx", "odp", "key", "xls", "xlsx", "xlsm", "xlsb", "ods", "numbers", "vsd", "vsdx", "pub", "mpp", "one", "msg", "eml", "zip", "dmg", "pkg", "exe", "msi"],
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "doc",
+            "docx",
+            "docm",
+            "dot",
+            "dotx",
+            "rtf",
+            "odt",
+            "pages",
+            "ppt",
+            "pptx",
+            "pptm",
+            "pps",
+            "ppsx",
+            "pot",
+            "potx",
+            "odp",
+            "key",
+            "xls",
+            "xlsx",
+            "xlsm",
+            "xlsb",
+            "ods",
+            "numbers",
+            "vsd",
+            "vsdx",
+            "pub",
+            "mpp",
+            "one",
+            "msg",
+            "eml",
+            "zip",
+            "dmg",
+            "pkg",
+            "exe",
+            "msi"
+          ],
           "description": "File extensions (without the dot) that a file link opens in the system's default app (PowerPoint, Word, Keynote, ...) instead of VS Code"
         },
         "scimax.excalidraw.linkWithId": {
@@ -11353,7 +11470,7 @@
   },
   "devDependencies": {
     "@electron/rebuild": "^4.0.2",
-    "@excalidraw/excalidraw": "0.18.1",
+    "@excalidraw/excalidraw": "^0.18.1",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^20.19.30",
     "@types/react": "18.3.12",
@@ -11361,8 +11478,8 @@
     "@types/vscode": "~1.90.0",
     "@typescript-eslint/eslint-plugin": "^6.13.0",
     "@typescript-eslint/parser": "^6.13.0",
-    "@vscode/vsce": "^2.22.0",
-    "esbuild": "^0.27.7",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.2",
     "eslint": "^8.55.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
@@ -11396,5 +11513,12 @@
     "@marp-team/marp-core": {
       "katex": "^0.18.2"
     }
+  },
+  "allowScripts": {
+    "tesseract.js@7.0.0": true,
+    "zeromq@6.5.0": true,
+    "esbuild@0.28.2": true,
+    "@vscode/vsce-sign@2.1.1": true,
+    "keytar@7.9.0": true
   }
 }
