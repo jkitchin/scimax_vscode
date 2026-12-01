@@ -3,6 +3,7 @@ import { setContextKey, trackEditorContext } from './utils/contextKeys';
 import * as path from 'path';
 import * as fs from 'fs';
 import { resolveExternalTerminal, launchExternalTerminal } from './utils/externalTerminal';
+import { activeTabFile, fallbackFolder } from './utils/activeFile';
 import { JournalManager } from './journal/journalManager';
 import { JournalCalendarProvider } from './journal/calendarView';
 import { JournalStatusBar } from './journal/statusBar';
@@ -302,16 +303,11 @@ async function activateScimax(context: vscode.ExtensionContext) {
                 const diredPath = DiredPanel.activePath();
                 if (diredPath) uri = vscode.Uri.file(diredPath);
             }
-            if (!uri) {
-                const doc = vscode.window.activeTextEditor?.document.uri;
-                if (doc?.scheme === 'file') uri = doc;
-            }
-            if (uri) {
-                await vscode.commands.executeCommand('revealFileInOS', uri);
-            } else {
-                // No file here: let VS Code use the Explorer selection.
-                await vscode.commands.executeCommand('revealFileInOS');
-            }
+            // The active tab's file, also for tabs that are not text editors
+            // (a .docx, an image, a notebook).
+            uri = uri ?? activeTabFile();
+            // No file open: the workspace folder, else the home folder.
+            await vscode.commands.executeCommand('revealFileInOS', uri ?? fallbackFolder());
         })
     );
 
@@ -321,11 +317,13 @@ async function activateScimax(context: vscode.ExtensionContext) {
         vscode.commands.registerCommand('scimax.openExternalTerminalHere', async (uri?: vscode.Uri) => {
             if (!uri) {
                 const diredDir = DiredPanel.activeDirectory();
-                uri = diredDir ? vscode.Uri.file(diredDir) : vscode.window.activeTextEditor?.document.uri;
+                // The active tab's file, also for tabs that are not text
+                // editors (a .docx, an image, a notebook); with no file open,
+                // the workspace folder, else the home folder.
+                uri = diredDir ? vscode.Uri.file(diredDir) : activeTabFile() ?? fallbackFolder();
             }
-            if (!uri || uri.scheme !== 'file') {
-                vscode.window.showWarningMessage('No file to open a terminal for');
-                return;
+            if (uri.scheme !== 'file') {
+                uri = fallbackFolder();
             }
 
             // A folder (from the explorer) is used as-is; a file uses its parent.

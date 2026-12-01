@@ -334,6 +334,20 @@ for example =pdf= to read PDFs in Preview or Acrobat rather than in VS Code:
 
 Setting the list replaces the default, so include every extension you want.
 
+*** ⚠️ Opening from the Explorer
+
+Clicking one of these files in the Explorer, or opening it with Quick Open,
+also sends it to the system's default app instead of showing VS Code's "The
+file is not displayed in the text editor" page. The tab closes as soon as the
+app is asked to open the file.
+
+This uses an editor named "System Default App (Scimax)" that is the default
+for the extensions in the default list above. It does not follow changes to
+the setting: an extension you add (such as =pdf=) opens externally only from
+links, and an extension you remove reopens in VS Code's own editor. To use
+VS Code's editor for one of them every time, right-click the file, choose
+=Open With...= and then =Configure default editor for '*.docx'...=.
+
 ** ✅ File Links with Line Numbers
 CLOSED: [2026-01-15 Thu 19:32]
 

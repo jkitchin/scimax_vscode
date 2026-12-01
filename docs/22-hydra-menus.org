@@ -378,7 +378,7 @@ Maintenance:
 2. Press s to perform full-text search
 3. Enter your search query
 
-** Applications Menu (scimax.applications)
+** 👀 Applications Menu (scimax.applications)
 
 Open things outside the editor, mirroring the applications hydra from Emacs
 scimax.
@@ -402,6 +402,10 @@ External Applications:
 =f= runs [[cmd:scimax.revealInFileManager]], which shows the current file in
 Finder (or the system file manager); in dired it shows the entry at point, or
 the listed directory on =..=. The Files menu's =o= does the same.
+
+Both =b= and =f= use the file in the active tab even when it is not a text
+editor, such as a =.docx=, an image or a notebook. With no file open, they use
+the first workspace folder, or your home folder if there is none.
 
 ** Files Menu (scimax.files)
 
