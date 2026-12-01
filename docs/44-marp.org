@@ -1621,6 +1621,32 @@ a column. Columns are raw HTML, like fragment sections: a deck with
 ~presenter: true~ (the default) allows it; for others turn on
 ~scimax.marp.enableHtml~.
 
+For two columns without ~***~ subheadings, use ~#+MARP_LEFT_COL:~ and
+~#+MARP_RIGHT_COL:~ (terminated by the next slide heading, ~-----~, or
+~#+MARP_END_COL:~):
+
+#+begin_example
+,** Revisiting the storks story
+,#+MARP_LEFT_COL: 0.5
+,#+attr_org: :width 700
+[[./stork1.png]]
+,#+MARP_RIGHT_COL: 0.5
+- Point one
+- Point two
+#+end_example
+
+For a full-bleed split background image beside text, use ~#+MARP_LEFT_IMG:~
+and ~#+MARP_RIGHT_TEXT:~ (or ~#+MARP_RIGHT_IMG:~ / ~#+MARP_LEFT_TEXT:~):
+
+#+begin_example
+,** Storks
+,#+MARP_LEFT_IMG: 0.5
+[[./stork1.png]]
+,#+MARP_RIGHT_TEXT:
+- Point one
+- Point two
+#+end_example
+
 ** Keywords
 
 Keywords in the file override the [[*Org export settings][settings]].
