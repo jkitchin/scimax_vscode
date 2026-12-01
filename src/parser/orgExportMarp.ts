@@ -102,7 +102,7 @@ const AUDIO_EXTENSIONS = /\.(mp3|m4a|aac|wav|ogg|oga|flac|opus)$/i;
 /** Front matter keys handled by name rather than copied. */
 const SPECIAL_KEYWORDS = new Set([
     'MARP_THEME', 'MARP_HEADING_DIVIDER', 'MARP_PAGINATE', 'MARP_MATH',
-    'MARP_PRESENTER', 'MARP_FRONT_MATTER', 'MARP_CSS',
+    'MARP_PRESENTER', 'MARP_FRONT_MATTER', 'MARP_CSS', 'MARP_STYLE',
     'MARP_LEFT_IMG', 'MARP_RIGHT_TEXT', 'MARP_RIGHT_IMG', 'MARP_LEFT_TEXT',
     'MARP_LEFT_COL', 'MARP_RIGHT_COL', 'MARP_END_COL',
 ]);
@@ -402,15 +402,24 @@ function frontMatter(ctx: Context, keywordList: Keyword[]): string[] {
         const m = /^([\w-]+):\s*(.*)$/.exec(k.value);
         if (m) set(m[1], m[2]);
     }
-    // #+MARP_CSS: file.css -> the file's CSS inlined into `style:`, ahead of
-    // any other style (MARP_STYLE, settings), so the deck stays self-contained.
+    // #+MARP_CSS: file.css and #+MARP_STYLE: ... -> combined into `style:`,
+    // with CSS files first so inline MARP_STYLE lines can override them.
     const cssFiles = keywordList.filter(k => k.key === 'MARP_CSS' && k.value.trim());
-    if (cssFiles.length) {
+    const styleLines = keywordList.filter(k => k.key === 'MARP_STYLE' && k.value.trim()).map(k => k.value.trim());
+    if (cssFiles.length || styleLines.length) {
         const i = fm.findIndex(([k]) => k === 'style');
-        const parts = cssFiles.map(k => readCssFile(k.value.trim(), opts.baseDir));
-        if (i >= 0) parts.push(yamlScalarText(fm[i][1]));
-        const css = parts.join('\n').replace(/\s+$/, '');
-        set('style', `|\n${css.split(/\r?\n/).map(l => (l.trim() ? `  ${l}` : '')).join('\n')}`);
+        const existing = i >= 0 ? [yamlScalarText(fm[i][1])] : [];
+        if (!cssFiles.length && !existing.length && styleLines.length === 1) {
+            set('style', keywordValue(styleLines[0]));
+        } else {
+            const parts = [
+                ...cssFiles.map(k => readCssFile(k.value.trim(), opts.baseDir)),
+                ...existing,
+                ...styleLines,
+            ];
+            const css = parts.join('\n').replace(/\s+$/, '');
+            set('style', `|\n${css.split(/\r?\n/).map(l => (l.trim() ? `  ${l}` : '')).join('\n')}`);
+        }
     }
     return ['---', ...fm.map(([k, v]) => (v.startsWith('\n') ? `${k}:${v}` : `${k}: ${v}`)), '---'];
 }

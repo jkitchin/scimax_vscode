@@ -119,6 +119,20 @@ describe('exportToMarp', () => {
         expect(md.split('\n---\n')[0]).toContain('style: "section { align-content: start; }"');
     });
 
+    it('concatenates multiple #+MARP_STYLE lines in order', () => {
+        const md = exportToMarp(org(
+            '#+MARP_STYLE: section { align-content: start; }',
+            '#+MARP_STYLE: .columns-40-60 { display: grid; grid-template-columns: 2fr 3fr; gap: 1em; }',
+            '* A',
+        ));
+        const front = md.split('\n---\n')[0];
+        expect(front).toContain([
+            'style: |',
+            '  section { align-content: start; }',
+            '  .columns-40-60 { display: grid; grid-template-columns: 2fr 3fr; gap: 1em; }',
+        ].join('\n'));
+    });
+
     it('inlines #+MARP_CSS files into style, before #+MARP_STYLE (issue #97)', () => {
         const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marp-css-'));
         try {
