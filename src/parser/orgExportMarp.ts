@@ -99,8 +99,11 @@ const IMAGE_EXTENSIONS = /\.(png|jpe?g|gif|svg|webp|avif|bmp)$/i;
 const VIDEO_EXTENSIONS = /\.(mp4|m4v|webm|mov|ogv)$/i;
 const AUDIO_EXTENSIONS = /\.(mp3|m4a|aac|wav|ogg|oga|flac|opus)$/i;
 
+/** Keywords that lay out a slide in two columns, not front matter. */
+const COLUMN_KEYWORDS = ['MARP_LEFT_COL', 'MARP_RIGHT_COL', 'MARP_END_COL'];
+
 /** Front matter keys handled by name rather than copied. */
-const SPECIAL_KEYWORDS = new Set(['MARP_THEME', 'MARP_HEADING_DIVIDER', 'MARP_PAGINATE', 'MARP_MATH', 'MARP_PRESENTER', 'MARP_FRONT_MATTER', 'MARP_CSS']);
+const SPECIAL_KEYWORDS = new Set(['MARP_THEME', 'MARP_HEADING_DIVIDER', 'MARP_PAGINATE', 'MARP_MATH', 'MARP_PRESENTER', 'MARP_FRONT_MATTER', 'MARP_CSS', 'MARP_STYLE', ...COLUMN_KEYWORDS]);
 
 /** Heading properties that are not slide directives. */
 const SPECIAL_PROPERTIES = new Set(['MARP_FIT', 'MARP_HIDDEN']);
@@ -364,7 +367,13 @@ function yamlScalarText(v: string): string {
     if (v.startsWith('"')) {
         try { return String(JSON.parse(v)); } catch { /* fall through */ }
     }
+    if (v.startsWith('|\n')) return v.slice(2).split('\n').map(l => l.replace(/^ {2}/, '')).join('\n');
     return v;
+}
+
+/** Lines as a YAML literal block (`|`), indented under its key. */
+function yamlBlock(lines: string[]): string {
+    return `|\n${lines.join('\n').split(/\r?\n/).map(l => (l.trim() ? `  ${l}` : '')).join('\n')}`;
 }
 
 function frontMatter(ctx: Context, keywordList: Keyword[]): string[] {
@@ -390,6 +399,10 @@ function frontMatter(ctx: Context, keywordList: Keyword[]): string[] {
     for (const k of keywordList) {
         if (k.key.startsWith('MARP_') && !SPECIAL_KEYWORDS.has(k.key) && k.value) set(directiveName(k.key), keywordValue(k.value));
     }
+    // #+MARP_STYLE: lines add up, in order, and replace a style from the settings.
+    const styles = keywordList.filter(k => k.key === 'MARP_STYLE' && k.value).map(k => k.value);
+    if (styles.length === 1) set('style', keywordValue(styles[0]));
+    else if (styles.length > 1) set('style', yamlBlock(styles));
     // #+MARP_FRONT_MATTER: key: value, written as it is.
     for (const k of keywordList.filter(k => k.key === 'MARP_FRONT_MATTER')) {
         const m = /^([\w-]+):\s*(.*)$/.exec(k.value);
@@ -402,8 +415,7 @@ function frontMatter(ctx: Context, keywordList: Keyword[]): string[] {
         const i = fm.findIndex(([k]) => k === 'style');
         const parts = cssFiles.map(k => readCssFile(k.value.trim(), opts.baseDir));
         if (i >= 0) parts.push(yamlScalarText(fm[i][1]));
-        const css = parts.join('\n').replace(/\s+$/, '');
-        set('style', `|\n${css.split(/\r?\n/).map(l => (l.trim() ? `  ${l}` : '')).join('\n')}`);
+        set('style', yamlBlock([parts.join('\n').replace(/\s+$/, '')]));
     }
     return ['---', ...fm.map(([k, v]) => (v.startsWith('\n') ? `${k}:${v}` : `${k}: ${v}`)), '---'];
 }
@@ -465,13 +477,7 @@ function columnWidth(h: Node, ctx: Context): number | undefined {
  * step unless it has :MARP_PAUSE: nil.
  */
 function renderColumns(columns: Node[], ctx: Context): string[] {
-    const widths = columns.map(c => columnWidth(c, ctx) as number);
-    const given = widths.filter(w => !isNaN(w));
-    const sum = given.reduce((a, b) => a + b, 0);
-    const free = widths.length - given.length;
-    const auto = free === 0 ? 0 : sum < 1 && given.length ? (1 - sum) / free : given.length ? sum / given.length : 1;
-    const template = widths.map(w => `${+(isNaN(w) ? auto : w).toFixed(3)}fr`).join(' ');
-    const lines = [`<div style="display: grid; grid-template-columns: ${template}; gap: 1em;">`, ''];
+    const lines = [gridOpen(columns.map(c => columnWidth(c, ctx) as number)), ''];
     for (const c of columns) {
         const level: number = c.properties?.level || 1;
         const props: Record<string, string> = c.propertiesDrawer || {};
@@ -484,6 +490,20 @@ function renderColumns(columns: Node[], ctx: Context): string[] {
     }
     lines.push('</div>');
     return lines;
+}
+
+/**
+ * The opening div of a column grid. Each width is a share of the slide (0.4 ->
+ * 0.4fr); NaN widths split what the others leave. minmax(0, ...) lets a column
+ * shrink below its widest image instead of pushing its neighbour off the slide.
+ */
+function gridOpen(widths: number[]): string {
+    const given = widths.filter(w => !isNaN(w));
+    const sum = given.reduce((a, b) => a + b, 0);
+    const free = widths.length - given.length;
+    const auto = free === 0 ? 0 : sum < 1 && given.length ? (1 - sum) / free : given.length ? sum / given.length : 1;
+    const template = widths.map(w => `minmax(0, ${+(isNaN(w) ? auto : w).toFixed(3)}fr)`).join(' ');
+    return `<div style="display: grid; grid-template-columns: ${template}; gap: 1em;">`;
 }
 
 function renderHeadline(h: Node, ctx: Context): string[] {
@@ -589,6 +609,70 @@ function nestUnderLists(elements: Node[], ctx: Context): Node[] {
     return out;
 }
 
+function keywordKey(el: Node): string | undefined {
+    return el.type === 'keyword' ? String(el.properties?.key || '').toUpperCase() : undefined;
+}
+
+/** A #+MARP_LEFT_COL: / #+MARP_RIGHT_COL: width: 0.4, 40% or none (NaN); text after it is ignored. */
+function keywordColumnWidth(el: Node): number {
+    const m = /^\s*(\d*\.?\d+)\s*(%?)/.exec(String(el.properties?.value ?? ''));
+    if (!m) return NaN;
+    const w = parseFloat(m[1]) / (m[2] ? 100 : 1);
+    return w > 0 ? w : NaN;
+}
+
+/**
+ * #+MARP_LEFT_COL: starts two columns without *** headings: what follows is
+ * the left column, #+MARP_RIGHT_COL: starts the right one, and #+MARP_END_COL:,
+ * a ----- slide break or the end of the text ends it. The columns become one
+ * element here, so a #+PAUSE: before them holds back the whole grid, and one
+ * inside a column builds that column. A right or end keyword without a left one
+ * is ignored.
+ */
+function groupKeywordColumns(elements: Node[]): Node[] {
+    if (!elements.some(el => keywordKey(el) === 'MARP_LEFT_COL')) return elements;
+    const out: Node[] = [];
+    for (let i = 0; i < elements.length; i++) {
+        const el = elements[i];
+        if (keywordKey(el) !== 'MARP_LEFT_COL') {
+            out.push(el);
+            continue;
+        }
+        const left: Node[] = [];
+        const right: Node[] = [];
+        let rightWidth = NaN;
+        let side = left;
+        while (i + 1 < elements.length) {
+            const next = elements[i + 1];
+            const key = keywordKey(next);
+            if (key === 'MARP_END_COL' || key === 'MARP_LEFT_COL' || next.type === 'horizontal-rule') break;
+            i++;
+            if (key === 'MARP_RIGHT_COL' && side === left) {
+                side = right;
+                rightWidth = keywordColumnWidth(next);
+            } else {
+                side.push(next);
+            }
+        }
+        if (keywordKey(elements[i + 1] ?? {} as Node) === 'MARP_END_COL') i++;
+        out.push({ type: 'marp-columns', children: [], properties: { left, right, widths: [keywordColumnWidth(el), rightWidth] } } as Node);
+    }
+    return out;
+}
+
+/** Keyword columns as a grid; the sides are rendered as any other text. */
+function renderKeywordColumns(el: Node, ctx: Context): string[] {
+    const { left, right, widths } = el.properties as { left: Node[]; right: Node[]; widths: number[] };
+    const lines = [gridOpen(widths), ''];
+    for (const side of [left, right]) {
+        ctx.skipResults = false;
+        const body = renderBlocks(side, ctx);
+        lines.push('<div>', '', ...body, ...(body.length ? [''] : []), '</div>', '');
+    }
+    lines.push('</div>');
+    return lines;
+}
+
 function isPause(el: Node): boolean {
     return el.type === 'keyword' && String(el.properties?.key || '').toUpperCase() === 'PAUSE';
 }
@@ -603,6 +687,7 @@ function isPause(el: Node): boolean {
  * not fragments; a class still gets its div.
  */
 function renderBlocks(elements: Node[], ctx: Context): string[] {
+    elements = groupKeywordColumns(elements);
     if (!elements.some(isPause)) return renderBlockRun(elements, ctx);
     const blocks: Array<{ kind: string; lines: string[] }> = [];
     let run: Node[] = [];
@@ -692,6 +777,8 @@ function renderElement(el: Node, ctx: Context): string[] | undefined {
         }
         case 'table':
             return withCaption(renderTable(el, ctx) ?? [], el, ctx);
+        case 'marp-columns':
+            return renderKeywordColumns(el, ctx);
         case 'horizontal-rule':
             // An explicit slide break.
             return ['---'];

@@ -119,6 +119,20 @@ describe('exportToMarp', () => {
         expect(md.split('\n---\n')[0]).toContain('style: "section { align-content: start; }"');
     });
 
+    it('joins repeated #+MARP_STYLE lines in order (PR #123)', () => {
+        const md = exportToMarp(org('#+MARP_STYLE: section { color: red; }', '#+MARP_STYLE: h1 { color: blue; }', '* A'));
+        expect(md.split('\n---\n')[0]).toContain('style: |\n  section { color: red; }\n  h1 { color: blue; }');
+    });
+
+    it('lets #+MARP_STYLE replace a style from the settings', () => {
+        const md = exportToMarp(org('#+MARP_STYLE: section { color: blue; }', '#+MARP_STYLE: h1 { color: blue; }', '* A'),
+            { frontMatter: { style: 'section { color: red; }' } });
+        expect(md).not.toContain('color: red');
+        const one = exportToMarp(org('#+MARP_STYLE: section { color: blue; }', '* A'), { frontMatter: { style: 'section { color: red; }' } });
+        expect(one).not.toContain('color: red');
+        expect(one).toContain('style: "section { color: blue; }"');
+    });
+
     it('inlines #+MARP_CSS files into style, before #+MARP_STYLE (issue #97)', () => {
         const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marp-css-'));
         try {
@@ -482,7 +496,7 @@ describe('Org → Marp media links', () => {
             expect(md).toContain([
                 'Above.',
                 '',
-                '<div style="display: grid; grid-template-columns: 0.4fr 0.6fr; gap: 1em;">',
+                '<div style="display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr); gap: 1em;">',
                 '',
                 '<div data-marpit-fragment>',
                 '',
@@ -512,7 +526,7 @@ describe('Org → Marp media links', () => {
                 '*** B :BMCOL:',
                 '*** C :BMCOL:',
             ), { titleSlide: false });
-            expect(md).toContain('grid-template-columns: 0.5fr 0.25fr 0.25fr;');
+            expect(md).toContain('grid-template-columns: minmax(0, 0.5fr) minmax(0, 0.25fr) minmax(0, 0.25fr);');
         });
 
         it('starts a new grid after a section that is not a column', () => {
@@ -524,7 +538,7 @@ describe('Org → Marp media links', () => {
                 ...col('C', ':MARP_COL: 1'),
             ), { titleSlide: false });
             expect(md.match(/display: grid/g)).toHaveLength(2);
-            expect(md).toContain('grid-template-columns: 1fr;');
+            expect(md).toContain('grid-template-columns: minmax(0, 1fr);');
             expect(md.indexOf('### Middle')).toBeLessThan(md.indexOf('### C'));
         });
 
@@ -534,6 +548,72 @@ describe('Org → Marp media links', () => {
             const off = exportToMarp(org('** S', ...col('A', ':MARP_COL: 1', 'x')), { titleSlide: false, fragments: false });
             expect(off).not.toContain('data-marpit-fragment');
             expect(off).toContain('<div>');
+        });
+    });
+
+    describe('keyword columns (PR #123)', () => {
+        const opts = { titleSlide: false };
+
+        it('puts the text after MARP_LEFT_COL and MARP_RIGHT_COL side by side', () => {
+            const md = exportToMarp(org(
+                '** Storks',
+                'Above.',
+                '#+MARP_LEFT_COL: 0.4',
+                '#+attr_org: :width 700',
+                '[[./stork.png]]',
+                '#+MARP_RIGHT_COL: 60% the rest',
+                '- one',
+                '- two',
+                '#+MARP_END_COL:',
+                'Below.',
+            ), opts);
+            expect(md).toContain([
+                'Above.',
+                '',
+                '<div style="display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr); gap: 1em;">',
+                '',
+                '<div>',
+                '',
+                '![w:700](./stork.png)',
+                '',
+                '</div>',
+                '',
+                '<div>',
+                '',
+            ].join('\n'));
+            expect(md).toMatch(/\* one\n\* two\n\n<\/div>\n\n<\/div>\n\nBelow\./);
+            expect(md).not.toMatch(/leftCol|rightCol|endCol/);
+        });
+
+        it('fills in a missing width, and splits evenly without any', () => {
+            const one = exportToMarp(org('** S', '#+MARP_LEFT_COL: 0.3', 'L', '#+MARP_RIGHT_COL:', 'R'), opts);
+            expect(one).toContain('grid-template-columns: minmax(0, 0.3fr) minmax(0, 0.7fr);');
+            const none = exportToMarp(org('** S', '#+MARP_LEFT_COL:', 'L', '#+MARP_RIGHT_COL:', 'R'), opts);
+            expect(none).toContain('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);');
+        });
+
+        it('ends the right column at a slide break or the next heading', () => {
+            const md = exportToMarp(org('** S', '#+MARP_LEFT_COL:', 'L', '#+MARP_RIGHT_COL:', 'R', '-----', 'Next.', '** T', 'x'), opts);
+            expect(md).toMatch(/R\n\n<\/div>\n\n<\/div>\n\n---\n\nNext\./);
+            expect(md.match(/display: grid/g)).toHaveLength(1);
+        });
+
+        it('holds the whole grid back behind a #+PAUSE: before it', () => {
+            for (const before of [['Intro', '#+PAUSE:'], ['#+PAUSE:']]) {
+                const md = exportToMarp(org('** S', ...before, '#+MARP_LEFT_COL: 0.5', 'L', '#+MARP_RIGHT_COL:', 'R'), opts);
+                expect(md).toMatch(/<div data-marpit-fragment>\n\n<div style="display: grid/);
+            }
+        });
+
+        it('builds a column with #+PAUSE: inside it', () => {
+            const md = exportToMarp(org('** S', '#+MARP_LEFT_COL:', 'L1', '#+PAUSE:', 'L2', '#+MARP_RIGHT_COL:', 'R'), opts);
+            expect(md).toContain(['<div>', '', 'L1', '', '<div data-marpit-fragment>', '', 'L2', '', '</div>', '', '</div>'].join('\n'));
+        });
+
+        it('ignores a right or end keyword without a left one', () => {
+            const md = exportToMarp(org('** S', '#+MARP_RIGHT_COL:', 'R', '#+MARP_END_COL:'), opts);
+            expect(md).not.toContain('display: grid');
+            expect(md).toContain('R');
         });
     });
 });
