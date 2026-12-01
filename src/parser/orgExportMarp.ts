@@ -100,7 +100,12 @@ const VIDEO_EXTENSIONS = /\.(mp4|m4v|webm|mov|ogv)$/i;
 const AUDIO_EXTENSIONS = /\.(mp3|m4a|aac|wav|ogg|oga|flac|opus)$/i;
 
 /** Front matter keys handled by name rather than copied. */
-const SPECIAL_KEYWORDS = new Set(['MARP_THEME', 'MARP_HEADING_DIVIDER', 'MARP_PAGINATE', 'MARP_MATH', 'MARP_PRESENTER', 'MARP_FRONT_MATTER', 'MARP_CSS']);
+const SPECIAL_KEYWORDS = new Set([
+    'MARP_THEME', 'MARP_HEADING_DIVIDER', 'MARP_PAGINATE', 'MARP_MATH',
+    'MARP_PRESENTER', 'MARP_FRONT_MATTER', 'MARP_CSS',
+    'MARP_LEFT_IMG', 'MARP_RIGHT_TEXT', 'MARP_RIGHT_IMG', 'MARP_LEFT_TEXT',
+    'MARP_LEFT_COL', 'MARP_RIGHT_COL', 'MARP_END_COL',
+]);
 
 /** Heading properties that are not slide directives. */
 const SPECIAL_PROPERTIES = new Set(['MARP_FIT', 'MARP_HIDDEN']);
@@ -233,6 +238,8 @@ interface Context {
     skipResults: boolean;
     /** Image options for links in the paragraph being written. */
     imageOptions?: string[];
+    /** Active split-background option from #+MARP_LEFT_IMG / #+MARP_RIGHT_IMG. */
+    bgImageOption?: string;
 }
 
 export function exportToMarp(content: string, options: Partial<MarpExportOptions> = {}): string {
@@ -593,6 +600,155 @@ function isPause(el: Node): boolean {
     return el.type === 'keyword' && String(el.properties?.key || '').toUpperCase() === 'PAUSE';
 }
 
+const LAYOUT_KEYWORDS = new Set([
+    'MARP_LEFT_IMG', 'MARP_RIGHT_TEXT', 'MARP_RIGHT_IMG', 'MARP_LEFT_TEXT',
+    'MARP_LEFT_COL', 'MARP_RIGHT_COL', 'MARP_END_COL',
+]);
+
+function layoutKeyword(el: Node): string | undefined {
+    if (el.type !== 'keyword') return undefined;
+    const key = String(el.properties?.key || '').toUpperCase();
+    return LAYOUT_KEYWORDS.has(key) ? key : undefined;
+}
+
+/** Parse a fraction (`0.5`) or percentage (`50%`) from a keyword value, ignoring trailing comments. */
+function parseFractionWidth(value: string | undefined): number | undefined {
+    const m = /^\s*(\d+(?:\.\d+)?|\.\d+)(%?)/.exec(value ?? '');
+    if (!m) return undefined;
+    const n = parseFloat(m[1]);
+    if (!(n > 0)) return undefined;
+    return m[2] === '%' ? n / 100 : n;
+}
+
+function bgSplitOption(side: 'left' | 'right', value: string | undefined): string {
+    const w = parseFractionWidth(value);
+    if (w === undefined) return `bg ${side}`;
+    const pct = Math.round(w * 100);
+    return `bg ${side}:${pct}%`;
+}
+
+function twoColTemplate(leftVal: string | undefined, rightVal: string | undefined): string {
+    let lw = parseFractionWidth(leftVal);
+    let rw = parseFractionWidth(rightVal);
+    if (lw === undefined && rw === undefined) return 'minmax(0, 1fr) minmax(0, 1fr)';
+    if (lw === undefined && rw !== undefined) lw = rw < 1 ? 1 - rw : rw;
+    if (rw === undefined && lw !== undefined) rw = lw < 1 ? 1 - lw : lw;
+    return `minmax(0, ${+(lw as number).toFixed(3)}fr) minmax(0, ${+(rw as number).toFixed(3)}fr)`;
+}
+
+/**
+ * Handles keyword-based slide layouts before #+PAUSE: splitting:
+ * - #+MARP_LEFT_IMG: 0.5 ... #+MARP_RIGHT_TEXT: (and RIGHT_IMG / LEFT_TEXT):
+ *   applies Marp's native split background (`![bg left:50%]`) to images in the
+ *   image region, then renders the text region normally.
+ * - #+MARP_LEFT_COL: 0.5 ... #+MARP_RIGHT_COL: 0.5:
+ *   wraps the two regions in an inline CSS Grid; the left column ends at
+ *   #+MARP_RIGHT_COL:, and the right column ends at the next slide separator
+ *   (`---`), #+MARP_END_COL:, or the end of the slide.
+ */
+function renderBlocks(elements: Node[], ctx: Context): string[] {
+    if (!elements.some(el => layoutKeyword(el) !== undefined)) {
+        return renderPausedBlocks(elements, ctx);
+    }
+    const blocks: Array<{ kind: string; lines: string[] }> = [];
+    let i = 0;
+    const flushNormal = (run: Node[]) => {
+        if (!run.length) return;
+        const lines = renderPausedBlocks(run, ctx);
+        if (lines.length) blocks.push({ kind: 'layout', lines });
+    };
+
+    let normalRun: Node[] = [];
+    while (i < elements.length) {
+        const kw = layoutKeyword(elements[i]);
+        if (!kw) {
+            normalRun.push(elements[i++]);
+            continue;
+        }
+
+        if (kw === 'MARP_LEFT_IMG' || kw === 'MARP_RIGHT_IMG') {
+            flushNormal(normalRun);
+            normalRun = [];
+            const side = kw === 'MARP_LEFT_IMG' ? 'left' : 'right';
+            const stopKw = kw === 'MARP_LEFT_IMG' ? 'MARP_RIGHT_TEXT' : 'MARP_LEFT_TEXT';
+            const opt = bgSplitOption(side, elements[i].properties?.value);
+            i++;
+            const imgEls: Node[] = [];
+            while (i < elements.length) {
+                const nextKw = layoutKeyword(elements[i]);
+                if (nextKw === stopKw) { i++; break; }
+                if (nextKw || elements[i].type === 'horizontal-rule') break;
+                imgEls.push(elements[i++]);
+            }
+            const saved = ctx.bgImageOption;
+            ctx.bgImageOption = opt;
+            try {
+                const lines = renderPausedBlocks(imgEls, ctx);
+                if (lines.length) blocks.push({ kind: 'layout', lines });
+            } finally {
+                ctx.bgImageOption = saved;
+            }
+            continue;
+        }
+
+        if (kw === 'MARP_LEFT_COL') {
+            flushNormal(normalRun);
+            normalRun = [];
+            const leftVal = elements[i].properties?.value;
+            i++;
+            const leftEls: Node[] = [];
+            while (i < elements.length) {
+                const nextKw = layoutKeyword(elements[i]);
+                if (nextKw === 'MARP_RIGHT_COL' || nextKw === 'MARP_END_COL' || nextKw === 'MARP_LEFT_COL' || elements[i].type === 'horizontal-rule') break;
+                leftEls.push(elements[i++]);
+            }
+            let rightVal: string | undefined;
+            const rightEls: Node[] = [];
+            if (i < elements.length && layoutKeyword(elements[i]) === 'MARP_RIGHT_COL') {
+                rightVal = elements[i].properties?.value;
+                i++;
+                while (i < elements.length) {
+                    const nextKw = layoutKeyword(elements[i]);
+                    if (nextKw === 'MARP_END_COL') { i++; break; }
+                    if (nextKw || elements[i].type === 'horizontal-rule') break;
+                    rightEls.push(elements[i++]);
+                }
+            } else if (i < elements.length && layoutKeyword(elements[i]) === 'MARP_END_COL') {
+                i++;
+            }
+            const template = twoColTemplate(leftVal, rightVal);
+            ctx.skipResults = false;
+            const leftLines = renderPausedBlocks(leftEls, ctx);
+            ctx.skipResults = false;
+            const rightLines = renderPausedBlocks(rightEls, ctx);
+            const grid: string[] = [
+                `<div style="display: grid; grid-template-columns: ${template}; gap: 1em;">`,
+                '',
+                '<div>',
+                '',
+                ...leftLines,
+                '',
+                '</div>',
+                '',
+                '<div>',
+                '',
+                ...rightLines,
+                '',
+                '</div>',
+                '',
+                '</div>',
+            ];
+            blocks.push({ kind: 'layout', lines: grid });
+            continue;
+        }
+
+        // Stray MARP_RIGHT_TEXT / MARP_LEFT_TEXT / MARP_RIGHT_COL / MARP_END_COL: ignore.
+        i++;
+    }
+    flushNormal(normalRun);
+    return joinBlocks(blocks);
+}
+
 /**
  * #+PAUSE: splits the content around it into build steps, like Beamer's
  * \pause: everything after it, up to the next #+PAUSE:, is a fragment
@@ -602,7 +758,7 @@ function isPause(el: Node): boolean {
  * <style> in a #+begin_export marp block. With marp-fragments:nil the steps are
  * not fragments; a class still gets its div.
  */
-function renderBlocks(elements: Node[], ctx: Context): string[] {
+function renderPausedBlocks(elements: Node[], ctx: Context): string[] {
     if (!elements.some(isPause)) return renderBlockRun(elements, ctx);
     const blocks: Array<{ kind: string; lines: string[] }> = [];
     let run: Node[] = [];
@@ -710,13 +866,18 @@ function withCaption(lines: string[], el: Node, ctx: Context): string[] {
     const caption = el.affiliated?.caption;
     if (!caption || !lines.length) return lines;
     // A background image has nowhere to put a caption.
+    if (ctx.bgImageOption) return lines;
     if (ctx.imageOptions === undefined && attrOptions(el, ctx).some(o => /^bg\b/.test(o))) return lines;
     return [...lines, '', `*${String(caption).trim()}*`];
 }
 
 function renderParagraph(el: Node, ctx: Context): string[] {
     const saved = ctx.imageOptions;
-    ctx.imageOptions = attrOptions(el, ctx);
+    const opts = attrOptions(el, ctx);
+    if (ctx.bgImageOption && !opts.some(o => /^bg\b/.test(o))) {
+        opts.unshift(ctx.bgImageOption);
+    }
+    ctx.imageOptions = opts;
     const text = inline(el.children || [], ctx);
     ctx.imageOptions = saved;
     return text.replace(/^\s*\n|\n\s*$/g, '').split('\n').map(l => l.replace(/^\s+/, ''));
