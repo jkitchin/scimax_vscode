@@ -1,6 +1,6 @@
 {
-  "buildDate": "2026-12-01T12:44:16.946Z",
-  "count": 3860,
+  "buildDate": "2026-12-01T23:07:49.579Z",
+  "count": 3861,
   "entries": [
     {
       "heading": "Scimax VS Code",
@@ -112560,7 +112560,7 @@
       "heading": "Columns",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1589,
+      "line": 1592,
       "content": "A ~***~ heading with a column width sits beside its neighbours instead of below them, as in Beamer. Give the width with ~:MARP_COL:~ or Beamer's own ~:BEAMER_col:~, so a Beamer deck exports unchanged (its ~BMCOL~ tag is accepted and not needed): #+begin_example ,** Results Text here spans the slide. ,*** Method :PROPERTIES: :BEAMER_col: 0.4 :END: Some text. ,*** Data :PROPERTIES: :MARP_COL: 0.6 :END: [[file:plot.png]] #+end_example Adjacent column headings make one grid, and a width is a share o",
       "path": [
         "Writing Slides in Org"
@@ -112591,10 +112591,45 @@
       ]
     },
     {
+      "heading": "Columns from keywords",
+      "level": 3,
+      "file": "44-marp.org",
+      "line": 1627,
+      "content": "For two columns without ~***~ headings or property drawers, mark them with keywords in the slide's text: #+begin_example ,** Revisiting the storks story ,#+MARP_LEFT_COL: 0.4 ,#+attr_org: :width 700 [[./stork1.png]] ,#+MARP_RIGHT_COL: 0.6 - Point one - Point two ,#+MARP_END_COL: Text here spans the slide again. #+end_example | Keyword                 | Effect                                                     | |-------------------------+---------------------------------------------------------",
+      "path": [
+        "Writing Slides in Org",
+        "Columns"
+      ],
+      "commands": [],
+      "keybindings": [],
+      "keywords": [
+        "columns",
+        "keywords",
+        "two",
+        "without",
+        "headings",
+        "property",
+        "drawers",
+        "mark",
+        "them",
+        "slide",
+        "text",
+        "beginexample",
+        "revisiting",
+        "storks",
+        "story",
+        "marpleftcol",
+        "attrorg",
+        "width",
+        "700",
+        "stork1png"
+      ]
+    },
+    {
       "heading": "Keywords",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1624,
+      "line": 1676,
       "content": "Keywords in the file override the [[*Org export settings][settings]]. | Keyword                                 | Front matter / effect                             | |-----------------------------------------+---------------------------------------------------| | ~#+MARP_THEME: gaia~                    | ~theme: gaia~                                     | | ~#+MARP_HEADING_DIVIDER: 1~             | ~headingDivider: 1~ (and shifts the levels above) | | ~#+MARP_PAGINATE: nil~                  | ~p",
       "path": [
         "Writing Slides in Org"
@@ -112628,7 +112663,7 @@
       "heading": "Slide properties and tags",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1658,
+      "line": 1714,
       "content": "| Heading property or tag | Effect                                         | |-------------------------+------------------------------------------------| | ~:MARP_FIT: t~          | A fitted heading (~# <!-- fit -->~)            | | ~:MARP_CLASS: invert~   | ~<!-- _class: invert -->~ on that slide        | | ~:MARP_<X>: value~      | Any other ~<!-- _x: value -->~ local directive | | ~:hidden:~ tag          | A [[*Hidden slides][hidden slide]] (or ~:MARP_HIDDEN: t~)          |",
       "path": [
         "Writing Slides in Org"
@@ -112662,7 +112697,7 @@
       "heading": "Source blocks",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1667,
+      "line": 1723,
       "content": "~:exports~ works as in org: ~code~ (the default), ~results~, ~both~ or ~none~. Results in a ~#+RESULTS:~ block or ~: output~ lines are exported with ~both~ or ~results~. To make a [[*Live Python cells][live Python cell]], add ~:run t~ (or ~:marp-run t~). Use ~:run auto~ to run it when the slide opens and ~:run hidden~ to hide the code. For full control, ~:marp \"python run auto\"~ (or ~:python \"python run\"~, the =ox-marp= form) sets the fence's info string. #+begin_example ,#+begin_src jupyter-pyt",
       "path": [
         "Writing Slides in Org"
@@ -112696,7 +112731,7 @@
       "heading": "Images",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1685,
+      "line": 1741,
       "content": "A link to an image becomes a Marp image. ~#+ATTR_MARP:~ adds Marp's image options: #+begin_example ,#+ATTR_MARP: :bg right:40% :width 300px [[file:figures/plot.png]] #+end_example gives ~![bg right:40% w:300px](figures/plot.png)~. ~:bg~ alone makes a background image, ~:height~ becomes ~h:~, ~:alt~ sets the alt text and any other word (~sepia~, ~blur~) is kept. Without ~#+ATTR_MARP:~, the width and height of ~#+ATTR_HTML:~ or ~#+ATTR_ORG:~ are used. A ~#+CAPTION:~ becomes an italic line under th",
       "path": [
         "Writing Slides in Org"
@@ -112730,7 +112765,7 @@
       "heading": "Movies, sound and YouTube",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1701,
+      "line": 1757,
       "content": "A link with no description to a movie (~.mp4~, ~.webm~, ~.mov~, ~.m4v~, ~.ogv~) or a sound (~.mp3~, ~.m4a~, ~.wav~, ~.ogg~, ~.flac~, …) plays on the slide. So does a YouTube watch, ~youtu.be~, shorts, live or embed link. Its ~t=~ time (~90~, ~1m30s~) becomes the player's ~start=~: #+begin_example [[file:media/talk.mp4#t=95,120]] [[https://www.youtube.com/watch?v=VIDEO_ID&t=1m30s]] #+end_example gives #+begin_src markdown <video src=\"media/talk.mp4#t=95,120\" controls></video> <iframe src=\"https:/",
       "path": [
         "Writing Slides in Org"
@@ -112764,7 +112799,7 @@
       "heading": "Org export settings",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1726,
+      "line": 1782,
       "content": "| Setting                                   | Default   | Effect                                      | |-------------------------------------------+-----------+---------------------------------------------| | ~scimax.export.marp.theme~                | ~default~ | Theme                                       | | ~scimax.export.marp.headingDivider~       | ~2~       | Heading levels that start slides            | | ~scimax.export.marp.paginate~             | ~true~    | Slide numbers             ",
       "path": [
         "Writing Slides in Org"
@@ -112797,7 +112832,7 @@
       "heading": "Exporting Slides",
       "level": 1,
       "file": "44-marp.org",
-      "line": 1742,
+      "line": 1798,
       "content": "Press =C-c C-e= in a Marp deck (or click the export button in the Marp Slides view's title bar) for the Marp export menu. In other Markdown files =C-c C-e= still opens the Markdown (Pandoc) export menu, which is also =m= in this one. Exports are written next to the deck, and the deck is saved first. When an export finishes, a notification offers to open the file or show it in its folder. | Key | Export                                               | Output                 | Needs                ",
       "path": [],
       "commands": [],
@@ -112831,7 +112866,7 @@
       "heading": "Marp CLI",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1769,
+      "line": 1825,
       "content": "All exports except =d= run [[https://github.com/marp-team/marp-cli][Marp CLI]], the tool behind Marp for VS Code's own export. Scimax uses ~scimax.marp.cliPath~ if set, then ~marp~ on the PATH (=npm install -g @marp-team/marp-cli=). Failing both, it offers to run it with ~npx~, which downloads Marp CLI the first time. It asks once and remembers the answer. PDF, PowerPoint and image exports render the slides in Google Chrome, Microsoft Edge or Firefox, so one of them must be installed. Local imag",
       "path": [
         "Exporting Slides"
@@ -112867,7 +112902,7 @@
       "heading": "Which PowerPoint",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1784,
+      "line": 1840,
       "content": "There are three PowerPoint exports: |                        | PowerPoint (=s=) | Editable, Marp (=e=)    | Editable, Pandoc (=d=)                  | |------------------------+------------------+-------------------------+-----------------------------------------| | Looks like the preview | Exactly          | Mostly                  | No: PowerPoint default or your template | | Text editable          | No (pictures)    | Yes                     | Yes                                     | | Presen",
       "path": [
         "Exporting Slides"
@@ -112900,7 +112935,7 @@
       "heading": "Google Slides",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1809,
+      "line": 1865,
       "content": "Google Slides has no import from Marp, but it opens PowerPoint files, and editable ones import best. The =g= export makes Marp's editable PowerPoint when LibreOffice is installed, otherwise the Pandoc one, otherwise (after asking) the picture PowerPoint. The notification links to Google Drive: upload the file (New > File upload), then open it with Google Slides.",
       "path": [
         "Exporting Slides"
@@ -112934,7 +112969,7 @@
       "heading": "Export settings",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1817,
+      "line": 1873,
       "content": "| Setting                          | Default | Effect                                                                | |----------------------------------+---------+-----------------------------------------------------------------------| | ~scimax.marp.cliPath~            | (empty) | Marp CLI executable; empty means ~marp~ on the PATH, else ~npx~       | | ~scimax.marp.browserPath~        | (empty) | Browser for PDF, PowerPoint and images; empty lets Marp find one      | | ~scimax.marp.libreOffi",
       "path": [
         "Exporting Slides"
@@ -112972,7 +113007,7 @@
       "heading": "Configuration",
       "level": 1,
       "file": "44-marp.org",
-      "line": 1827,
+      "line": 1883,
       "content": "| Setting                       | Default   | Effect                                                              | |-------------------------------+-----------+---------------------------------------------------------------------| | ~scimax.marp.themes~          | ~[]~      | Custom theme CSS files for thumbnails, preview and exports          | | ~scimax.marp.enableHtml~      | ~false~   | Allow all raw HTML in slides                                        | | ~scimax.marp.mathTypesetting~ | ~m",
       "path": [],
       "commands": [
@@ -113004,7 +113039,7 @@
       "heading": "Marp CLI configuration files",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1847,
+      "line": 1903,
       "content": "A deck set up for Marp CLI often keeps its themes and options in a configuration file beside it rather than in VS Code settings: #+begin_src yaml # .marprc.yml themeSet: ./theme html: true #+end_src Scimax reads the same file, so the thumbnails, the slide preview, the Markdown preview and exports show the deck the way Marp CLI renders it. It uses the nearest ~.marprc~, ~.marprc.json~, ~.marprc.yaml~, ~.marprc.yml~ or ~marp~ key of ~package.json~, looking in the deck's folder and then each folder",
       "path": [
         "Configuration"
@@ -113038,7 +113073,7 @@
       "heading": "Double-click in the Markdown preview",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1876,
+      "line": 1932,
       "content": "Double-click in the Markdown preview follows VS Code's own setting for double-clicking in the Markdown preview. Current VS Code releases turn it off by default, so enable it once in your user settings: #+begin_src json \"markdown.preview.doubleClickToSwitchToEditor\": true #+end_src | Setting                                        | Default | Effect                                      | |------------------------------------------------+---------+---------------------------------------------| | ~m",
       "path": [
         "Configuration"
@@ -113072,7 +113107,7 @@
       "heading": "How It Works",
       "level": 1,
       "file": "44-marp.org",
-      "line": 1895,
+      "line": 1951,
       "content": "",
       "path": [],
       "commands": [],
@@ -113085,7 +113120,7 @@
       "heading": "Slides in the Markdown preview",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1897,
+      "line": 1953,
       "content": "Scimax contributes a markdown-it plugin (~markdown.markdownItPlugins~, ~src/marp/marpPreviewPlugin.ts~). For a file with ~marp: true~ in its front matter it parses and renders with Marp Core instead of plain markdown-it, adds VS Code's ~code-line~ class and ~data-line~ source line to each block (for scroll sync and double-click), and puts the deck's theme CSS in front. The preview script ~media/marp/marpPreviewMode.js~ then turns off VS Code's own Markdown styles for that preview, since they wou",
       "path": [
         "How It Works"
@@ -113119,7 +113154,7 @@
       "heading": "Double-click in the Markdown preview",
       "level": 2,
       "file": "44-marp.org",
-      "line": 1914,
+      "line": 1970,
       "content": "Scimax contributes a preview script (~media/marp/marpPreview.js~) through the ~markdown.previewScripts~ contribution point. Marp already tags each rendered element with its source line (~data-line~). On double-click inside a slide the script: 1. finds the nearest element carrying a line number; 2. adds the number of source line breaks between the start of that element and the caret (and one for the opening fence of a code block); 3. sends the preview's own ~didClick~ message with that line, so V",
       "path": [
         "How It Works"
@@ -113153,7 +113188,7 @@
       "heading": "Related Topics",
       "level": 1,
       "file": "44-marp.org",
-      "line": 1933,
+      "line": 1989,
       "content": "- [[file:30-markdown-compatibility.org][Markdown Compatibility]] - Scimax editing features in Markdown files - [[file:45-myst-preview.org][MyST Markdown Preview]] - Jupyter Book directives and roles in the preview - [[file:41-export-beamer.org][Beamer Export]] - slides from org files via LaTeX Beamer - [[file:26-configuration.org][Configuration Reference]] - [[https://marpit.marp.app/markdown][Marpit Markdown]] - slide syntax reference",
       "path": [],
       "commands": [],
@@ -118257,7 +118292,7 @@
       "level": 1,
       "file": "index.org",
       "line": 33,
-      "content": "- [[file:export.html][Org Export System]] - [[file:export-beamer.html][Beamer Export]] - [[file:marp.html][Marp Slides]] - [[file:marp.html::#writing-slides-in-org][Writing Marp Slides in Org (=C-c C-e m s=)]] - [[file:cli.html::#marp-slides][Marp Slides from the Command Line (=scimax marp build=)]] - [[file:publishing.html][Org Publishing System]] - [[file:latex-preview.html][LaTeX Preview]] - [[file:latex-navigation.html][LaTeX Navigation and Structure]] - [[file:image-overlays.html][Image Ove",
+      "content": "- [[file:export.html][Org Export System]] - [[file:export-beamer.html][Beamer Export]] - [[file:marp.html][Marp Slides]] - [[file:marp.html::#writing-slides-in-org][Writing Marp Slides in Org (=C-c C-e m s=)]] - [[file:marp.html::#columns][Marp Columns (=:MARP_COL:=, =#+MARP_LEFT_COL:=)]] - [[file:cli.html::#marp-slides][Marp Slides from the Command Line (=scimax marp build=)]] - [[file:publishing.html][Org Publishing System]] - [[file:latex-preview.html][LaTeX Preview]] - [[file:latex-navigatio",
       "path": [],
       "commands": [],
       "keybindings": [
@@ -118278,19 +118313,19 @@
         "writing",
         "c-c",
         "c-e",
+        "filemarphtmlcolumns",
+        "columns",
+        "marpcol",
+        "marpleftcol",
         "fileclihtmlmarp-slides",
-        "command",
-        "line",
-        "scimax",
-        "build",
-        "filepublishinghtml"
+        "command"
       ]
     },
     {
       "heading": "Advanced Features",
       "level": 1,
       "file": "index.org",
-      "line": 44,
+      "line": 45,
       "content": "- [[file:database-search.html][Database and Search]] - [[file:references.html][References and Citations]] - [[file:journal.html][Journal]] - [[file:notebook.html][Notebook (Project Organization)]] - [[file:crucible.html][Crucible Knowledge Bases]] - [[file:projectile.html][Projectile (Project Management)]] - [[file:dired.html][Dired (Directory Editor)]] - [[file:find-file.html][Find File (C-x C-f)]] - [[file:version-control.html][Version Control (C-x v)]] - [[file:hydra-menus.html][Hydra Menus]]",
       "path": [],
       "commands": [],
@@ -118325,7 +118360,7 @@
       "heading": "Reference",
       "level": 1,
       "file": "index.org",
-      "line": 58,
+      "line": 59,
       "content": "- [[file:org-api.html][Org API]] - [[file:cli.html][Command Line Interface (CLI)]]",
       "path": [],
       "commands": [],
@@ -118346,7 +118381,7 @@
       "heading": "Development",
       "level": 1,
       "file": "index.org",
-      "line": 62,
+      "line": 63,
       "content": "- [[file:extension-points.html][Extension Points for Plugin Development]]",
       "path": [],
       "commands": [],

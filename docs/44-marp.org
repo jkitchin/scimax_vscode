@@ -1586,6 +1586,9 @@ To style part of a slide without a build step, use a special block:
 With ~#+OPTIONS: marp-fragments:nil~, a ~#+PAUSE:~ makes no step, but a class
 still gets its ~<div>~.
 
+A pause lasts to the end of its slide. After a ~-----~ slide break, the next
+slide shows at once up to its own ~#+PAUSE:~.
+
 ** ⚠️ Columns
 
 A ~***~ heading with a column width sits beside its neighbours instead of
@@ -1621,7 +1624,56 @@ a column. Columns are raw HTML, like fragment sections: a deck with
 ~presenter: true~ (the default) allows it; for others turn on
 ~scimax.marp.enableHtml~.
 
-** Keywords
+*** ⚠️ Columns from keywords
+
+For two columns without ~***~ headings or property drawers, mark them with
+keywords in the slide's text:
+
+#+begin_example
+,** Revisiting the storks story
+,#+MARP_LEFT_COL: 0.4
+,#+attr_org: :width 700
+[[./stork1.png]]
+,#+MARP_RIGHT_COL: 0.6
+- Point one
+- Point two
+,#+MARP_END_COL:
+Text here spans the slide again.
+#+end_example
+
+| Keyword                 | Effect                                                     |
+|-------------------------+------------------------------------------------------------|
+| ~#+MARP_LEFT_COL: 0.4~  | Starts the columns; what follows is the left one           |
+| ~#+MARP_RIGHT_COL: 0.6~ | Starts the right column                                    |
+| ~#+MARP_END_COL:~       | Ends the columns (optional at the end of the slide's text) |
+
+A width is a share of the slide, written ~0.4~ or ~40%~; text after it is
+ignored, so ~#+MARP_LEFT_COL: 0.4 the figure~ works. A missing width gets what
+the other leaves (~0.4~ alone gives ~0.6~ to the right), and with neither the
+columns are equal. The right column ends at ~#+MARP_END_COL:~, a ~-----~ slide
+break or the end of the heading's text, before any subheading. A
+~#+MARP_RIGHT_COL:~ or ~#+MARP_END_COL:~ without a ~#+MARP_LEFT_COL:~ is
+ignored.
+
+Inside a column everything works as anywhere else: ~#+ATTR_ORG:~ and
+~#+ATTR_MARP:~ sizes, lists that build, code blocks. A ~#+PAUSE:~ before
+~#+MARP_LEFT_COL:~ holds back both columns until that step; a ~#+PAUSE:~
+inside a column builds just that column. Unlike column headings, the columns
+are not build steps of their own.
+
+For an image that fills one side of the slide with text beside it, use
+Marp's split background on the image instead:
+
+#+begin_example
+,** Storks
+,#+ATTR_MARP: :bg left:40%
+[[./stork1.png]]
+
+- Point one
+- Point two
+#+end_example
+
+** 👀 Keywords
 
 Keywords in the file override the [[*Org export settings][settings]].
 
@@ -1636,6 +1688,9 @@ Keywords in the file override the [[*Org export settings][settings]].
 | ~#+MARP_FRONT_MATTER: key: value~       | A raw front matter line                           |
 | ~#+MARP_STYLE: section { color: red; }~ | ~style:~, CSS for this deck on top of its theme   |
 | ~#+MARP_CSS: tweaks.css~                | The file's CSS copied into ~style:~               |
+| ~#+MARP_LEFT_COL: 0.4~                  | Two columns (see Columns from keywords)           |
+| ~#+MARP_RIGHT_COL: 0.6~                 | Starts the right column                           |
+| ~#+MARP_END_COL:~                       | Ends the columns                                  |
 | ~#+OPTIONS: marp-title-slide:nil~       | No title slide                                    |
 | ~#+OPTIONS: marp-fragments:nil~         | Plain ~-~ and ~1.~ lists, no fragment sections    |
 | ~#+PROPERTY: header-args :exports both~ | Default header arguments for source blocks        |
@@ -1645,7 +1700,8 @@ registering a [[*Custom themes][custom theme]]. ~#+MARP_CSS:~ reads the file
 (relative to the org file) at export and copies its CSS into the deck's
 ~style:~ front matter, so the exported ~.md~ needs no other file. Repeat the
 keyword for more files; they go in order, before any ~#+MARP_STYLE:~, so a
-one-line style can override them. Relative ~url()~ paths in the CSS are read
+one-line style can override them. Repeated ~#+MARP_STYLE:~ lines add up, in
+order, and replace a ~style~ from the settings. Relative ~url()~ paths in the CSS are read
 from the deck's folder. A file that cannot be read leaves a CSS comment
 saying so.
 

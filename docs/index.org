@@ -36,6 +36,7 @@
 - [[file:export-beamer.html][Beamer Export]]
 - [[file:marp.html][Marp Slides]]
 - [[file:marp.html::#writing-slides-in-org][Writing Marp Slides in Org (=C-c C-e m s=)]]
+- [[file:marp.html::#columns][Marp Columns (=:MARP_COL:=, =#+MARP_LEFT_COL:=)]]
 - [[file:cli.html::#marp-slides][Marp Slides from the Command Line (=scimax marp build=)]]
 - [[file:publishing.html][Org Publishing System]]
 - [[file:latex-preview.html][LaTeX Preview]]
