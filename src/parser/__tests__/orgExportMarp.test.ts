@@ -453,6 +453,15 @@ describe('Org → Marp media links', () => {
             expect(md).not.toContain('PAUSE');
         });
 
+        it('closes the step at a ----- slide break; the next slide shows at once', () => {
+            const md = exportToMarp(org('* S', 'A', '#+PAUSE:', 'B', '-----', 'C', '#+PAUSE:', 'D'), { titleSlide: false });
+            expect(md).toContain('<div data-marpit-fragment>\n\nB\n\n</div>\n\n---\n\nC\n\n<div data-marpit-fragment>\n\nD\n\n</div>');
+            // One div per step, each closed on its own slide.
+            for (const slide of md.split(/\n---\n/).slice(1)) {
+                expect(slide.split('<div').length).toBe(slide.split('</div>').length);
+            }
+        });
+
         it('uses the value as the fragment class', () => {
             const md = exportToMarp(org('* S', 'A', '#+PAUSE: inline-frag other', 'B'), { titleSlide: false });
             expect(md).toContain('<div data-marpit-fragment class="inline-frag other">\n\nB\n\n</div>');

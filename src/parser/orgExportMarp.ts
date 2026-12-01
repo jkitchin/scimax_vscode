@@ -684,7 +684,8 @@ function isPause(el: Node): boolean {
  * step at a time without being made into a list. A value is the div's CSS class
  * (`#+PAUSE: inline-frag`), for styling just that part, e.g. with a scoped
  * <style> in a #+begin_export marp block. With marp-fragments:nil the steps are
- * not fragments; a class still gets its div.
+ * not fragments; a class still gets its div. A ----- slide break ends the
+ * pause: the next slide shows at once up to its own #+PAUSE:.
  */
 function renderBlocks(elements: Node[], ctx: Context): string[] {
     elements = groupKeywordColumns(elements);
@@ -707,6 +708,13 @@ function renderBlocks(elements: Node[], ctx: Context): string[] {
         if (isPause(el)) {
             flush();
             pause = el;
+        } else if (el.type === 'horizontal-rule') {
+            // A ----- slide break ends the step before it rather than sitting
+            // inside its div; the new slide starts with nothing held back.
+            flush();
+            pause = undefined;
+            run.push(el);
+            flush();
         } else {
             run.push(el);
         }

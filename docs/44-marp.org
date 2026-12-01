@@ -1586,6 +1586,9 @@ To style part of a slide without a build step, use a special block:
 With ~#+OPTIONS: marp-fragments:nil~, a ~#+PAUSE:~ makes no step, but a class
 still gets its ~<div>~.
 
+A pause lasts to the end of its slide. After a ~-----~ slide break, the next
+slide shows at once up to its own ~#+PAUSE:~.
+
 ** ⚠️ Columns
 
 A ~***~ heading with a column width sits beside its neighbours instead of
