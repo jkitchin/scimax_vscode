@@ -112,7 +112,7 @@ default).
 The command has no default keybinding. To add one, open Keyboard Shortcuts
 and search for ~scimax.marp.revealInPreview~.
 
-* Slide Preview
+* 👀 Slide Preview
 
 The slide preview shows the slide under the editor cursor, fitted to its
 tab, and follows the cursor as you move and type. Open it with the preview
@@ -124,16 +124,25 @@ The preview is the Slide Sorter tab in /slide/ mode. The two buttons at the
 left of its toolbar switch between one slide and the grid of all slides
 (=V= does too), and the tab remembers the last mode.
 
-| Key or action                                                     | Effect                                                   |
-|-------------------------------------------------------------------+----------------------------------------------------------|
-| Move the editor cursor                                            | Shows the slide under it                                 |
-| =Left= / =Right=, =Up= / =Down=, =Page Up= / =Page Down=, =Space= | Previous / next slide                                    |
-| ‹ and › in the toolbar                                            | Previous / next slide                                    |
-| Double-click the slide                                            | Cursor to the slide's first content line                 |
-| =V=, or the grid and slide buttons                                | Switch between one slide and the grid                    |
-| Right-click                                                       | The slide menu (see [[*Editing Slides][Editing Slides]]) |
+| Key or action                                                     | Effect                                   |
+|-------------------------------------------------------------------+------------------------------------------|
+| Move the editor cursor                                            | Shows the slide under it                 |
+| =Left= / =Right=, =Up= / =Down=, =Page Up= / =Page Down=, =Space= | Previous / next slide                    |
+| ‹ and › in the toolbar                                            | Previous / next slide                    |
+| Double-click the slide                                            | Cursor to the slide's first content line |
+| Click a link in the slide                                         | Follows it (see below)                   |
+| =V=, or the grid and slide buttons                                | Switch between one slide and the grid    |
+| Right-click                                                       | The slide menu (see [[*Editing Slides][Editing Slides]])      |
 
 Hidden slides are shown (dimmed in the grid) so they can still be edited.
+
+Links in a slide work, in the grid as well as in /slide/ mode: =http:=,
+=https:= and =mailto:= links open in the browser; relative paths (from the
+deck's folder), =file:= links and =vscode://file/path[:line[:col]]= links
+open as a file link in an org file does (Office documents in their system
+app, images in a preview, other files in VS Code, at the line if given);
+and =#3= or =#heading-id= shows that slide. Other schemes, such as
+=command:=, are ignored.
 
 Citations in a deck are numbered, in the order they are first cited across
 the deck: =[@key]= shows as [1], =[@a; @b, p. 4]= as [1, 2, p. 4], and a bare

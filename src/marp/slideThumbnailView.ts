@@ -27,6 +27,8 @@ import {
     assembleDeck, Deck, DeckEdit, deleteSlides, duplicateSlides, emptySlide, insertSlides,
     moveSlides, moveSlidesTo, normalizeSelection, parseDeck, setHidden, slideAtLine, slidesFromText,
 } from './slideModel';
+import { resolveSlideLink } from './slideLinks';
+import { isViewable, openExternally, openViewable, opensExternally } from '../utils/openViewable';
 
 const RENDER_DEBOUNCE_MS = 300;
 
@@ -56,7 +58,8 @@ type WebviewMessage =
     | { type: 'command'; command: SlideOperation; indices: number[] }
     | { type: 'moveTo'; indices: number[]; target: number }
     | { type: 'zoom'; width: number }
-    | { type: 'mode'; mode: ViewMode };
+    | { type: 'mode'; mode: ViewMode }
+    | { type: 'openLink'; href: string };
 
 /** What VS Code passes to a `webview/context` command: the thumbnail's `data-vscode-context`. */
 interface ThumbnailContext {
@@ -387,12 +390,42 @@ class SlideWebviewController implements vscode.Disposable {
                     await this.globalState.update(this.modeKey(), message.mode);
                 }
                 break;
+            case 'openLink':
+                if (typeof message.href === 'string') {
+                    await this.openLink(message.href);
+                }
+                break;
             case 'zoom':
                 if (Number.isFinite(message.width)) {
                     const width = Math.round(Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, message.width)));
                     await this.globalState.update(this.zoomKey(), width);
                 }
                 break;
+        }
+    }
+
+    /**
+     * Open a link clicked in a slide: web and mail links in the browser, and
+     * files (relative to the deck) as a link in an org file opens them: in
+     * VS Code, or in the system's app for Office documents and the like. Other schemes, such as
+     * command: URIs, are ignored, since a deck may come from anyone.
+     */
+    private async openLink(href: string): Promise<void> {
+        const document = this.document;
+        const target = resolveSlideLink(href, document?.uri.scheme === 'file' ? path.dirname(document.uri.fsPath) : undefined);
+        if (target?.kind === 'file') {
+            const uri = vscode.Uri.file(target.path);
+            if (opensExternally(target.path)) {
+                // Office documents and the like, in the system's default app.
+                await openExternally(uri);
+            } else if (target.line !== undefined && !isViewable(target.path)) {
+                const position = new vscode.Position(Math.max(0, target.line - 1), Math.max(0, (target.column ?? 1) - 1));
+                await vscode.window.showTextDocument(uri, { selection: new vscode.Range(position, position) });
+            } else {
+                await openViewable(uri);
+            }
+        } else if (target?.kind === 'external') {
+            await vscode.env.openExternal(vscode.Uri.parse(target.uri, true));
         }
     }
 

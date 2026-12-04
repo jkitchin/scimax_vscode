@@ -391,7 +391,36 @@
         return card ? Number(card.dataset.index) : -1;
     }
 
+    /**
+     * Follow a link clicked in a slide. A #fragment link goes to
+     * the slide holding that id (Marp numbers its slides #1, #2, ...);
+     * anything else is opened by the extension.
+     * @param {Element} link
+     */
+    function openLink(link) {
+        const href = link.getAttribute('href') || '';
+        if (href.startsWith('#')) {
+            const id = decodeURIComponent(href.slice(1));
+            const target = cards().findIndex(card =>
+                Array.from(card.querySelectorAll('[id]')).some(el => el.id === id));
+            if (target >= 0) {
+                selectCard(target);
+            }
+            return;
+        }
+        vscode.postMessage({ type: 'openLink', href });
+    }
+
     container.addEventListener('click', event => {
+        const link = /** @type {Element} */ (event.target).closest('a[href]');
+        if (link) {
+            // Keeps the webview host from also opening the link: it would
+            // resolve a relative one against the webview's resource URL.
+            event.preventDefault();
+            event.stopPropagation();
+            openLink(link);
+            return;
+        }
         const index = cardIndex(event);
         if (index >= 0) {
             selectCard(index, { toggle: isMac ? event.metaKey : event.ctrlKey, range: event.shiftKey });

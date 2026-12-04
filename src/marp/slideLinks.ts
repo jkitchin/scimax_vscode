@@ -196,3 +196,66 @@ export function numberedName(file: string, n: number): string {
     const ext = path.extname(file);
     return `${file.slice(0, file.length - ext.length)}-${n}${ext}`;
 }
+
+/** Where a link clicked in a slide leads: a web or mail URI, or a local file. */
+export type SlideLinkTarget =
+    | { kind: 'external'; uri: string }
+    /** `line` and `column` (1-based) come from a `vscode://file/path:line:col` link. */
+    | { kind: 'file'; path: string; line?: number; column?: number };
+
+/**
+ * Resolve a link clicked in a slide. http(s) and mailto links stay as they
+ * are; `file:` URIs, VS Code's `vscode://file/path[:line[:col]]` (and
+ * vscode-insiders:) URIs and relative paths (against `deckDir`) become
+ * files, without any query or fragment. Other schemes (command:,
+ * javascript:, other vscode: URIs, ...) give undefined, as do relative links
+ * when the deck has no folder (unsaved).
+ */
+export function resolveSlideLink(href: string, deckDir: string | undefined): SlideLinkTarget | undefined {
+    const target = href.trim();
+    const scheme = /^([a-zA-Z][a-zA-Z0-9+.-]*):/.exec(target)?.[1].toLowerCase();
+    if (scheme === 'http' || scheme === 'https' || scheme === 'mailto') {
+        return { kind: 'external', uri: target };
+    }
+    let file: string;
+    let line: number | undefined;
+    let column: number | undefined;
+    const vscodeFile = /^vscode(?:-insiders)?:\/\/file(\/.*)$/i.exec(target);
+    if (vscodeFile) {
+        file = vscodeFile[1].split(/[?#]/)[0];
+        const position = /:(\d+)(?::(\d+))?$/.exec(file);
+        if (position) {
+            file = file.slice(0, position.index);
+            line = Number(position[1]);
+            column = position[2] ? Number(position[2]) : undefined;
+        }
+        // Windows: vscode://file/C:/dir/a.md
+        if (/^\/[a-zA-Z]:/.test(file)) {
+            file = file.slice(1);
+        }
+    } else if (scheme === 'file') {
+        file = target.replace(/^file:(\/\/[^/]*)?/i, '');
+    } else if (!scheme && deckDir && target !== '' && !target.startsWith('#')) {
+        file = target;
+    } else {
+        return undefined;
+    }
+    file = file.split(/[?#]/)[0];
+    try {
+        // Markdown links percent-encode spaces and the like.
+        file = decodeURIComponent(file);
+    } catch {
+        // A literal %, not an escape.
+    }
+    if (file === '') {
+        return undefined;
+    }
+    const result: SlideLinkTarget = { kind: 'file', path: deckDir ? path.resolve(deckDir, file) : path.resolve(file) };
+    if (line !== undefined) {
+        result.line = line;
+        if (column !== undefined) {
+            result.column = column;
+        }
+    }
+    return result;
+}
