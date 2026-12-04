@@ -1,4 +1,4 @@
-.PHONY: all clean deps compile package install uninstall publish
+.PHONY: all clean deps compile package install uninstall publish update
 
 VERSION = $(shell node -p "require('./package.json').version")
 VSIX = scimax-vscode-$(VERSION).vsix
@@ -32,6 +32,20 @@ install-latest:
 	@echo "Installing..."
 	$(CODE) --install-extension scimax-vscode-*.vsix --force
 	@echo "Done. Reload VS Code to activate."
+
+# Switch to main, fast-forward from origin, rebuild and install.
+# Any uncommitted change to a tracked file stops the update untouched.
+update:
+	@set -e; \
+	git fetch origin; \
+	if [ -n "$$(git status --porcelain --untracked-files=no)" ]; then \
+	  echo "Uncommitted changes; commit them (on a branch) or stash them first:"; \
+	  git status --short --untracked-files=no; \
+	  exit 1; \
+	fi; \
+	git switch -q main; \
+	git pull --ff-only origin main
+	$(MAKE) install
 
 publish: package
 	vsce publish
