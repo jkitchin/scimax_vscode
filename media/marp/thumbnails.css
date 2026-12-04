@@ -104,8 +104,14 @@ body {
     display: block;
     width: 100%;
     height: auto;
-    /* Clicks go to the card, not links or text inside the slide. */
+    /* Clicks go to the card, not text inside the slide (links excepted, below). */
     pointer-events: none;
+}
+
+/* Links in a slide work (see openLink in thumbnails.js). */
+.thumb .frame > svg a[href] {
+    pointer-events: auto;
+    cursor: pointer;
 }
 
 .thumb .number {

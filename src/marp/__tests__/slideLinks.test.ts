@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as path from 'path';
 import {
-    absolutizeLinks, assetTargets, isInside, numberedName, planAssetCopies, relativizeLinks,
+    absolutizeLinks, assetTargets, isInside, numberedName, planAssetCopies, relativizeLinks, resolveSlideLink,
 } from '../slideLinks';
 
 const lines = (...l: string[]) => l.join('\n');
@@ -93,5 +93,41 @@ describe('assets', () => {
         expect(numberedName('/d/figs/a.png', 2)).toBe('/d/figs/a-2.png');
         expect(isInside('/d/figs/a.png', '/d')).toBe(true);
         expect(isInside('/dx/a.png', '/d')).toBe(false);
+    });
+});
+
+describe('resolveSlideLink', () => {
+    const dir = abs('/decks/talk');
+
+    it('keeps web and mail links', () => {
+        expect(resolveSlideLink('https://example.com/a?b=1#c', dir)).toEqual({ kind: 'external', uri: 'https://example.com/a?b=1#c' });
+        expect(resolveSlideLink('HTTP://example.com', dir)).toEqual({ kind: 'external', uri: 'HTTP://example.com' });
+        expect(resolveSlideLink('mailto:a@b.org', undefined)).toEqual({ kind: 'external', uri: 'mailto:a@b.org' });
+    });
+
+    it('resolves relative links against the deck folder, without query or fragment', () => {
+        expect(resolveSlideLink('notes.md', dir)).toEqual({ kind: 'file', path: abs('/decks/talk/notes.md') });
+        expect(resolveSlideLink('../data/my%20file.csv#L3', dir)).toEqual({ kind: 'file', path: abs('/decks/data/my file.csv') });
+        expect(resolveSlideLink('report.pdf?x=1', dir)).toEqual({ kind: 'file', path: abs('/decks/talk/report.pdf') });
+    });
+
+    it('opens file: URIs as files', () => {
+        expect(resolveSlideLink('file:///tmp/a%20b.org', dir)).toEqual({ kind: 'file', path: abs('/tmp/a b.org') });
+    });
+
+    it('opens vscode://file links as files, with an optional line and column', () => {
+        expect(resolveSlideLink('vscode://file/Users/me/a%20b/plan.org', dir)).toEqual({ kind: 'file', path: abs('/Users/me/a b/plan.org') });
+        expect(resolveSlideLink('vscode://file/Users/me/x.docx', undefined)).toEqual({ kind: 'file', path: abs('/Users/me/x.docx') });
+        expect(resolveSlideLink('vscode-insiders://file/tmp/a.py:12:5', dir)).toEqual({ kind: 'file', path: abs('/tmp/a.py'), line: 12, column: 5 });
+        expect(resolveSlideLink('vscode://file/tmp/a.py:7', dir)).toEqual({ kind: 'file', path: abs('/tmp/a.py'), line: 7 });
+        expect(resolveSlideLink('vscode://ms-python.python/run', dir)).toBeUndefined();
+    });
+
+    it('ignores other schemes, fragments, and relative links of an unsaved deck', () => {
+        expect(resolveSlideLink('command:workbench.action.quit', dir)).toBeUndefined();
+        expect(resolveSlideLink('javascript:alert(1)', dir)).toBeUndefined();
+        expect(resolveSlideLink('#3', dir)).toBeUndefined();
+        expect(resolveSlideLink('', dir)).toBeUndefined();
+        expect(resolveSlideLink('notes.md', undefined)).toBeUndefined();
     });
 });
