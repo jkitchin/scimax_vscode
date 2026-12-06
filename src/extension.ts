@@ -130,6 +130,7 @@ import { registerCliInstallCommand, checkStaleCliLink } from './cli/installComma
 import { recordActivationFailure, getActivationFailures } from './utils/activationStatus';
 import { registerKeybindingConflictCheck } from './utils/keybindingConflicts';
 import { registerScimaxUriHandler } from './utils/uriHandler';
+import { registerBrowserCapture } from './capture/browserCapture';
 import { registerExcalidrawCommands } from './excalidraw/commands';
 import { registerViewableCommands } from './utils/openViewable';
 import { registerExcalidrawEditor } from './excalidraw/editorProvider';
@@ -574,6 +575,11 @@ async function activateScimax(context: vscode.ExtensionContext) {
         console.error('Scimax: Failed to initialize ReferenceManager:', errorMsg, error?.stack);
         vscode.window.showErrorMessage(`Scimax reference initialization failed: ${errorMsg}`);
     }
+
+    // Capture from the browser (bookmarklets -> vscode:// URIs)
+    activationStep('browserCapture', () => {
+        if (journalManager) registerBrowserCapture(context, journalManager, () => referenceManager);
+    });
 
     // Crucible knowledge bases: panel, search, article graph, bibliographies.
     activationStep('registerCrucible', () => registerCrucible(context, referenceManager));

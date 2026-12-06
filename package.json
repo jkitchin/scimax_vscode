@@ -3460,6 +3460,10 @@
         "title": "Scimax: Paste (Images and Files into Org)"
       },
       {
+        "command": "scimax.capture.copyBookmarklet",
+        "title": "Scimax: Copy Browser Capture Bookmarklet"
+      },
+      {
         "command": "scimax.media.pasteImage",
         "title": "Scimax: Paste Image or File from Clipboard"
       },

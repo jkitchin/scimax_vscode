@@ -1518,18 +1518,18 @@ CLOSED: [2026-01-21 Wed 11:36]
 | [[cmd:scimax.checkLatexTools]] | Check LaTeX Tools Availability  | -                  |
 | [[cmd:scimax.latexCacheStats]] | Show LaTeX Cache Statistics     | -                  |
 
-* ✅ Capture
-CLOSED: [2026-01-17 Sat 12:50]
+* 👀 Capture
 
-| Command ID                            | Description                 | Default Keybinding |
-|---------------------------------------+-----------------------------+--------------------|
-| [[cmd:scimax.capture]]                | Capture                     | C-c c              |
-| [[cmd:scimax.captureByKey]]           | Capture by Key              | -                  |
-| [[cmd:scimax.capture.todo]]           | Quick Capture TODO          | C-c t              |
-| [[cmd:scimax.capture.note]]           | Quick Capture Note          | -                  |
-| [[cmd:scimax.capture.createTemplate]] | Create Capture Template     | -                  |
-| [[cmd:scimax.capture.listTemplates]]  | List Capture Templates      | -                  |
-| [[cmd:scimax.capture.configure]]      | Configure Capture Templates | -                  |
+| Command ID                         | Description                      | Default Keybinding |
+|------------------------------------+----------------------------------+--------------------|
+| [[cmd:scimax.capture]]                 | Capture                          | C-c c              |
+| [[cmd:scimax.captureByKey]]            | Capture by Key                   | -                  |
+| [[cmd:scimax.capture.todo]]            | Quick Capture TODO               | C-c t              |
+| [[cmd:scimax.capture.note]]            | Quick Capture Note               | -                  |
+| [[cmd:scimax.capture.createTemplate]]  | Create Capture Template          | -                  |
+| [[cmd:scimax.capture.listTemplates]]   | List Capture Templates           | -                  |
+| [[cmd:scimax.capture.configure]]       | Configure Capture Templates      | -                  |
+| [[cmd:scimax.capture.copyBookmarklet]] | Copy Browser Capture Bookmarklet | -                  |
 
 * ✅ Templates
 CLOSED: [2026-01-21 Wed 11:36]

@@ -3127,6 +3127,14 @@ export function getStoredLink(): StoredLink | null {
 }
 
 /**
+ * Store a web link (from the browser capture URI) for the next insertLink,
+ * as org-protocol's store-link does. `url` must already be bracket-safe.
+ */
+export function storeExternalLink(url: string, description: string): void {
+    persistStoredLink({ filePath: '', fuzzyLink: url, fullLink: url, description });
+}
+
+/**
  * Clear the stored link
  */
 export function clearStoredLink(): void {
