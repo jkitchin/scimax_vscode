@@ -15,6 +15,7 @@ import {
     sizeText,
     timestampName,
     uniqueName,
+    filePathsInText,
 } from '../mediaCapture';
 
 const f = (name: string, mtimeMs = 1000, size = 10): InboxFile => inboxEntry(name, size, mtimeMs)!;
@@ -173,5 +174,31 @@ describe('display helpers', () => {
         expect(sizeText(500)).toBe('500 B');
         expect(sizeText(840_000)).toBe('820 KB');
         expect(sizeText(3.4 * 1024 * 1024)).toBe('3.4 MB');
+    });
+});
+
+describe('filePathsInText', () => {
+    const files = new Set([
+        '/Users/me/Library/Group Containers/group.com.apple.coreservices.useractivityd/shared-pasteboard/items/2E5B/IMG_0652.jpeg',
+        '/tmp/a b.png',
+        'C:\\Users\\me\\shot.png',
+    ]);
+    const isFile = (p: string) => files.has(p);
+
+    it('recognizes a Universal Clipboard photo path', () => {
+        const p = '/Users/me/Library/Group Containers/group.com.apple.coreservices.useractivityd/shared-pasteboard/items/2E5B/IMG_0652.jpeg';
+        expect(filePathsInText(p + '\n', isFile)).toEqual([p]);
+    });
+
+    it('accepts file:// URLs, Windows paths and several lines', () => {
+        expect(filePathsInText('file:///tmp/a%20b.png\r\nC:\\Users\\me\\shot.png', isFile)).toEqual(['/tmp/a b.png', 'C:\\Users\\me\\shot.png']);
+    });
+
+    it('rejects ordinary text, relative paths and missing files', () => {
+        expect(filePathsInText('see /tmp/a b.png', isFile)).toBeUndefined();
+        expect(filePathsInText('IMG_0652.jpeg', isFile)).toBeUndefined();
+        expect(filePathsInText('/tmp/missing.png', isFile)).toBeUndefined();
+        expect(filePathsInText('/tmp/a b.png\nnot a path', isFile)).toBeUndefined();
+        expect(filePathsInText('   ', isFile)).toBeUndefined();
     });
 });

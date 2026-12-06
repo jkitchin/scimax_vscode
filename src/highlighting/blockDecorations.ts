@@ -13,6 +13,30 @@ let exampleBlockDecoration: vscode.TextEditorDecorationType;
 let quoteBlockDecoration: vscode.TextEditorDecorationType;
 let resultsDecoration: vscode.TextEditorDecorationType;
 let tableDecoration: vscode.TextEditorDecorationType;
+let tableStripeDecoration: vscode.TextEditorDecorationType;
+let tableCurrentRowDecoration: vscode.TextEditorDecorationType;
+
+/** Lines of each document that are table rows, from its last decoration pass. */
+const tableLinesByDocument = new WeakMap<vscode.TextDocument, Set<number>>();
+
+/** A table rule line: |---+---| */
+const TABLE_RULE = /^\s*\|-/;
+
+/**
+ * Which rows of one table get the stripe: every other data row, counting
+ * again from the first row after each rule, so the header and first body
+ * row are plain. Rules are never striped.
+ */
+export function stripedTableRows(rows: readonly string[]): boolean[] {
+    let dataRow = 0;
+    return rows.map(row => {
+        if (TABLE_RULE.test(row)) {
+            dataRow = 0;
+            return false;
+        }
+        return dataRow++ % 2 === 1;
+    });
+}
 
 // Whole-line decoration per heading level (index 0 = level 1, ... index 5 = level 6+)
 const headingDecorations: vscode.TextEditorDecorationType[] = [];
@@ -58,6 +82,8 @@ function createDecorationTypes(): void {
     quoteBlockDecoration?.dispose();
     resultsDecoration?.dispose();
     tableDecoration?.dispose();
+    tableStripeDecoration?.dispose();
+    tableCurrentRowDecoration?.dispose();
 
     for (const decoration of headingDecorations) {
         decoration.dispose();
@@ -129,6 +155,18 @@ function createDecorationTypes(): void {
         isWholeLine: true,
     });
 
+    // Alternate table rows and the row under the cursor. Both are drawn over
+    // the table background (and the editor's current-line highlight), so
+    // their translucent colors darken what is beneath.
+    tableStripeDecoration = vscode.window.createTextEditorDecorationType({
+        backgroundColor: new vscode.ThemeColor('scimax.tableStripeBackground'),
+        isWholeLine: true,
+    });
+    tableCurrentRowDecoration = vscode.window.createTextEditorDecorationType({
+        backgroundColor: new vscode.ThemeColor('scimax.tableCurrentRowBackground'),
+        isWholeLine: true,
+    });
+
     // Heading whole-line backgrounds, one per level (1..6)
     for (let level = 1; level <= 6; level++) {
         headingDecorations.push(vscode.window.createTextEditorDecorationType({
@@ -142,6 +180,30 @@ function headingBarsEnabled(): boolean {
     return vscode.workspace
         .getConfiguration('scimax.highlighting')
         .get<boolean>('headingBackgroundBars', true);
+}
+
+function highlightingSetting(key: string): boolean {
+    return vscode.workspace.getConfiguration('scimax.highlighting').get<boolean>(key, true);
+}
+
+/** Darken the table row(s) under the cursor(s). */
+function updateTableCurrentRow(editor: vscode.TextEditor): void {
+    if (!tableCurrentRowDecoration) {
+        return;
+    }
+    const tableLines = tableLinesByDocument.get(editor.document);
+    const ranges: vscode.Range[] = [];
+    if (tableLines && editor.document.languageId === 'org' && highlightingSetting('tableCurrentRow')) {
+        const seen = new Set<number>();
+        for (const selection of editor.selections) {
+            const line = selection.active.line;
+            if (tableLines.has(line) && !seen.has(line)) {
+                seen.add(line);
+                ranges.push(new vscode.Range(line, 0, line, 0));
+            }
+        }
+    }
+    editor.setDecorations(tableCurrentRowDecoration, ranges);
 }
 
 /**
@@ -181,6 +243,27 @@ function updateDecorations(editor: vscode.TextEditor): void {
     const quoteBlocks: vscode.DecorationOptions[] = [];
     const resultsBlocks: vscode.DecorationOptions[] = [];
     const tableRows: vscode.DecorationOptions[] = [];
+    const tableStripes: vscode.DecorationOptions[] = [];
+    const tableLines = new Set<number>();
+    const stripesEnabled = highlightingSetting('tableStripes');
+
+    /** Record the table starting at line i (stripes, row set); returns the line after it. */
+    const scanTable = (start: number, decorate: (row: number) => void): number => {
+        let end = start;
+        while (end < lines.length && /^\s*\|/.test(lines[end])) {
+            decorate(end);
+            tableLines.add(end);
+            end++;
+        }
+        if (stripesEnabled) {
+            stripedTableRows(lines.slice(start, end)).forEach((striped, k) => {
+                if (striped) {
+                    tableStripes.push({ range: new vscode.Range(start + k, 0, start + k, lines[start + k].length) });
+                }
+            });
+        }
+        return end;
+    };
 
     // Per-level heading lines (index 0 = level 1, ... index 5 = level 6+)
     const headingLines: vscode.DecorationOptions[][] = [[], [], [], [], [], []];
@@ -337,12 +420,9 @@ function updateDecorations(editor: vscode.TextEditor): void {
                     }
                 } else if (resultLine.match(/^\s*\|/)) {
                     // Table result
-                    while (i < lines.length && lines[i].match(/^\s*\|/)) {
-                        resultsBlocks.push({
-                            range: new vscode.Range(i, 0, i, lines[i].length),
-                        });
-                        i++;
-                    }
+                    i = scanTable(i, row => resultsBlocks.push({
+                        range: new vscode.Range(row, 0, row, lines[row].length),
+                    }));
                 } else if (resultLine.trim() === '') {
                     // Blank line ends simple results
                     break;
@@ -356,12 +436,9 @@ function updateDecorations(editor: vscode.TextEditor): void {
 
         // Tables (not inside results blocks)
         if (line.match(/^\s*\|/)) {
-            while (i < lines.length && lines[i].match(/^\s*\|/)) {
-                tableRows.push({
-                    range: new vscode.Range(i, 0, i, lines[i].length),
-                });
-                i++;
-            }
+            i = scanTable(i, row => tableRows.push({
+                range: new vscode.Range(row, 0, row, lines[row].length),
+            }));
             continue;
         }
 
@@ -392,6 +469,9 @@ function updateDecorations(editor: vscode.TextEditor): void {
     editor.setDecorations(quoteBlockDecoration, quoteBlocks);
     editor.setDecorations(resultsDecoration, resultsBlocks);
     editor.setDecorations(tableDecoration, tableRows);
+    editor.setDecorations(tableStripeDecoration, tableStripes);
+    tableLinesByDocument.set(editor.document, tableLines);
+    updateTableCurrentRow(editor);
 
     // Apply per-level heading background bars (clears them when disabled, since headingLines is empty)
     for (let level = 0; level < headingDecorations.length; level++) {
@@ -431,6 +511,13 @@ export function registerBlockDecorations(context: vscode.ExtensionContext): void
         })
     );
 
+    // Follow the cursor between table rows
+    context.subscriptions.push(
+        vscode.window.onDidChangeTextEditorSelection(event => {
+            updateTableCurrentRow(event.textEditor);
+        })
+    );
+
     // Update when document changes
     context.subscriptions.push(
         vscode.workspace.onDidChangeTextDocument(event => {
@@ -463,6 +550,8 @@ export function registerBlockDecorations(context: vscode.ExtensionContext): void
             quoteBlockDecoration?.dispose();
             resultsDecoration?.dispose();
             tableDecoration?.dispose();
+            tableStripeDecoration?.dispose();
+            tableCurrentRowDecoration?.dispose();
 
             for (const decoration of headingDecorations) {
                 decoration.dispose();

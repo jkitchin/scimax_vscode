@@ -30,6 +30,7 @@ import {
     MediaKind,
     ageText,
     extOf,
+    filePathsInText,
     groupInbox,
     inboxEntry,
     insertText,
@@ -284,7 +285,11 @@ async function readClipboard(): Promise<ClipboardContent> {
     const out = path.join(tmpDir, `clipboard-${randomBytes(6).toString('hex')}`);
     const parse = (stdout: string): ClipboardContent => {
         const lines = stdout.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-        if (lines[0] === 'FILES') return lines.length > 1 ? { kind: 'files', paths: lines.slice(1) } : undefined;
+        if (lines[0] === 'FILES') {
+            // Nothing was written to the temp folder.
+            fs.promises.rm(tmpDir, { recursive: true, force: true }).catch(() => undefined);
+            return lines.length > 1 ? { kind: 'files', paths: lines.slice(1) } : undefined;
+        }
         const m = lines[0]?.match(/^IMAGE (\w+)$/);
         return m && exists(`${out}.${m[1]}`) ? { kind: 'image', path: `${out}.${m[1]}` } : undefined;
     };
@@ -326,9 +331,13 @@ async function textForFile(file: string, doc: vscode.TextDocument, options: { mo
  * Paste an image or copied files from the clipboard. Returns false when the
  * clipboard holds neither.
  */
-async function pasteMedia(editor: vscode.TextEditor): Promise<boolean> {
+async function pasteMedia(editor: vscode.TextEditor, options: { filesOnly?: boolean } = {}): Promise<boolean> {
     const content = await readClipboard();
     if (!content) return false;
+    if (options.filesOnly && content.kind !== 'files') {
+        await fs.promises.rm(path.dirname(content.path), { recursive: true, force: true }).catch(() => undefined);
+        return false;
+    }
     const doc = editor.document;
     const now = new Date();
     const blocks: string[] = [];
@@ -346,12 +355,31 @@ async function pasteMedia(editor: vscode.TextEditor): Promise<boolean> {
     return true;
 }
 
-/** Ctrl/Cmd+V in org: the normal paste for text, else an image or files. */
+/**
+ * Ctrl/Cmd+V in org: the normal paste for text, else an image or files.
+ * Text that is only paths of existing files may be how copied files show as
+ * text (an iPhone photo by Universal Clipboard reads as its path in a
+ * shared-pasteboard folder), so then the clipboard is asked for files; a
+ * path copied as plain text ("Copy Path") still pastes as text.
+ */
 async function smartPaste(): Promise<void> {
     const editor = vscode.window.activeTextEditor;
     const text = await vscode.env.clipboard.readText();
-    if (text || !editor || !isNoteDoc(editor.document) || editor.document.isUntitled) {
+    if (!editor || !isNoteDoc(editor.document) || editor.document.isUntitled) {
         await vscode.commands.executeCommand('editor.action.clipboardPasteAction');
+        return;
+    }
+    if (text) {
+        const isFile = (p: string) => {
+            try {
+                return fs.statSync(p).isFile();
+            } catch {
+                return false;
+            }
+        };
+        if (!filePathsInText(text, isFile) || !(await pasteMedia(editor, { filesOnly: true }))) {
+            await vscode.commands.executeCommand('editor.action.clipboardPasteAction');
+        }
         return;
     }
     if (!(await pasteMedia(editor))) {
