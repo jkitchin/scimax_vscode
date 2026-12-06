@@ -176,6 +176,38 @@ Example with separators:
 | Total    | 25.00 |
 #+END_SRC
 
+* ⚠️ Table Appearance
+
+Org tables have a tinted background (theme color =scimax.tableBackground=).
+On top of it:
+
+- Row stripes :: every other data row is shaded slightly darker. The count
+  restarts after each separator line, so the header row and the first body
+  row are plain and the second body row is the first striped one. Tables in
+  =#+RESULTS:= are striped too. Turn it off with
+  =scimax.highlighting.tableStripes=; the color is
+  =scimax.tableStripeBackground=.
+- Current row :: the table row under the cursor is shaded a little darker
+  than the current line elsewhere, so it stands out from both the stripes and
+  the editor's line highlight. Turn it off with
+  =scimax.highlighting.tableCurrentRow=; the color is
+  =scimax.tableCurrentRowBackground=.
+
+Both colors are translucent and drawn over the table background, so
+=#00000033= (black at 20%) darkens whatever is underneath. To make the
+stripes stronger and the current row more visible:
+
+#+begin_src json
+{
+  "workbench.colorCustomizations": {
+    "scimax.tableStripeBackground": "#00000044",
+    "scimax.tableCurrentRowBackground": "#00000077"
+  }
+}
+#+end_src
+
+See [[file:26-configuration.org::*Highlighting Settings][Highlighting Settings]].
+
 * ✅ Table Alignment
 CLOSED: [2026-01-15 Thu 15:15]
 
@@ -724,6 +756,7 @@ CLOSED: [2026-01-15 Thu 15:31]
 
 - [[file:07-source-blocks.org][Source Code Blocks]] - Process tables with code
 - [[file:10-export.org][Export]] - Table appearance in exports
+- [[file:26-configuration.org::*Highlighting Settings][Highlighting Settings]] - Table stripes and current-row shading
 
 * Navigation
 

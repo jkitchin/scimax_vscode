@@ -35,12 +35,19 @@ What puts an image on the clipboard:
 - *Copy Image* in a browser,
 - a photo copied on an iPhone, with Universal Clipboard (macOS only: same
   Apple ID on both, Bluetooth and Wi-Fi on). Copy the photo in Photos on
-  the phone, then paste on the Mac within a minute or two.
+  the phone, then paste on the Mac within a minute or two. The photo arrives
+  as a file whose path is also on the clipboard as text; scimax copies the
+  file into =media/= rather than pasting the path.
 
 On Windows and Linux, files copied in Explorer or the file manager paste the
 same way. On macOS, Finder puts the file's /name/ on the clipboard as text,
 so Cmd+V pastes the name; use [[cmd:scimax.media.pasteImage]] (Paste Image or
 File) or drag the file instead.
+
+Clipboard text that is only full paths of existing files is checked against
+the clipboard's files: if the files are really there (copied files, the
+iPhone photo above), they are copied in and linked; a path copied as plain
+text, such as with VS Code's Copy Path, still pastes as text.
 
 Turn the Ctrl/Cmd+V behaviour off with ~scimax.media.smartPaste~;
 [[cmd:scimax.media.pasteImage]] still works, in org and Markdown. With the Vim

@@ -1645,15 +1645,17 @@ Configure the Hydra menu system for quick command access.
 }
 #+end_src
 
-* Highlighting Settings
+* 👀 Highlighting Settings
 
-Configure the visual decoration of org headings and source blocks.
+Configure the visual decoration of org headings, tables and source blocks.
 
 ** Settings Overview
 
 | Setting                                   | Type    | Default | Description                                                           |
 |-------------------------------------------+---------+---------+-----------------------------------------------------------------------|
 | scimax.highlighting.headingBackgroundBars | boolean | true    | Tinted whole-line background behind each org heading                  |
+| scimax.highlighting.tableStripes          | boolean | true    | Every other org table data row slightly darker                        |
+| scimax.highlighting.tableCurrentRow       | boolean | true    | Org table row under the cursor a little darker                        |
 | scimax.highlighting.keywordColors         | boolean | true    | Scimax's colours for TODO keywords, citations, links, refs and labels |
 
 ** Detailed Configuration
@@ -1687,6 +1689,41 @@ match your theme:
 The matching foreground colors for each heading level are exposed as the
 =orgHeading1= ... =orgHeading6= semantic token types and can be themed via
 =editor.semanticTokenColorCustomizations=.
+
+*** ⚠️ scimax.highlighting.tableStripes
+
+- *Type*: boolean
+- *Default*: =true=
+- *Description*: Shade every other data row of an org table slightly
+  darker. The count restarts after each =|---|= separator, so the header row
+  is plain.
+
+The color is the theme color =scimax.tableStripeBackground=, drawn over
+=scimax.tableBackground=. It is translucent black by default, so it darkens
+the row.
+
+*** ⚠️ scimax.highlighting.tableCurrentRow
+
+- *Type*: boolean
+- *Default*: =true=
+- *Description*: Shade the org table row under the cursor a little darker
+  than the current line elsewhere.
+
+The color is the theme color =scimax.tableCurrentRowBackground=, drawn over
+the table, stripe and current-line colors.
+
+#+begin_src json
+{
+  "scimax.highlighting.tableStripes": true,
+  "scimax.highlighting.tableCurrentRow": true,
+  "workbench.colorCustomizations": {
+    "scimax.tableStripeBackground": "#00000033",
+    "scimax.tableCurrentRowBackground": "#00000059"
+  }
+}
+#+end_src
+
+See [[file:04-tables.org::*Table Appearance][Tables: Table Appearance]].
 
 *** scimax.highlighting.keywordColors
 

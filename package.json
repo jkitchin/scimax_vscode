@@ -269,6 +269,24 @@
         }
       },
       {
+        "id": "scimax.tableStripeBackground",
+        "description": "Drawn over every other data row of an org table (on top of scimax.tableBackground); a translucent dark color darkens the row slightly",
+        "defaults": {
+          "dark": "#00000033",
+          "light": "#0000000d",
+          "highContrast": "#00000000"
+        }
+      },
+      {
+        "id": "scimax.tableCurrentRowBackground",
+        "description": "Drawn over the org table row under the cursor (on top of the table, stripe and current-line colors); a translucent dark color makes the row a little darker than the current line elsewhere",
+        "defaults": {
+          "dark": "#00000059",
+          "light": "#0000001a",
+          "highContrast": "#FFFFFF26"
+        }
+      },
+      {
         "id": "scimax.exampleBlockBackground",
         "description": "Background color for example blocks",
         "defaults": {
@@ -7867,6 +7885,16 @@
           "type": "boolean",
           "default": true,
           "description": "Show a tinted whole-line background behind each org heading, fading at deeper levels. Per-level colors are configured via the scimax.heading1Background ... scimax.heading6Background theme colors."
+        },
+        "scimax.highlighting.tableStripes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Shade every other data row of an org table slightly darker. The count restarts after each |---| rule, so the header row is plain. The color is the scimax.tableStripeBackground theme color."
+        },
+        "scimax.highlighting.tableCurrentRow": {
+          "type": "boolean",
+          "default": true,
+          "description": "Shade the org table row under the cursor a little darker than the current line elsewhere. The color is the scimax.tableCurrentRowBackground theme color."
         },
         "scimax.highlighting.keywordColors": {
           "type": "boolean",

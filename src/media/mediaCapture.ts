@@ -224,6 +224,34 @@ export function uniqueName(name: string, taken: (candidate: string) => boolean):
     return name;
 }
 
+/**
+ * The files named by clipboard text that is nothing but absolute paths or
+ * `file://` URLs, one per line, each of an existing file; otherwise
+ * undefined. macOS also gives a copied file, such as an iPhone photo
+ * arriving by Universal Clipboard, to text readers as its path, so text like
+ * this may stand for files on the clipboard.
+ */
+export function filePathsInText(text: string, isFile: (p: string) => boolean): string[] | undefined {
+    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (lines.length === 0 || lines.length > 100) return undefined;
+    const paths: string[] = [];
+    for (const line of lines) {
+        let p = line;
+        if (/^file:\/\//i.test(p)) {
+            try {
+                p = decodeURIComponent(p.replace(/^file:\/\/(localhost)?/i, ''));
+            } catch {
+                return undefined;
+            }
+            if (/^\/[a-zA-Z]:[\\/]/.test(p)) p = p.slice(1);
+        }
+        const absolute = p.startsWith('/') || /^[a-zA-Z]:[\\/]/.test(p) || p.startsWith('\\\\');
+        if (!absolute || !isFile(p)) return undefined;
+        paths.push(p);
+    }
+    return paths;
+}
+
 /** A path relative to the document, with forward slashes and a leading `./`. */
 export function linkPath(relative: string): string {
     const p = relative.split(/[\\/]+/).join('/');
