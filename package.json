@@ -3456,6 +3456,26 @@
         "title": "Scimax: Insert Hashtag"
       },
       {
+        "command": "scimax.media.smartPaste",
+        "title": "Scimax: Paste (Images and Files into Org)"
+      },
+      {
+        "command": "scimax.media.pasteImage",
+        "title": "Scimax: Paste Image or File from Clipboard"
+      },
+      {
+        "command": "scimax.media.insertFromInbox",
+        "title": "Scimax: Insert from Phone Inbox"
+      },
+      {
+        "command": "scimax.media.insertLatestFromInbox",
+        "title": "Scimax: Insert Latest from Phone Inbox"
+      },
+      {
+        "command": "scimax.media.openInbox",
+        "title": "Scimax: Open Phone Inbox Folder"
+      },
+      {
         "command": "scimax.item.new",
         "title": "Scimax: New Item ID (Sample, Reagent, Instrument...)"
       },
@@ -6083,6 +6103,12 @@
         "when": "editorTextFocus && editorLangId =~ /^(org|markdown|quarto)$/ && scimax.afterHashtagPrefix && !scimax.inTable && !editorHasSelection && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !terminalFocus"
       },
       {
+        "command": "scimax.media.smartPaste",
+        "key": "ctrl+v",
+        "mac": "cmd+v",
+        "when": "editorTextFocus && editorLangId == org && !editorReadonly && !vim.active && config.scimax.media.smartPaste"
+      },
+      {
         "command": "scimax.hashtag.insert",
         "key": "ctrl+c shift+3",
         "mac": "ctrl+c shift+3",
@@ -7895,6 +7921,37 @@
           "type": "boolean",
           "default": true,
           "description": "Show total clocked time as inline decorations on headlines"
+        },
+        "scimax.media.smartPaste": {
+          "type": "boolean",
+          "default": true,
+          "description": "In org files, Ctrl/Cmd+V with an image on the clipboard (or, on Windows and Linux, copied files) saves it in the media folder and inserts a link. Text pastes as usual."
+        },
+        "scimax.media.folder": {
+          "type": "string",
+          "default": "media",
+          "description": "Folder, relative to the note, where pasted, dropped and phone-inbox files are put."
+        },
+        "scimax.media.imageWidth": {
+          "type": "integer",
+          "default": 600,
+          "minimum": 0,
+          "description": "Display width (#+attr_org: :width) for images inserted into org files; 0 for none."
+        },
+        "scimax.media.inboxFolder": {
+          "type": "string",
+          "default": "",
+          "description": "The synced folder a phone Shortcut saves captures to. Empty: iCloud Drive/Scimax Inbox (~/Library/Mobile Documents/com~apple~CloudDocs/Scimax Inbox on macOS, ~/iCloudDrive/Scimax Inbox on Windows). A Dropbox, OneDrive or other synced folder works too."
+        },
+        "scimax.media.moveFromInbox": {
+          "type": "boolean",
+          "default": true,
+          "description": "Move captures out of the phone inbox when they are inserted (false: copy them and leave the inbox as it is)."
+        },
+        "scimax.media.inboxStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show how many captures are waiting in the phone inbox in the status bar (click to insert them)."
         },
         "scimax.item.kinds": {
           "type": "array",
