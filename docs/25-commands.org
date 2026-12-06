@@ -820,16 +820,22 @@ CLOSED: [2026-11-09 Mon 08:15]
 
 See [[file:49-lab-items.org][Lab Items]].
 
-| Command ID                  | Description                                    | Default Keybinding  |
-|-----------------------------+------------------------------------------------+---------------------|
-| [[cmd:scimax.item.new]]         | New Item ID (on a heading: make it the record) | -                   |
-| [[cmd:scimax.item.assign]]      | Assign Item ID to Heading                      | -                   |
-| [[cmd:scimax.item.insertLink]]  | Insert Item Link                               | -                   |
-| [[cmd:scimax.item.goto]]        | Go to Item                                     | C-c C-o, Ctrl+click |
-| [[cmd:scimax.item.copyId]]      | Copy Item ID                                   | -                   |
-| [[cmd:scimax.item.copyLink]]    | Copy Item Link                                 | -                   |
-| [[cmd:scimax.item.copyQrText]]  | Copy Item QR Text                              | -                   |
-| [[cmd:scimax.item.printLabels]] | Print Item Labels                              | -                   |
+| Command ID                   | Description                                    | Default Keybinding  |
+|------------------------------+------------------------------------------------+---------------------|
+| [[cmd:scimax.item.new]]          | New Item ID (on a heading: make it the record) | -                   |
+| [[cmd:scimax.item.newBatch]]     | New Batch of Item Records                      | -                   |
+| [[cmd:scimax.item.assign]]       | Assign Item ID to Heading                      | -                   |
+| [[cmd:scimax.item.reassign]]     | Give Item Record a New ID (duplicate fix)      | -                   |
+| [[cmd:scimax.item.createRecord]] | Create Record for Item ID                      | -                   |
+| [[cmd:scimax.item.insertLink]]   | Insert Item Link                               | -                   |
+| [[cmd:scimax.item.goto]]         | Go to Item                                     | C-c C-o, Ctrl+click |
+| [[cmd:scimax.item.whereUsed]]    | Where Is Item Used                             | -                   |
+| [[cmd:scimax.item.scan]]         | Scan Items (Open Records)                      | -                   |
+| [[cmd:scimax.item.scanInsert]]   | Scan Items (Insert Links)                      | -                   |
+| [[cmd:scimax.item.copyId]]       | Copy Item ID                                   | -                   |
+| [[cmd:scimax.item.copyLink]]     | Copy Item Link                                 | -                   |
+| [[cmd:scimax.item.copyQrText]]   | Copy Item QR Text                              | -                   |
+| [[cmd:scimax.item.printLabels]]  | Print Item Labels                              | -                   |
 
 ** ✅ Semantic Search (AI)
 CLOSED: [2026-01-17 Sat 12:45]

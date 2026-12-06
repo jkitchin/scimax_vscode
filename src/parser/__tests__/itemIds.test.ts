@@ -12,6 +12,13 @@ import {
     exportItemLink,
     findItemLinks,
     findItemRecord,
+    itemRecordsInText,
+    duplicateItemRecords,
+    findItemMentions,
+    extractItemId,
+    itemRecordsOrgText,
+    batchTitle,
+    LABEL_LAYOUTS,
     generateItemId,
     isValidItemId,
     itemIdPropertyValue,
@@ -123,7 +130,9 @@ describe('findItemRecord', () => {
     ].join('\n');
 
     it('finds the heading and its bare title, ignoring case of the ID', () => {
-        expect(findItemRecord(text, 's-7k3qx9')).toEqual({ headingLine: 1, title: 'Wafer 12' });
+        expect(findItemRecord(text, 's-7k3qx9')).toEqual({
+            headingLine: 1, title: 'Wafer 12', properties: { ITEM_ID: 'S-7K3QX9', ITEM_KIND: 'Sample' },
+        });
         expect(findItemRecord(text, 'S-NOPE00')).toBeUndefined();
     });
 });
@@ -181,6 +190,152 @@ describe('labelSheetHtml', () => {
     it('can open the print dialog and clamps silly sizes', () => {
         const html = labelSheetHtml([{ id: 'S-1', qrSvg: svg }], { widthMm: 1, heightMm: 1e6, autoPrint: true });
         expect(html).toContain('window.print()');
-        expect(html).toContain('width: 10mm; height: 200mm');
+        expect(html).toContain('width: 8mm; height: 200mm');
+    });
+});
+
+describe('itemRecordsInText', () => {
+    const text = [
+        '#+TITLE: x',
+        ':ITEM_ID: S-NOHEAD',
+        '* Stock :chem:',
+        ':PROPERTIES:',
+        ':ITEM_ID:   R-AAAA11',
+        ':OWNER: JK',
+        ':END:',
+        ':ITEM_ID: S-NOTINDRAWER',
+        '** Aliquot 1',
+        '  :PROPERTIES:',
+        '  :item_id: R-AAAA12',
+        '  :END:',
+        '** Bad id',
+        ':PROPERTIES:',
+        ':ITEM_ID: not valid!',
+        ':END:',
+        '* Copy of stock',
+        ':PROPERTIES:',
+        ':ITEM_ID: r-aaaa11',
+        ':END:',
+    ].join('\n');
+
+    it('reads records from property drawers only, with their headings', () => {
+        const records = itemRecordsInText(text);
+        expect(records.map(r => [r.id, r.headingLine, r.level, r.title])).toEqual([
+            ['R-AAAA11', 2, 1, 'Stock'],
+            ['R-AAAA12', 8, 2, 'Aliquot 1'],
+            ['r-aaaa11', 16, 1, 'Copy of stock'],
+        ]);
+        expect(records[0].properties.OWNER).toBe('JK');
+        expect(records[0].idLine).toBe(4);
+        expect(text.split('\n')[4].slice(records[0].idStart)).toBe('R-AAAA11');
+    });
+
+    it('finds duplicates ignoring case', () => {
+        expect(duplicateItemRecords(text).map(r => r.headingLine)).toEqual([2, 16]);
+    });
+});
+
+describe('findItemMentions', () => {
+    it('finds links to one ID with the heading they are under', () => {
+        const text = [
+            'Intro uses item:S-1.',
+            '* Run 1',
+            'Used [[item:s-1][wafer]] and [[item:S-12]].',
+            '## Markdown heading',
+            '- item:S-1 again',
+        ].join('\n');
+        expect(findItemMentions(text, 'S-1').map(m => [m.line, m.heading])).toEqual([
+            [0, undefined], [2, 'Run 1'], [4, 'Markdown heading'],
+        ]);
+    });
+});
+
+describe('extractItemId', () => {
+    it('reads bare IDs, links and item: text', () => {
+        expect(extractItemId('  S-7K3QX9\n')).toBe('S-7K3QX9');
+        expect(extractItemId('item:S-7K3QX9')).toBe('S-7K3QX9');
+        expect(extractItemId('see [[item:R-1][x]]')).toBe('R-1');
+        expect(extractItemId('')).toBeUndefined();
+        expect(extractItemId('hello world')).toBeUndefined();
+    });
+
+    it('undoes the QR template', () => {
+        const t = 'https://lab.example.org/items/{id}?src=qr';
+        expect(extractItemId('https://lab.example.org/items/S-7K3QX9?src=qr', t)).toBe('S-7K3QX9');
+        expect(extractItemId('HTTPS://LAB.EXAMPLE.ORG/items/S-7K3QX9', 'https://lab.example.org/items/{id}')).toBe('S-7K3QX9');
+        expect(extractItemId('LAB:S-1;', 'LAB:{id};')).toBe('S-1');
+        expect(extractItemId('https://lab.example.org/x/S%2E1', 'https://lab.example.org/x/{id}')).toBe('S.1');
+    });
+
+    it('falls back to an ID-shaped part of other text', () => {
+        expect(extractItemId('https://other.example/q?item=INST-4M0ZQ2', 'https://lab/{id}')).toBe('INST-4M0ZQ2');
+    });
+});
+
+describe('batches', () => {
+    it('numbers titles with padding', () => {
+        expect(batchTitle('Tube {n}', 3, 24, 'S-1')).toBe('Tube 03');
+        expect(batchTitle('{id} wafer', 1, 5, 'S-1')).toBe('S-1 wafer');
+        expect(batchTitle('Tube', 7, 100, 'S-1')).toBe('Tube 007');
+        expect(batchTitle('', 1, 1, 'S-9')).toBe('S-9');
+    });
+
+    it('writes record headings that read back', () => {
+        const text = itemRecordsOrgText(2, [
+            { id: 'S-AAAA01', title: 'Tube 1', kind: 'Sample' },
+            { id: 'S-AAAA02', title: 'Tube 2' },
+        ]);
+        expect(text).toBe('** Tube 1\n:PROPERTIES:\n:ITEM_ID: S-AAAA01\n:ITEM_KIND: Sample\n:END:\n'
+            + '** Tube 2\n:PROPERTIES:\n:ITEM_ID: S-AAAA02\n:END:\n');
+        expect(itemRecordsInText(text).map(r => [r.id, r.level, r.title])).toEqual([
+            ['S-AAAA01', 2, 'Tube 1'], ['S-AAAA02', 2, 'Tube 2'],
+        ]);
+    });
+});
+
+describe('label layouts', () => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
+    const many = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `S-${String(i).padStart(4, '0')}`, qrSvg: svg }));
+
+    it('sheet presets fit their page', () => {
+        for (const layout of Object.values(LABEL_LAYOUTS)) {
+            if (layout.mode !== 'sheet') continue;
+            const right = layout.marginLeftMm! + (layout.columns! - 1) * layout.pitchXMm! + layout.labelWidthMm!;
+            const bottom = layout.marginTopMm! + (layout.rows! - 1) * layout.pitchYMm! + layout.labelHeightMm!;
+            expect(right, layout.name).toBeLessThanOrEqual(layout.pageWidthMm!);
+            expect(bottom, layout.name).toBeLessThanOrEqual(layout.pageHeightMm!);
+        }
+    });
+
+    it('places labels on the grid, skipping used positions, across pages', () => {
+        const html = labelSheetHtml(many(30), { layout: 'avery-5160', skip: 2 });
+        expect(html.match(/class="page"/g)).toHaveLength(2);
+        expect(html.match(/class="label"/g)).toHaveLength(30);
+        // Third position: column 2, row 0.
+        expect(html).toContain('left:144.46mm;top:12.7mm');
+        expect(html).toContain('@page { size: 215.9mm 279.4mm; margin: 0; }');
+    });
+
+    it('roll puts one label on each label-sized page', () => {
+        const html = labelSheetHtml(many(3), { layout: 'roll', widthMm: 30, heightMm: 15 });
+        expect(html).toContain('@page { size: 30mm 15mm; margin: 0; }');
+        expect(html.match(/class="label roll"/g)).toHaveLength(3);
+    });
+
+    it('stacks narrow labels and drops lines that do not fit', () => {
+        const label = { id: 'S-1', title: 'Wafer', lines: ['JK', '2026-12-06'], qrSvg: svg };
+        const tube = labelSheetHtml([label], { widthMm: 12, heightMm: 12 });
+        expect(tube).toContain('flex-direction: column');
+        expect(tube).not.toContain('Wafer');
+        const wide = labelSheetHtml([label], { widthMm: 60, heightMm: 30 });
+        expect(wide).toContain('flex-direction: row');
+        expect(wide).toContain('<div class="title">Wafer</div><div class="line">JK</div><div class="line">2026-12-06</div>');
+        const short = labelSheetHtml([label], { layout: 'roll', widthMm: 40, heightMm: 8 });
+        expect(short).toContain('JK');
+        expect(short).not.toContain('2026-12-06');
+    });
+
+    it('falls back to flow for an unknown layout', () => {
+        expect(labelSheetHtml(many(1), { layout: 'nope' })).toContain('class="sheet"');
     });
 });

@@ -45,19 +45,42 @@ and =-=), so you can link items whose IDs came from another system.
 
 ** ⚠️ Making IDs
 
-| Command                    | What it does                                                                 |
-|----------------------------+------------------------------------------------------------------------------|
-| [[cmd:scimax.item.new]]        | Ask for a kind and make an ID. On a heading, it becomes the heading's record |
-|                            | (=:ITEM_ID:= and =:ITEM_KIND:=); elsewhere an =[[item:...]]= link goes in.       |
-| [[cmd:scimax.item.assign]]     | Make the heading around the cursor an item record                            |
-| [[cmd:scimax.item.insertLink]] | Pick a known item (searches IDs, titles and kinds) and insert a link to it   |
+| Command                    | What it does                                                                                                                                    |
+|----------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------|
+| [[cmd:scimax.item.new]]        | Ask for a kind and make an ID. On a heading, it becomes the heading's record (=:ITEM_ID:= and =:ITEM_KIND:=); elsewhere an =item:= link goes in |
+| [[cmd:scimax.item.newBatch]]   | Make many records at once (a tray of tubes, a box of wafers)                                                                                    |
+| [[cmd:scimax.item.assign]]     | Make the heading around the cursor an item record                                                                                               |
+| [[cmd:scimax.item.insertLink]] | Pick a known item (searches IDs, titles and kinds) and insert a link to it                                                                      |
 
-Either way the new link is copied to the clipboard, and a notification
-offers to print its label. A heading that already has an =:ITEM_ID:= keeps
-it; the command copies its link instead.
+The new link is copied to the clipboard, and a notification offers to print
+its label. A heading that already has an =:ITEM_ID:= keeps it; the command
+copies its link instead.
 
 Choose *Other prefix…* in the kind list for a one-off prefix. To make it a
 kind, add it to ~scimax.item.kinds~.
+
+*** ⚠️ Many at Once
+
+[[cmd:scimax.item.newBatch]] asks for a kind, how many (up to 500) and a
+title pattern, then writes one record heading per item:
+
+- under the heading the cursor is in, as its last children, or
+- at the cursor as top-level headings when there is no heading.
+
+In the title pattern ={n}= is the number, padded to the batch size (=01= to
+=24=), and ={id}= the ID; the default is =Sample {n}=. When it is done, a
+notification offers to print all the labels on one page.
+
+#+begin_src org
+,* Tray 7: Pt/C catalysts
+,** Sample 01
+:PROPERTIES:
+:ITEM_ID: S-4QZ0JD
+:ITEM_KIND: Sample
+:END:
+,** Sample 02
+...
+#+end_src
 
 ** ⚠️ Hover, Follow and Copy
 
@@ -65,45 +88,125 @@ Hovering over an =item:= link, or the ID on an =:ITEM_ID:= line, shows:
 
 - the QR code,
 - the ID and its kind,
-- the record heading's title and file (click it to go there), or a note
-  that no heading has that =:ITEM_ID:= yet,
+- the record heading's title and file (click it to go there), or *Create
+  record* when no heading has that =:ITEM_ID:=,
+- where the item is used: the first few links to it, each under the heading
+  it is in (click one to go there),
 - links: *ID* (copy the ID), *Link* (copy =[[item:ID]]=), *QR text* (copy
-  what the QR code holds, when that is not just the ID) and *Label* (print a
-  label).
+  what the QR code holds, when that is not just the ID), *Where used* (all
+  links) and *Label* (print a label).
 
 C-c C-o or Ctrl/Cmd+click on a link opens the record ([[cmd:scimax.item.goto]]).
-With no record, it offers a workspace search for the ID.
+With no record, it offers to create one or list where the ID is used.
 
-Records are found in open org files first, then in the database, so
-search for records in files you have not opened needs the database (see
-[[file:18-database-search.org][Database Search]]).
+Records and uses are found in open files first, then through the database,
+so finding them in files you have not opened needs the database (see
+[[file:18-database-search.org][Database Search]]). Without one, *Where used*
+reads the org and Markdown files in the workspace instead.
 
-| Command                    | What it does                                            |
-|----------------------------+---------------------------------------------------------|
-| [[cmd:scimax.item.goto]]       | Open the record of the item at the cursor (or pick one) |
-| [[cmd:scimax.item.copyId]]     | Copy the ID                                             |
-| [[cmd:scimax.item.copyLink]]   | Copy =[[item:ID]]=                                          |
-| [[cmd:scimax.item.copyQrText]] | Copy the text the QR code encodes                       |
+| Command                    | What it does                                                          |
+|----------------------------+-----------------------------------------------------------------------|
+| [[cmd:scimax.item.goto]]       | Open the record of the item at the cursor (or pick, type or scan one) |
+| [[cmd:scimax.item.whereUsed]]  | List the record and every link to the item; pick one to go there      |
+| [[cmd:scimax.item.copyId]]     | Copy the ID                                                           |
+| [[cmd:scimax.item.copyLink]]   | Copy =[[item:ID]]=                                                        |
+| [[cmd:scimax.item.copyQrText]] | Copy the text the QR code encodes                                     |
 
-The copy commands use the item at the cursor, or ask you to pick one.
+These commands use the item at the cursor. Elsewhere they show the known
+items to pick from; you can also type or scan an ID into the picker.
+
+*** ⚠️ Where Used
+
+[[cmd:scimax.item.whereUsed]] is the item's history: the record first, then
+each link to it in org and Markdown files, labelled with the heading the
+link is under (an experiment, a journal day) and showing the line. A
+journal entry for each experiment that links the samples it used gives a
+full chain of custody for free.
+
+** ⚠️ Scanning Labels
+
+A USB or Bluetooth barcode scanner types what the QR code holds and presses
+Enter, like a keyboard. Two commands keep an input open so you can scan one
+label after another:
+
+| Command                    | Each scan                                                                            |
+|----------------------------+--------------------------------------------------------------------------------------|
+| [[cmd:scimax.item.scan]]       | Opens the item's record beside the input (the input stays open)                      |
+| [[cmd:scimax.item.scanInsert]] | Inserts =[[item:ID]]= and a new line at the cursor, e.g. the samples used in today's run |
+
+Press Esc to stop. The input understands everything a label may hold: a
+bare ID, a URL made from ~scimax.item.qrTemplate~ (the ID is taken back out
+of it), or an =item:= link. Text that holds no ID is reported and nothing
+happens. Typing an ID works too, and [[cmd:scimax.item.goto]] accepts a
+scanned label the same way.
+
+** ⚠️ Duplicate and Missing IDs
+
+Two problems are flagged in the editor (Problems panel and squiggles):
+
+| Problem                                                                                   | Severity    | Quick fix (Ctrl+.)               |
+|-------------------------------------------------------------------------------------------+-------------+----------------------------------|
+| Two headings have the same =:ITEM_ID:= (in this file, another open file, or the database) | Warning     | *Give this heading a new ID*     |
+| An =item:= link whose ID no heading has as =:ITEM_ID:=                                    | Information | *Create a record heading for ID* |
+
+Duplicates usually come from copying a record heading to make a similar
+item: the copy keeps the original's ID. The quick fix
+([[cmd:scimax.item.reassign]]) gives the heading you are in a fresh ID with
+the same prefix. Links already written still point at the ID, so the copy
+is the one to renumber.
+
+[[cmd:scimax.item.createRecord]] adds a top-level record heading at the end of
+the current org file, asking for its title. Missing records are only
+flagged when the database is available, since records in files that are
+not open cannot be seen without it. Turn both checks off with
+~scimax.item.diagnostics~.
 
 ** ⚠️ Printing Labels
 
 [[cmd:scimax.item.printLabels]] writes a page of labels and opens it in your
 browser, with the print dialog open (turn that off with
-~scimax.item.label.autoPrint~). Each label has the QR code, the ID and the
-record's title. Which items it prints:
+~scimax.item.label.autoPrint~). Each label has the QR code, the ID, the
+record's title and any extra fields. Which items it prints:
 
 1. the item whose *Label* link you clicked in a hover, or
 2. every ID in the selection, or
 3. the item at the cursor, or
 4. a checklist of every ID in the file.
 
-Labels are ~scimax.item.label.widthMm~ by ~scimax.item.label.heightMm~
-(50 × 25 mm by default). Print at 100% scale. On a sheet of labels they
-flow across the page; on a label printer set the paper size to the label
-size and each label prints on its own label. The dashed outlines on screen
+Print at 100% scale (turn off "fit to page"). The dashed outlines on screen
 do not print.
+
+*** ⚠️ Layouts
+
+~scimax.item.label.layout~ chooses how labels sit on the paper:
+
+| Layout           | Paper              | Labels                                                                              |
+|------------------+--------------------+-------------------------------------------------------------------------------------|
+| =flow= (default) | Any                | ~scimax.item.label.widthMm~ × ~scimax.item.label.heightMm~, running across the page |
+| =roll=           | Label printer roll | One label per page, the page the size of the label                                  |
+| =avery-5160=     | Letter             | 30 per sheet, 1 × 2⅝ in (also 8160, 5960)                                           |
+| =avery-5167=     | Letter             | 80 per sheet, ½ × 1¾ in (also 8167)                                                 |
+| =avery-l7160=    | A4                 | 21 per sheet, 63.5 × 38.1 mm                                                        |
+| =avery-l7651=    | A4                 | 65 per sheet, 38.1 × 21.2 mm                                                        |
+
+For a sheet layout the command asks which position to start at (counting
+across, then down), so a partly used sheet can go through the printer again.
+Do a test print on plain paper and hold it against a sheet first: printers
+differ by a millimetre or so.
+
+For a label printer (Brother, Dymo, Zebra), choose =roll=, set the width
+and height to the label's, and pick the same paper size in the print dialog.
+
+*** ⚠️ Label Content
+
+Labels narrower than about 1.6 times their height (tube tops, cap labels)
+put the QR code above the ID; wider ones put the ID and text beside it.
+Short labels print only the lines that fit, ID first.
+
+~scimax.item.label.fields~ adds lines from the record's properties, under the
+title. For example ~["ITEM_KIND", "OWNER", "DATE"]~ prints the kind, the
+owner and the =DATE= property; =DATE= prints today's date when the record
+has no =DATE= property.
 
 ** ⚠️ What the QR Code Holds
 
@@ -137,8 +240,11 @@ the ID.
 | ~scimax.item.kinds~           | Sample =S=, Reagent =R=, Instrument =INST= | Kinds of item and their ID prefixes             |
 | ~scimax.item.idLength~        | 6                                          | Random characters after the prefix (4 to 32)    |
 | ~scimax.item.qrTemplate~      | ={id}=                                     | What the QR code encodes                        |
-| ~scimax.item.label.widthMm~   | 50                                         | Label width in mm                               |
-| ~scimax.item.label.heightMm~  | 25                                         | Label height in mm                              |
+| ~scimax.item.diagnostics~     | true                                       | Flag duplicate IDs and links with no record     |
+| ~scimax.item.label.layout~    | =flow=                                     | Label layout: =flow=, =roll= or an Avery sheet  |
+| ~scimax.item.label.widthMm~   | 50                                         | Label width in mm (=flow= and =roll=)           |
+| ~scimax.item.label.heightMm~  | 25                                         | Label height in mm (=flow= and =roll=)          |
+| ~scimax.item.label.fields~    | =[]=                                       | Record properties to print under the title      |
 | ~scimax.item.label.autoPrint~ | true                                       | Open the print dialog when the label page opens |
 
 Example, adding cell lines and a lab URL:
