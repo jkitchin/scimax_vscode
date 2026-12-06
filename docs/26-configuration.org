@@ -2447,6 +2447,35 @@ See [[file:44-marp.org::*Writing Slides in Org][Writing Slides in Org]].
 
 See [[file:37-dired.org::*Git Status and Version Control][Dired: Git Status and Version Control]].
 
+* ⚠️ Media and Phone Inbox Settings
+
+| Setting                     | Type    | Default | Description                                                       |
+|-----------------------------+---------+---------+-------------------------------------------------------------------|
+| scimax.media.smartPaste     | boolean | true    | Ctrl/Cmd+V in org pastes images and copied files as links         |
+| scimax.media.folder         | string  | "media" | Folder, relative to the note, for pasted, dropped and inbox files |
+| scimax.media.imageWidth     | integer | 600     | #+attr_org width for inserted images (0 for none)                 |
+| scimax.media.inboxFolder    | string  | ""      | Phone inbox folder (empty: iCloud Drive/Scimax Inbox)             |
+| scimax.media.moveFromInbox  | boolean | true    | Move captures out of the inbox (false: copy)                      |
+| scimax.media.inboxStatusBar | boolean | true    | Show the waiting count in the status bar                          |
+
+See [[file:50-phone-and-media.org][Phone and Media Capture]].
+
+* ⚠️ Lab Item Settings
+
+| Setting                     | Type    | Default                              | Description                                                  |
+|-----------------------------+---------+--------------------------------------+--------------------------------------------------------------|
+| scimax.item.kinds           | array   | Sample S, Reagent R, Instrument INST | Kinds of item and their ID prefixes                          |
+| scimax.item.diagnostics     | boolean | true                                 | Flag duplicate item IDs and links with no record             |
+| scimax.item.idLength        | integer | 6                                    | Random characters after the prefix (4 to 32)                 |
+| scimax.item.qrTemplate      | string  | "{id}"                               | What the QR code encodes; {id} is the ID                     |
+| scimax.item.label.layout    | string  | "flow"                               | flow, roll, avery-5160, avery-5167, avery-l7160, avery-l7651 |
+| scimax.item.label.fields    | array   | []                                   | Record properties printed under the title (DATE: today)      |
+| scimax.item.label.widthMm   | number  | 50                                   | Label width in mm                                            |
+| scimax.item.label.heightMm  | number  | 25                                   | Label height in mm                                           |
+| scimax.item.label.autoPrint | boolean | true                                 | Open the print dialog when the label page opens              |
+
+See [[file:49-lab-items.org][Lab Items]].
+
 * Common Configurations
 
 This section provides complete `settings.json' examples for different use cases.

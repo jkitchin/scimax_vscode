@@ -360,6 +360,13 @@ export class OrgLinkProvider implements vscode.DocumentLinkProvider {
             );
         }
 
+        // Lab item link: item:S-7K3QX9 - its :ITEM_ID: record heading
+        if (target.startsWith('item:')) {
+            return vscode.Uri.parse(
+                `command:scimax.item.goto?${encodeURIComponent(JSON.stringify([target.slice(5)]))}`
+            );
+        }
+
         // ID link: id:uuid - searches for :ID: property across files
         if (target.startsWith('id:')) {
             const id = target.slice(3);

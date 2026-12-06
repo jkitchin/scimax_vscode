@@ -59,6 +59,10 @@ node_modules/**
 !node_modules/zlibjs/**
 # other runtime deps
 !node_modules/@babel/**
+# qrcode (lab item QR codes) and dependencies
+!node_modules/qrcode/**
+!node_modules/pngjs/**
+!node_modules/dijkstrajs/**
 # jszip (project Gantt Excel export) and dependencies
 !node_modules/jszip/**
 !node_modules/lie/**

@@ -3,6 +3,7 @@
  * Converts org AST to semantic HTML5
  */
 
+import { exportItemLink } from './itemIds';
 import type {
     OrgElement,
     OrgObject,
@@ -974,6 +975,13 @@ export class HtmlExportBackend implements ExportBackend {
         // Check if this is a citation link
         if (linkType && CITATION_LINK_TYPES.has(linkType.toLowerCase())) {
             return this.exportCitationLink(link, state as HtmlExportState);
+        }
+
+        // Lab item IDs ([[item:S-7K3QX9]]) export as the ID, not a link
+        if (linkType === 'item') {
+            return link.children
+                ? `<span class="item-id" data-item-id="${escapeString(path, 'html')}">${exportObjects(link.children, this, state)}</span>`
+                : exportItemLink(path, undefined, 'html');
         }
 
         let href = path;

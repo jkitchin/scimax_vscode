@@ -5,6 +5,7 @@
 
 import type { LinkObject } from './orgElementTypes';
 import { escapeHtml, escapeLatex } from '../utils/escapeUtils';
+import { exportItemLink } from './itemIds';
 
 // =============================================================================
 // Link Type Handler Interface
@@ -922,6 +923,29 @@ export const marpHandler: LinkTypeHandler = {
     },
 };
 
+/**
+ * Item links: [[item:S-7K3QX9]] names a sample, reagent, instrument, etc.
+ * whose record is the heading with that :ITEM_ID:. In VS Code the hover
+ * shows a QR code and the link jumps to the record (src/org/itemProvider.ts).
+ */
+export const itemHandler: LinkTypeHandler = {
+    type: 'item',
+    description: 'Lab items (samples, reagents, instruments) by ITEM_ID',
+    pattern: /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/,
+
+    resolve(path: string): LinkResolution {
+        return {
+            displayText: path,
+            tooltip: `Item ${path}`,
+            metadata: { id: path },
+        };
+    },
+
+    export(path: string, description: string | undefined, backend: 'html' | 'latex' | 'text'): string {
+        return exportItemLink(path, description, backend);
+    },
+};
+
 export function registerBuiltinHandlers(): void {
     linkTypeRegistry.register(httpHandler);
     linkTypeRegistry.register(httpsHandler);
@@ -939,6 +963,7 @@ export function registerBuiltinHandlers(): void {
     linkTypeRegistry.register(notebookHandler);
     linkTypeRegistry.register(refHandler);
     linkTypeRegistry.register(marpHandler);
+    linkTypeRegistry.register(itemHandler);
 }
 
 // Auto-register built-in handlers

@@ -3,6 +3,7 @@
  * Converts org AST to LaTeX for PDF generation
  */
 
+import { exportItemLink } from './itemIds';
 import type {
     OrgElement,
     OrgObject,
@@ -1324,6 +1325,11 @@ export class LatexExportBackend implements ExportBackend {
         const description = link.children
             ? exportObjects(link.children, this, state)
             : escapeString(rawLink || path, 'latex');
+
+        // Lab item IDs ([[item:S-7K3QX9]]) export as the ID, not a link
+        if (linkType === 'item') {
+            return link.children ? description : exportItemLink(path, undefined, 'latex');
+        }
 
         // Handle different link types
         switch (linkType) {

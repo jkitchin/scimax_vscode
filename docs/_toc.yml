@@ -74,6 +74,8 @@ parts:
       - file: 39-link-graph
       - file: 43-notes
       - file: 48-crucible
+      - file: 49-lab-items
+      - file: 50-phone-and-media
       - file: 22-hydra-menus
       - file: 20-editmarks
 

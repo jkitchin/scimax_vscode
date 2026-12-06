@@ -3456,6 +3456,82 @@
         "title": "Scimax: Insert Hashtag"
       },
       {
+        "command": "scimax.media.smartPaste",
+        "title": "Scimax: Paste (Images and Files into Org)"
+      },
+      {
+        "command": "scimax.media.pasteImage",
+        "title": "Scimax: Paste Image or File from Clipboard"
+      },
+      {
+        "command": "scimax.media.insertFromInbox",
+        "title": "Scimax: Insert from Phone Inbox"
+      },
+      {
+        "command": "scimax.media.insertLatestFromInbox",
+        "title": "Scimax: Insert Latest from Phone Inbox"
+      },
+      {
+        "command": "scimax.media.openInbox",
+        "title": "Scimax: Open Phone Inbox Folder"
+      },
+      {
+        "command": "scimax.item.new",
+        "title": "Scimax: New Item ID (Sample, Reagent, Instrument...)"
+      },
+      {
+        "command": "scimax.item.newBatch",
+        "title": "Scimax: New Batch of Item Records"
+      },
+      {
+        "command": "scimax.item.assign",
+        "title": "Scimax: Assign Item ID to Heading"
+      },
+      {
+        "command": "scimax.item.reassign",
+        "title": "Scimax: Give Item Record a New ID"
+      },
+      {
+        "command": "scimax.item.createRecord",
+        "title": "Scimax: Create Record for Item ID"
+      },
+      {
+        "command": "scimax.item.whereUsed",
+        "title": "Scimax: Where Is Item Used"
+      },
+      {
+        "command": "scimax.item.scan",
+        "title": "Scimax: Scan Items (Open Records)"
+      },
+      {
+        "command": "scimax.item.scanInsert",
+        "title": "Scimax: Scan Items (Insert Links)"
+      },
+      {
+        "command": "scimax.item.insertLink",
+        "title": "Scimax: Insert Item Link"
+      },
+      {
+        "command": "scimax.item.goto",
+        "title": "Scimax: Go to Item"
+      },
+      {
+        "command": "scimax.item.copyId",
+        "title": "Scimax: Copy Item ID"
+      },
+      {
+        "command": "scimax.item.copyLink",
+        "title": "Scimax: Copy Item Link"
+      },
+      {
+        "command": "scimax.item.copyQrText",
+        "title": "Scimax: Copy Item QR Text"
+      },
+      {
+        "command": "scimax.item.printLabels",
+        "title": "Scimax: Print Item Labels"
+      },
+      {
         "command": "scimax.hashtag.complete",
         "title": "Scimax: Complete Hashtag at Cursor"
       },
@@ -6027,6 +6103,12 @@
         "when": "editorTextFocus && editorLangId =~ /^(org|markdown|quarto)$/ && scimax.afterHashtagPrefix && !scimax.inTable && !editorHasSelection && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !terminalFocus"
       },
       {
+        "command": "scimax.media.smartPaste",
+        "key": "ctrl+v",
+        "mac": "cmd+v",
+        "when": "editorTextFocus && editorLangId == org && !editorReadonly && !vim.active && config.scimax.media.smartPaste"
+      },
+      {
         "command": "scimax.hashtag.insert",
         "key": "ctrl+c shift+3",
         "mac": "ctrl+c shift+3",
@@ -7839,6 +7921,138 @@
           "type": "boolean",
           "default": true,
           "description": "Show total clocked time as inline decorations on headlines"
+        },
+        "scimax.media.smartPaste": {
+          "type": "boolean",
+          "default": true,
+          "description": "In org files, Ctrl/Cmd+V with an image on the clipboard (or, on Windows and Linux, copied files) saves it in the media folder and inserts a link. Text pastes as usual."
+        },
+        "scimax.media.folder": {
+          "type": "string",
+          "default": "media",
+          "description": "Folder, relative to the note, where pasted, dropped and phone-inbox files are put."
+        },
+        "scimax.media.imageWidth": {
+          "type": "integer",
+          "default": 600,
+          "minimum": 0,
+          "description": "Display width (#+attr_org: :width) for images inserted into org files; 0 for none."
+        },
+        "scimax.media.inboxFolder": {
+          "type": "string",
+          "default": "",
+          "description": "The synced folder a phone Shortcut saves captures to. Empty: iCloud Drive/Scimax Inbox (~/Library/Mobile Documents/com~apple~CloudDocs/Scimax Inbox on macOS, ~/iCloudDrive/Scimax Inbox on Windows). A Dropbox, OneDrive or other synced folder works too."
+        },
+        "scimax.media.moveFromInbox": {
+          "type": "boolean",
+          "default": true,
+          "description": "Move captures out of the phone inbox when they are inserted (false: copy them and leave the inbox as it is)."
+        },
+        "scimax.media.inboxStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show how many captures are waiting in the phone inbox in the status bar (click to insert them)."
+        },
+        "scimax.item.kinds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Kind of item, stored in the record heading's :ITEM_KIND: property"
+              },
+              "prefix": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9]*$",
+                "description": "ID prefix for this kind (a letter, then letters or digits)"
+              }
+            },
+            "required": [
+              "name",
+              "prefix"
+            ]
+          },
+          "default": [
+            {
+              "name": "Sample",
+              "prefix": "S"
+            },
+            {
+              "name": "Reagent",
+              "prefix": "R"
+            },
+            {
+              "name": "Instrument",
+              "prefix": "INST"
+            }
+          ],
+          "description": "Kinds of lab item and the prefix of their IDs. Scimax: New Item ID asks for a kind and makes an ID like S-7K3QX9."
+        },
+        "scimax.item.diagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn when two headings have the same :ITEM_ID:, and note item: links whose ID has no record heading (needs the database to see records in files that are not open)."
+        },
+        "scimax.item.idLength": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 4,
+          "maximum": 32,
+          "description": "Random characters after the prefix in a new item ID (Crockford base32: no I, L, O or U)."
+        },
+        "scimax.item.qrTemplate": {
+          "type": "string",
+          "default": "{id}",
+          "description": "What an item's QR code encodes; {id} is replaced by the ID. The default is the bare ID; a URL such as https://lab.example.org/items/{id} makes the code open a page when scanned."
+        },
+        "scimax.item.label.layout": {
+          "type": "string",
+          "enum": [
+            "flow",
+            "roll",
+            "avery-5160",
+            "avery-5167",
+            "avery-l7160",
+            "avery-l7651"
+          ],
+          "enumDescriptions": [
+            "Labels of the width and height set below, running across the page",
+            "One label per page, the page the size of the label (label printers)",
+            "Avery 5160 / 8160: Letter, 30 per sheet, 1 x 2-5/8 in",
+            "Avery 5167 / 8167: Letter, 80 per sheet, 1/2 x 1-3/4 in",
+            "Avery L7160: A4, 21 per sheet, 63.5 x 38.1 mm",
+            "Avery L7651: A4, 65 per sheet, 38.1 x 21.2 mm"
+          ],
+          "default": "flow",
+          "description": "How item labels are laid out on the paper. Sheet layouts ask which label position to start at, so a partly used sheet can be reused."
+        },
+        "scimax.item.label.fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Record properties to print on item labels under the title, one line each (e.g. [\"ITEM_KIND\", \"OWNER\", \"DATE\"]). DATE prints today's date when the record has no DATE property. Short labels show only the lines that fit."
+        },
+        "scimax.item.label.widthMm": {
+          "type": "number",
+          "default": 50,
+          "minimum": 8,
+          "maximum": 200,
+          "description": "Width of a printed item label in millimetres (flow and roll layouts)."
+        },
+        "scimax.item.label.heightMm": {
+          "type": "number",
+          "default": 25,
+          "minimum": 8,
+          "maximum": 200,
+          "description": "Height of a printed item label in millimetres (flow and roll layouts)."
+        },
+        "scimax.item.label.autoPrint": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the print dialog as soon as the label page opens in the browser."
         },
         "scimax.mail.client": {
           "type": "string",
@@ -11356,6 +11570,7 @@
     "@excalidraw/excalidraw": "0.18.1",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^20.19.30",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "18.3.12",
     "@types/react-dom": "18.3.1",
     "@types/vscode": "~1.90.0",
@@ -11386,6 +11601,7 @@
     "js-yaml": "^4.3.2",
     "jszip": "^3.10.1",
     "minimatch": "^11.0.8",
+    "qrcode": "^1.5.4",
     "tesseract.js": "^7.0.0",
     "zeromq": "^6.0.0-beta.19"
   },

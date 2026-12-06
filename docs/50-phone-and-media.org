@@ -1,0 +1,226 @@
+#+TITLE: Phone and Media Capture
+#+STARTUP: showall
+#+TODO: ⚠️ 👀 | ✅
+
+* ⚠️ Phone and Media Capture
+
+Two ways to bring photos, recordings and files into a notebook:
+
+1. *Paste and drop.* Paste an image, or drag a file, into an org file. Scimax
+   saves it in the note's =media/= folder and inserts a link.
+2. *The phone inbox.* An iOS Shortcut saves what you capture on the phone
+   (a photo, a voice memo, a dictated note, a scanned item label) to a
+   synced folder. In VS Code, one command moves it into the notebook.
+
+Both put files in a =media/= folder next to the note, named by the time
+they were captured (=2026-12-06-143012-IMG_4021.jpg=; a name that already
+holds a date, like the Lab Photo Shortcut's, is kept), so the notebook owns
+its files.
+
+** ⚠️ Paste and Drop
+
+*** ⚠️ Pasting
+
+In an org file, Ctrl+V (Cmd+V on macOS) works as before for text. When the
+clipboard holds an image instead, scimax saves it to =media/= and inserts:
+
+#+begin_src org
+,#+attr_org: :width 600
+[[./media/2026-12-06-143012-pasted.jpg]]
+#+end_src
+
+What puts an image on the clipboard:
+
+- a screenshot copied to the clipboard,
+- *Copy Image* in a browser,
+- a photo copied on an iPhone, with Universal Clipboard (macOS only: same
+  Apple ID on both, Bluetooth and Wi-Fi on). Copy the photo in Photos on
+  the phone, then paste on the Mac within a minute or two.
+
+On Windows and Linux, files copied in Explorer or the file manager paste the
+same way. On macOS, Finder puts the file's /name/ on the clipboard as text,
+so Cmd+V pastes the name; use [[cmd:scimax.media.pasteImage]] (Paste Image or
+File) or drag the file instead.
+
+Turn the Ctrl/Cmd+V behaviour off with ~scimax.media.smartPaste~;
+[[cmd:scimax.media.pasteImage]] still works, in org and Markdown. With the Vim
+extension active, Ctrl+V is left to Vim.
+
+*** ⚠️ Dropping
+
+Hold Shift while dragging files into an org file (VS Code asks for Shift so
+an ordinary drag does not change the text). For each file:
+
+- a file outside the workspace (Downloads, the Desktop, AirDrop) is
+  *copied* into =media/= and linked,
+- a file already in the workspace is linked where it is, not copied.
+
+Images show inline, recordings and videos get a labelled link, and other
+files a link with the file name. In Markdown files, VS Code's own paste and
+drop do the same job.
+
+*** ⚠️ Getting Files Off an iPhone
+
+| From the iPhone to    | How                                                                 |
+|-----------------------+---------------------------------------------------------------------|
+| A Mac                 | Universal Clipboard (copy, then paste), or AirDrop then drag        |
+| A Windows or Linux PC | The phone inbox below, or LocalSend (an AirDrop-like app) then drag |
+
+** ⚠️ The Phone Inbox
+
+The phone saves into a folder in iCloud Drive; VS Code reads the same folder
+on the computer:
+
+| Computer                     | Default inbox folder                                          |
+|------------------------------+---------------------------------------------------------------|
+| macOS                        | =~/Library/Mobile Documents/com~apple~CloudDocs/Scimax Inbox= |
+| Windows (iCloud for Windows) | =~/iCloudDrive/Scimax Inbox=                                  |
+| Anything else                | Set ~scimax.media.inboxFolder~                                |
+
+Any synced folder works (Dropbox, OneDrive, Google Drive): set
+~scimax.media.inboxFolder~ to it and point the Shortcuts there. The first
+time you run [[cmd:scimax.media.insertFromInbox]] it offers to create the
+folder.
+
+*** ⚠️ Bringing Captures In
+
+| Command                                | What it does                                                             |
+|----------------------------------------+--------------------------------------------------------------------------|
+| [[cmd:scimax.media.insertFromInbox]]       | List what is waiting (newest first), pick any, insert them at the cursor |
+| [[cmd:scimax.media.insertLatestFromInbox]] | Insert the newest capture without asking                                 |
+| [[cmd:scimax.media.openInbox]]             | Show the inbox folder in Finder or Explorer                              |
+
+A phone icon and count in the status bar (=📱 3=) shows how many captures
+are waiting; click it to pick. Picked captures go in oldest first, so the
+notebook reads in the order things happened. They are *moved* out of the
+inbox (set ~scimax.media.moveFromInbox~ to false to copy instead).
+
+They go in at the cursor of the org or Markdown file you are in. With no
+note open, they go at the end of today's journal entry.
+
+A capture is the files in the inbox that share a name: a photo or recording,
+plus an optional =.json= file (from the Lab Photo Shortcut) and =.txt= file.
+What is inserted:
+
+| Capture                    | Inserted                                                                 |
+|----------------------------+--------------------------------------------------------------------------|
+| Photo                      | =#+CAPTION:= (from the JSON or a one-line =.txt=), the image, item links |
+| Recording or video         | A link labelled with the time, then any transcript in a quote block      |
+| =.txt= on its own          | Its text                                                                 |
+| PDF, CSV, other files      | A link with the file name                                                |
+| Live Photo (photo + video) | The photo, then a link to the video                                      |
+
+For example, a Lab Photo capture becomes:
+
+#+begin_src org
+,#+CAPTION: Wafer after anneal, cracked at the flat
+,#+attr_org: :width 600
+[[./media/lab-2026-12-06-143012.jpg]]
+Items: [[item:S-7K3QX9]]
+#+end_src
+
+The item link means the photo shows up in that item's "where used" list
+(see [[file:49-lab-items.org][Lab Items]]).
+
+Files that iCloud has not downloaded to the Mac yet are listed as /in
+iCloud/; scimax downloads them first. HEIC photos (the iPhone default) are
+converted to JPEG on macOS. On Windows they cannot be converted, so set the
+iPhone to JPEG (Settings, Camera, Formats, *Most Compatible*) or add the
+Convert Image step below.
+
+*** ⚠️ The iOS Shortcuts
+
+Make these in the Shortcuts app on the iPhone. In every *Save File* action,
+turn off /Ask Where to Save/, set the destination to =iCloud Drive/Scimax
+Inbox= (or your synced folder), and leave /Overwrite If File Exists/ off.
+Do a test run and check that the files appear in the inbox on the computer.
+
+**** Send to Scimax (from any app's Share sheet)
+
+For photos, Voice Memos, files, PDFs, web pages and text.
+
+1. New shortcut, named /Send to Scimax/.
+2. In its settings (the ⓘ button), turn on /Show in Share Sheet/.
+3. Add *Save File* with the Shortcut Input.
+
+Then in Photos, Voice Memos, Files and most other apps: Share, then Send to
+Scimax. To also convert photos for Windows, put *Convert Image* (to JPEG)
+before Save File, inside an /If Shortcut Input is an image/ block.
+
+**** Lab Photo (scan a label, take a photo, add a caption)
+
+Put it on the Home Screen or the Action button.
+
+1. *Scan QR or Barcode*.
+2. *Take Photo*.
+3. *Ask for Input* (Text), prompt =Caption= (dictate with the keyboard's
+   microphone).
+4. *Format Date*: Current Date, custom format =yyyy-MM-dd-HHmmss=.
+5. *Convert Image*: Photo to JPEG.
+6. *Set Name*: the converted image to =lab-= followed by the Formatted Date,
+   with the =jpg= extension.
+7. *Save File*: the renamed image.
+8. *Dictionary* with three text keys: =caption= (Provided Input), =items=
+   (the QR/Barcode), and =created= (Current Date, formatted as ISO 8601).
+9. *Set Name*: the dictionary to the same name with the =json= extension.
+10. *Save File*: the renamed dictionary.
+
+The two files share a name, so scimax treats them as one capture. =items=
+may hold several IDs separated by commas or new lines, or what a label's QR
+code holds: a URL made with ~scimax.item.qrTemplate~ is turned back into its
+ID.
+
+**** Lab Note (dictate a note)
+
+1. *Dictate Text*.
+2. *Format Date*: Current Date, =yyyy-MM-dd-HHmmss=.
+3. *Set Name*: the dictated text to =note-= plus the Formatted Date, with the
+   =txt= extension.
+4. *Save File*.
+
+**** Recordings With Transcripts
+
+Share a recording from Voice Memos with Send to Scimax. For its transcript,
+save the text with the same name as the recording (=New Recording 5.txt=
+beside =New Recording 5.m4a=); scimax then puts the transcript under the
+recording's link. A transcript with a different name comes in as a separate
+note.
+
+*** ⚠️ Timing and Troubleshooting
+
+- iCloud usually takes a few seconds to sync, longer on busy networks. If
+  the phone was offline, captures arrive when it reconnects.
+- Nothing in the status bar: check ~scimax.media.inboxFolder~ (or the
+  default above) is the folder the Shortcut saves to, and that
+  ~scimax.media.inboxStatusBar~ is on.
+- On Windows, install iCloud for Windows and turn on iCloud Drive; the
+  folder appears under your user folder.
+
+** ⚠️ Settings
+
+| Setting                       | Default  | Description                                                       |
+|-------------------------------+----------+-------------------------------------------------------------------|
+| ~scimax.media.smartPaste~     | true     | Ctrl/Cmd+V in org pastes images (and copied files) as links       |
+| ~scimax.media.folder~         | =media=  | Folder, relative to the note, for pasted, dropped and inbox files |
+| ~scimax.media.imageWidth~     | 600      | =#+attr_org: :width= for inserted images (0 for none)             |
+| ~scimax.media.inboxFolder~    | (iCloud) | The phone inbox folder                                            |
+| ~scimax.media.moveFromInbox~  | true     | Move captures out of the inbox (false: copy)                      |
+| ~scimax.media.inboxStatusBar~ | true     | Show the waiting count in the status bar                          |
+
+** ⚠️ Commands
+
+| Command                                | Description                         | Keybinding           |
+|----------------------------------------+-------------------------------------+----------------------|
+| [[cmd:scimax.media.smartPaste]]            | Paste, with images and files in org | Ctrl+V / Cmd+V (org) |
+| [[cmd:scimax.media.pasteImage]]            | Paste Image or File from Clipboard  | -                    |
+| [[cmd:scimax.media.insertFromInbox]]       | Insert from Phone Inbox             | status bar           |
+| [[cmd:scimax.media.insertLatestFromInbox]] | Insert Latest from Phone Inbox      | -                    |
+| [[cmd:scimax.media.openInbox]]             | Open Phone Inbox Folder             | -                    |
+
+* Related Topics
+
+- [[file:12-image-overlays.org][Image Overlays]] - inline images and screenshots (F10)
+- [[file:49-lab-items.org][Lab Items]] - item IDs, QR labels and "where used"
+- [[file:14-journal.org][Journal]] - where captures go when no note is open
+- [[file:05-links.org][Links]] - file links
+- [[file:26-configuration.org][Configuration]] - all =scimax.media.*= settings
