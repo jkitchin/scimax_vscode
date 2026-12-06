@@ -1,0 +1,162 @@
+#+TITLE: Lab Items: Sample, Reagent and Instrument IDs
+#+STARTUP: showall
+#+TODO: ⚠️ 👀 | ✅
+
+* ⚠️ Lab Items
+
+Physical things in a lab (samples, reagents, instruments, cell lines, ...)
+get short IDs such as =S-7K3QX9=. Each item has a record: an org heading
+whose =:ITEM_ID:= property holds the ID. Anywhere else, in org or Markdown,
+you refer to it with an =item:= link:
+
+#+begin_src org
+,* Wafer 12, Pt/C 20 wt%
+:PROPERTIES:
+:ITEM_ID:   S-7K3QX9
+:ITEM_KIND: Sample
+:END:
+
+,* 2026-12-06 CV in KOH
+Measured [[item:S-7K3QX9]] in [[item:R-E30Q97][1 M KOH]] on item:INST-MDEMYQ.
+#+end_src
+
+Hover over a link to see its QR code, the record it points to, and links
+that copy the ID or link or print a label. Print labels, stick them on the
+vials, and a scan of the QR code gives back the ID (or a URL, see
+"What the QR Code Holds" below).
+
+** ⚠️ ID Format
+
+An ID is a kind prefix, a hyphen and six random characters: =S-7K3QX9=,
+=R-E30Q97=, =INST-MDEMYQ=.
+
+- The characters are Crockford base32 (=0-9= and =A-Z= without =I=, =L=,
+  =O= and =U=), so an ID copied by hand cannot confuse 1 with I or L, or 0
+  with O.
+- They are random, not a counter, so several people can make IDs offline
+  without clashing (about a billion IDs per prefix). New IDs are also checked
+  against the items scimax already knows.
+- The prefix tells you what a label is at a glance. Kinds and their prefixes
+  come from ~scimax.item.kinds~; the defaults are Sample (=S=), Reagent (=R=)
+  and Instrument (=INST=).
+
+=item:= links also accept IDs made elsewhere (letters, digits, =.=, =_=
+and =-=), so you can link items whose IDs came from another system.
+
+** ⚠️ Making IDs
+
+| Command                    | What it does                                                                 |
+|----------------------------+------------------------------------------------------------------------------|
+| [[cmd:scimax.item.new]]        | Ask for a kind and make an ID. On a heading, it becomes the heading's record |
+|                            | (=:ITEM_ID:= and =:ITEM_KIND:=); elsewhere an =[[item:...]]= link goes in.       |
+| [[cmd:scimax.item.assign]]     | Make the heading around the cursor an item record                            |
+| [[cmd:scimax.item.insertLink]] | Pick a known item (searches IDs, titles and kinds) and insert a link to it   |
+
+Either way the new link is copied to the clipboard, and a notification
+offers to print its label. A heading that already has an =:ITEM_ID:= keeps
+it; the command copies its link instead.
+
+Choose *Other prefix…* in the kind list for a one-off prefix. To make it a
+kind, add it to ~scimax.item.kinds~.
+
+** ⚠️ Hover, Follow and Copy
+
+Hovering over an =item:= link, or the ID on an =:ITEM_ID:= line, shows:
+
+- the QR code,
+- the ID and its kind,
+- the record heading's title and file (click it to go there), or a note
+  that no heading has that =:ITEM_ID:= yet,
+- links: *ID* (copy the ID), *Link* (copy =[[item:ID]]=), *QR text* (copy
+  what the QR code holds, when that is not just the ID) and *Label* (print a
+  label).
+
+C-c C-o or Ctrl/Cmd+click on a link opens the record ([[cmd:scimax.item.goto]]).
+With no record, it offers a workspace search for the ID.
+
+Records are found in open org files first, then in the database, so
+search for records in files you have not opened needs the database (see
+[[file:18-database-search.org][Database Search]]).
+
+| Command                    | What it does                                            |
+|----------------------------+---------------------------------------------------------|
+| [[cmd:scimax.item.goto]]       | Open the record of the item at the cursor (or pick one) |
+| [[cmd:scimax.item.copyId]]     | Copy the ID                                             |
+| [[cmd:scimax.item.copyLink]]   | Copy =[[item:ID]]=                                          |
+| [[cmd:scimax.item.copyQrText]] | Copy the text the QR code encodes                       |
+
+The copy commands use the item at the cursor, or ask you to pick one.
+
+** ⚠️ Printing Labels
+
+[[cmd:scimax.item.printLabels]] writes a page of labels and opens it in your
+browser, with the print dialog open (turn that off with
+~scimax.item.label.autoPrint~). Each label has the QR code, the ID and the
+record's title. Which items it prints:
+
+1. the item whose *Label* link you clicked in a hover, or
+2. every ID in the selection, or
+3. the item at the cursor, or
+4. a checklist of every ID in the file.
+
+Labels are ~scimax.item.label.widthMm~ by ~scimax.item.label.heightMm~
+(50 × 25 mm by default). Print at 100% scale. On a sheet of labels they
+flow across the page; on a label printer set the paper size to the label
+size and each label prints on its own label. The dashed outlines on screen
+do not print.
+
+** ⚠️ What the QR Code Holds
+
+By default the QR code holds the bare ID, so a scanner types =S-7K3QX9=
+into whatever has the focus: a search box, a spreadsheet, or VS Code.
+
+Set ~scimax.item.qrTemplate~ to put the ID into other text. ={id}= is
+replaced by the ID:
+
+| Template                             | Scans as                               |
+|--------------------------------------+----------------------------------------|
+| ={id}= (default)                     | =S-7K3QX9=                             |
+| =https://lab.example.org/items/{id}= | a URL that a phone opens               |
+| =item:{id}=                          | an org link, ready to paste into notes |
+
+In a URL the ID is percent-encoded. Change the template before printing
+labels: it is baked into the printed codes.
+
+** ⚠️ Export
+
+An =item:= link exports as the ID in monospace (=<code>= in HTML,
+=\texttt= in LaTeX), or as its description when it has one. It is not a
+hyperlink, since the record usually is not part of the exported document.
+A bare =item:S-7K3QX9.= at the end of a sentence leaves the period out of
+the ID.
+
+** ⚠️ Settings
+
+| Setting                       | Default                                    | Description                                     |
+|-------------------------------+--------------------------------------------+-------------------------------------------------|
+| ~scimax.item.kinds~           | Sample =S=, Reagent =R=, Instrument =INST= | Kinds of item and their ID prefixes             |
+| ~scimax.item.idLength~        | 6                                          | Random characters after the prefix (4 to 32)    |
+| ~scimax.item.qrTemplate~      | ={id}=                                     | What the QR code encodes                        |
+| ~scimax.item.label.widthMm~   | 50                                         | Label width in mm                               |
+| ~scimax.item.label.heightMm~  | 25                                         | Label height in mm                              |
+| ~scimax.item.label.autoPrint~ | true                                       | Open the print dialog when the label page opens |
+
+Example, adding cell lines and a lab URL:
+
+#+begin_src json
+"scimax.item.kinds": [
+  { "name": "Sample", "prefix": "S" },
+  { "name": "Reagent", "prefix": "R" },
+  { "name": "Instrument", "prefix": "INST" },
+  { "name": "Cell line", "prefix": "CL" }
+],
+"scimax.item.qrTemplate": "https://lab.example.org/items/{id}"
+#+end_src
+
+* Related Topics
+
+- [[file:05-links.org][Links]] - other link types and following links
+- [[file:18-database-search.org][Database Search]] - the index that finds records in unopened files
+- [[file:02-document-structure.org][Document Structure]] - headings and property drawers
+- [[file:25-commands.org][Command Reference]] - all =scimax.item.*= commands
+- [[file:26-configuration.org][Configuration]] - all =scimax.item.*= settings

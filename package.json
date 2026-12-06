@@ -3456,6 +3456,38 @@
         "title": "Scimax: Insert Hashtag"
       },
       {
+        "command": "scimax.item.new",
+        "title": "Scimax: New Item ID (Sample, Reagent, Instrument...)"
+      },
+      {
+        "command": "scimax.item.assign",
+        "title": "Scimax: Assign Item ID to Heading"
+      },
+      {
+        "command": "scimax.item.insertLink",
+        "title": "Scimax: Insert Item Link"
+      },
+      {
+        "command": "scimax.item.goto",
+        "title": "Scimax: Go to Item"
+      },
+      {
+        "command": "scimax.item.copyId",
+        "title": "Scimax: Copy Item ID"
+      },
+      {
+        "command": "scimax.item.copyLink",
+        "title": "Scimax: Copy Item Link"
+      },
+      {
+        "command": "scimax.item.copyQrText",
+        "title": "Scimax: Copy Item QR Text"
+      },
+      {
+        "command": "scimax.item.printLabels",
+        "title": "Scimax: Print Item Labels"
+      },
+      {
         "command": "scimax.hashtag.complete",
         "title": "Scimax: Complete Hashtag at Cursor"
       },
@@ -7840,6 +7872,73 @@
           "default": true,
           "description": "Show total clocked time as inline decorations on headlines"
         },
+        "scimax.item.kinds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Kind of item, stored in the record heading's :ITEM_KIND: property"
+              },
+              "prefix": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9]*$",
+                "description": "ID prefix for this kind (a letter, then letters or digits)"
+              }
+            },
+            "required": [
+              "name",
+              "prefix"
+            ]
+          },
+          "default": [
+            {
+              "name": "Sample",
+              "prefix": "S"
+            },
+            {
+              "name": "Reagent",
+              "prefix": "R"
+            },
+            {
+              "name": "Instrument",
+              "prefix": "INST"
+            }
+          ],
+          "description": "Kinds of lab item and the prefix of their IDs. Scimax: New Item ID asks for a kind and makes an ID like S-7K3QX9."
+        },
+        "scimax.item.idLength": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 4,
+          "maximum": 32,
+          "description": "Random characters after the prefix in a new item ID (Crockford base32: no I, L, O or U)."
+        },
+        "scimax.item.qrTemplate": {
+          "type": "string",
+          "default": "{id}",
+          "description": "What an item's QR code encodes; {id} is replaced by the ID. The default is the bare ID; a URL such as https://lab.example.org/items/{id} makes the code open a page when scanned."
+        },
+        "scimax.item.label.widthMm": {
+          "type": "number",
+          "default": 50,
+          "minimum": 10,
+          "maximum": 200,
+          "description": "Width of a printed item label in millimetres."
+        },
+        "scimax.item.label.heightMm": {
+          "type": "number",
+          "default": 25,
+          "minimum": 10,
+          "maximum": 200,
+          "description": "Height of a printed item label in millimetres."
+        },
+        "scimax.item.label.autoPrint": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the print dialog as soon as the label page opens in the browser."
+        },
         "scimax.mail.client": {
           "type": "string",
           "enum": [
@@ -11356,6 +11455,7 @@
     "@excalidraw/excalidraw": "0.18.1",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^20.19.30",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "18.3.12",
     "@types/react-dom": "18.3.1",
     "@types/vscode": "~1.90.0",
@@ -11386,6 +11486,7 @@
     "js-yaml": "^4.3.2",
     "jszip": "^3.10.1",
     "minimatch": "^11.0.8",
+    "qrcode": "^1.5.4",
     "tesseract.js": "^7.0.0",
     "zeromq": "^6.0.0-beta.19"
   },

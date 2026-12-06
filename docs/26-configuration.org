@@ -2447,6 +2447,19 @@ See [[file:44-marp.org::*Writing Slides in Org][Writing Slides in Org]].
 
 See [[file:37-dired.org::*Git Status and Version Control][Dired: Git Status and Version Control]].
 
+* ⚠️ Lab Item Settings
+
+| Setting                     | Type    | Default                              | Description                                     |
+|-----------------------------+---------+--------------------------------------+-------------------------------------------------|
+| scimax.item.kinds           | array   | Sample S, Reagent R, Instrument INST | Kinds of item and their ID prefixes             |
+| scimax.item.idLength        | integer | 6                                    | Random characters after the prefix (4 to 32)    |
+| scimax.item.qrTemplate      | string  | "{id}"                               | What the QR code encodes; {id} is the ID        |
+| scimax.item.label.widthMm   | number  | 50                                   | Label width in mm                               |
+| scimax.item.label.heightMm  | number  | 25                                   | Label height in mm                              |
+| scimax.item.label.autoPrint | boolean | true                                 | Open the print dialog when the label page opens |
+
+See [[file:49-lab-items.org][Lab Items]].
+
 * Common Configurations
 
 This section provides complete `settings.json' examples for different use cases.

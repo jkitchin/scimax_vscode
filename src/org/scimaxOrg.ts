@@ -4,6 +4,7 @@
  */
 
 import * as vscode from 'vscode';
+import { itemLinkAt } from '../parser/itemIds';
 import { isViewable, openViewable, opensExternally, openExternally } from '../utils/openViewable';
 import { openMailto } from './mail';
 import { pushKill, killRange } from '../killRing/commands';
@@ -3274,6 +3275,12 @@ export function getLinkAtPoint(document: vscode.TextDocument, position: vscode.P
         /https?:\/\/[^\s\]>)]+/g,
     ];
 
+    // Bare lab item links: item:S-7K3QX9 (trailing punctuation dropped)
+    const item = itemLinkAt(line, position.character);
+    if (item && !item.bracket) {
+        return { url: `item:${item.id}`, start: item.start, end: item.end };
+    }
+
     // Bare reference links: ref:label, eqref:label (trailing punctuation dropped)
     for (const ref of findBareRefs(line)) {
         if (position.character >= ref.start && position.character <= ref.end) {
@@ -3461,6 +3468,9 @@ export async function openLinkAtPoint(options: { otherWindow?: boolean } = {}): 
     } else if (url.startsWith('#')) {
         // Internal custom ID link: [[#custom-id]]
         await searchAndJumpToCustomId(document, url.slice(1));
+    } else if (url.startsWith('item:')) {
+        // Lab item link: [[item:S-7K3QX9]] - its :ITEM_ID: record heading
+        await vscode.commands.executeCommand('scimax.item.goto', url.slice(5));
     } else if (url.startsWith('id:')) {
         // ID link: [[id:uuid]] - search for :ID: property
         await searchAndJumpToId(url.slice(3));

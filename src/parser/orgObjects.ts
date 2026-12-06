@@ -81,7 +81,7 @@ const RE_CITATION_LINK = /^(cite[pt]?|citeauthor|citeyear|Citep|Citet|citealp|ci
 // Plain links (type:path format without brackets)
 // Matches registered link types: ref, doi, id, file, http, https, mailto, etc.
 // Path can contain: word chars, &, ;, ,, :, -, ., /, #, ?, =, %, ~
-const PLAIN_LINK_TYPES = ['ref', 'doi', 'id', 'file', 'mailto', 'shell', 'elisp', 'help', 'info', 'roam', 'cmd', 'nb', 'eqref', 'pageref', 'nameref', 'autoref', 'label', 'bibliography', 'bibliographystyle', 'bibstyle'];
+const PLAIN_LINK_TYPES = ['ref', 'doi', 'id', 'file', 'mailto', 'shell', 'elisp', 'help', 'info', 'roam', 'cmd', 'nb', 'item', 'eqref', 'pageref', 'nameref', 'autoref', 'label', 'bibliography', 'bibliographystyle', 'bibstyle'];
 const RE_PLAIN_LINK = new RegExp(`^(${PLAIN_LINK_TYPES.join('|')}):([-\\w&;,:./#?=%~]+)`);
 
 // URL-style plain links (http://, https://)
@@ -975,6 +975,15 @@ function tryParsePlainLink(text: string, pos: number, prevChar: string, baseOffs
 
     const linkType = match[1].toLowerCase();
     let path = match[2];
+    let length = match[0].length;
+
+    // An item ID never ends in punctuation: `see item:S-1.` ends the sentence
+    if (linkType === 'item') {
+        const trimmed = path.replace(/[^A-Za-z0-9]+$/, '');
+        if (!trimmed) return null;
+        length -= path.length - trimmed.length;
+        path = trimmed;
+    }
 
     // For file: links, extract search option if present (file:path::search)
     let searchOption: string | undefined;
@@ -988,13 +997,13 @@ function tryParsePlainLink(text: string, pos: number, prevChar: string, baseOffs
 
     return {
         type: 'link',
-        range: { start: pos + baseOffset, end: pos + match[0].length + baseOffset },
+        range: { start: pos + baseOffset, end: pos + length + baseOffset },
         postBlank: 0,
         properties: {
             linkType,
             path,
             format: 'plain',
-            rawLink: match[0],
+            rawLink: match[0].slice(0, length),
             searchOption,
         },
         children: undefined,

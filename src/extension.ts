@@ -36,6 +36,7 @@ import { registerBuiltinFollowHandlers } from './adapters/linkFollowAdapter';
 import { registerSemanticTokenProvider } from './highlighting/semanticTokenProvider';
 import { registerKeywordColors } from './highlighting/keywordColors';
 import { registerHashtagProvider } from './org/hashtagProvider';
+import { registerItemProvider } from './org/itemProvider';
 import { registerFoldingProvider } from './highlighting/foldingProvider';
 import { registerBlockDecorations } from './highlighting/blockDecorations';
 import { registerCommandMarkupDecorations } from './highlighting/commandMarkupDecoration';
@@ -679,6 +680,7 @@ async function activateScimax(context: vscode.ExtensionContext) {
     activationStep('registerSemanticTokenProvider', () => registerSemanticTokenProvider(context));
     activationStep('registerKeywordColors', () => registerKeywordColors(context));
     activationStep('registerHashtagProvider', () => registerHashtagProvider(context));
+    activationStep('registerItemProvider', () => registerItemProvider(context));
 
     // Register Folding Provider for org-mode
     activationStep('registerFoldingProvider', () => registerFoldingProvider(context));
