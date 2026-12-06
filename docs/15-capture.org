@@ -639,6 +639,98 @@ Creates structure:
 [2026-01-13 Mon 14:35]
 #+end_src
 
+* ⚠️ Capture From the Browser
+
+Three bookmarklets send the page you are reading in the browser to
+Scimax, the way org-protocol does for Emacs. Each opens a
+=vscode://jkitchin.scimax-vscode/...= link. The browser asks once whether
+to open Visual Studio Code, and then Scimax shows you what it will insert
+before it inserts anything.
+
+** ⚠️ The Bookmarklets
+
+- Scimax Capture :: Selected text becomes a =#+begin_quote= block under a
+  heading that links to the page, with the date and time. Select nothing
+  to capture just the link.
+- Scimax Cite :: Reads the paper's DOI from the page (its =citation_doi=
+  meta tag, or the address for doi.org, =/doi/10....= and arXiv pages),
+  looks it up on CrossRef, adds the entry to your bibliography, and inserts
+  the page link with a citation. A paper you already have is cited with
+  its existing key and not added again. With no DOI on the page, Scimax
+  asks for one.
+- Scimax Store Link :: Stores a link to the page. The next Insert Link
+  (=C-c C-l=) offers it, like org-protocol's =store-link=.
+
+Capture and Cite ask where the text goes:
+
+- Today's Journal :: Appended to the end of today's journal entry (created
+  if needed) as a new heading.
+- At Cursor :: Inserted at the cursor in the org or Markdown file you had
+  open when you clicked the bookmarklet.
+
+Markdown files get a Markdown link, an italic date and a =>= quote instead.
+
+New entries go to the first file in =scimax.ref.bibliographyFiles=, or
+else to an open =.bib= file. The citation uses your
+=scimax.ref.citationSyntax= and =scimax.ref.defaultCiteStyle= settings.
+
+** ⚠️ Installing a Bookmarklet
+
+1. Run =Scimax: Copy Browser Capture Bookmarklet=
+   (=scimax.capture.copyBookmarklet=) and pick one. It is copied to the
+   clipboard.
+2. In the browser, add a bookmark to the bookmarks bar, name it, and paste
+   the copied text as its URL.
+3. The first time you click it, allow the browser to open Visual Studio
+   Code, and tick "always allow" so it does not ask again.
+
+These are the bookmarklets the command copies:
+
+Scimax Capture:
+
+#+begin_src js
+javascript:(()=>{const d={url:location.href,title:document.title,text:String(getSelection()).slice(0,20000)};const b=new TextEncoder().encode(JSON.stringify(d));let s='';b.forEach(c=>{s+=String.fromCharCode(c)});location.href='vscode://jkitchin.scimax-vscode/capture?data='+btoa(s).replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'');})()
+#+end_src
+
+Scimax Cite:
+
+#+begin_src js
+javascript:(()=>{const d={url:location.href,title:document.title,text:String(getSelection()).slice(0,20000)};const m=document.querySelector('meta[name="citation_doi" i],meta[name="dc.identifier" i],meta[name="prism.doi" i],meta[property="citation_doi" i]');d.doi=m?m.content:'';const b=new TextEncoder().encode(JSON.stringify(d));let s='';b.forEach(c=>{s+=String.fromCharCode(c)});location.href='vscode://jkitchin.scimax-vscode/cite?data='+btoa(s).replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'');})()
+#+end_src
+
+Scimax Store Link:
+
+#+begin_src js
+javascript:(()=>{const d={url:location.href,title:document.title,text:String(getSelection()).slice(0,20000)};const b=new TextEncoder().encode(JSON.stringify(d));let s='';b.forEach(c=>{s+=String.fromCharCode(c)});location.href='vscode://jkitchin.scimax-vscode/store-link?data='+btoa(s).replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'');})()
+#+end_src
+
+** ⚠️ What the Links Carry
+
+The bookmarklet packs the page address, title, selected text and DOI into
+one =data= parameter: UTF-8 JSON in base64url. That survives VS Code
+decoding the link before Scimax sees it, so text with =&=, =%= or emoji
+arrives intact. Links you write by hand can use plain =url=, =title=,
+=text= and =doi= parameters instead, as long as the values contain no =&=
+or =%=:
+
+#+begin_example
+vscode://jkitchin.scimax-vscode/store-link?url=https://orgmode.org&title=Org
+#+end_example
+
+** ⚠️ Safety
+
+Any web page can open a =vscode://= link, so Scimax treats these links as
+untrusted:
+
+- They only insert text, after you confirm it in a dialog showing what
+  will be inserted. Nothing is run, and =command:= links are never
+  followed.
+- Only =http= and =https= page addresses are kept.
+- Sizes are capped: 20,000 characters of selected text, 500 of title and
+  2,048 of address.
+- Quoted lines that would start a heading or close the quote block are
+  escaped.
+
 * Configuration
 
 ** Settings Overview
@@ -1185,7 +1277,10 @@ All captured content is indexed and searchable via the database.
 
 See [[file:18-database-search.org][Database Search Documentation]] for details.
 
-** Quick Links
+** 👀 Quick Links
+
+- [[file:19-references.org][References]] (where the Cite bookmarklet adds papers)
+- [[file:05-links.org][Links]] (stored links and Insert Link)
 
 - [[file:01-getting-started.org][Getting Started Guide]]
 - [[file:26-configuration.org][Configuration Reference]]
