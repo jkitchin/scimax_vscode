@@ -1448,6 +1448,14 @@
         "title": "Scimax: Export Markdown to LaTeX and Open"
       },
       {
+        "command": "scimax.markdown.exportOrg",
+        "title": "Scimax: Export Markdown to Org"
+      },
+      {
+        "command": "scimax.markdown.exportOrgOpen",
+        "title": "Scimax: Export Markdown to Org and Open"
+      },
+      {
         "command": "scimax.org.clipboardHtmlRich",
         "title": "Scimax: Copy as Rich HTML (Clipboard)"
       },

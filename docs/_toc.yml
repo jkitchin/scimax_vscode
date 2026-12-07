@@ -52,6 +52,7 @@ parts:
   - caption: Markdown & Slides
     chapters:
       - file: 30-markdown-compatibility
+      - file: 51-markdown-to-org
       - file: 45-myst-preview
       - file: 44-marp
 

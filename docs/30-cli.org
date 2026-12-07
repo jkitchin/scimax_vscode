@@ -242,9 +242,10 @@ Deep Learning Overview (score: 10.21)
   "...introduction to machine learning and..."
 #+end_example
 
-** Export
+** 👀 Export
 
-Export org files to HTML, LaTeX, PDF, Beamer, or a Marp deck.
+Export org files to HTML, LaTeX, PDF, Beamer, or a Marp deck, and convert
+Markdown files to org.
 
 #+begin_src bash
 # Export to HTML
@@ -285,7 +286,18 @@ scimax export --list-exporters
 
 # JSON result (success, input file, output path, or error)
 scimax export paper.org --format pdf --json
+
+# Convert Markdown to org (notes.md -> notes.org); no Pandoc needed
+scimax export notes.md
+scimax export notes.md --stdout --citations org-cite
+scimax export README.md --h1-title --output readme.org
 #+end_src
+
+A =.md=, =.markdown=, =.qmd= or =.Rmd= input converts to org by default
+(=--format org=). =--citations= picks =org-ref-v3=, =org-ref-v2= or =org-cite=,
+=--h1-title= makes a lone first =# Title= the =#+TITLE=, and =--rewrite-links=
+points =.md= links at =.org= files. See
+[[file:51-markdown-to-org.org][Markdown to Org]] for what converts to what.
 
 The export command automatically looks for bibliography files in the same directory (=refs.bib=, =references.bib=, or =<filename>.bib=).
 

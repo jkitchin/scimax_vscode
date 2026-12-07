@@ -526,11 +526,19 @@ export const clipboardExportMenu: HydraMenuDefinition = {
 export const mdFileExportMenu: HydraMenuDefinition = {
     id: 'scimax.markdown.export',
     title: 'Markdown Export Dispatcher',
-    hint: 'Export markdown via pandoc',
+    hint: 'Export markdown (org without pandoc; the rest via pandoc)',
     groups: [
         {
             title: 'Export Formats',
             items: [
+                {
+                    key: 'o',
+                    label: 'Org file',
+                    description: 'Convert to org-mode (.org)',
+                    icon: 'file-text',
+                    exit: 'submenu',
+                    action: 'scimax.markdown.export.org',
+                },
                 {
                     key: 'h',
                     label: 'HTML exports',
@@ -562,6 +570,34 @@ export const mdFileExportMenu: HydraMenuDefinition = {
                     icon: 'file-pdf',
                     exit: 'submenu',
                     action: 'scimax.markdown.export.latex',
+                },
+            ],
+        },
+    ],
+};
+
+export const mdOrgExportMenu: HydraMenuDefinition = {
+    id: 'scimax.markdown.export.org',
+    title: 'Markdown → Org',
+    parent: 'scimax.markdown.export',
+    groups: [
+        {
+            items: [
+                {
+                    key: 'f',
+                    label: 'Org file',
+                    description: 'Export to .org file',
+                    icon: 'file-text',
+                    exit: 'exit',
+                    action: 'scimax.markdown.exportOrg',
+                },
+                {
+                    key: 'o',
+                    label: 'Org and open',
+                    description: 'Export and open in the editor',
+                    icon: 'link-external',
+                    exit: 'exit',
+                    action: 'scimax.markdown.exportOrgOpen',
                 },
             ],
         },
@@ -829,6 +865,7 @@ export const mdExportMenus: HydraMenuDefinition[] = [
     mdPdfExportMenu,
     mdDocxExportMenu,
     mdLatexExportMenu,
+    mdOrgExportMenu,
     marpExportMenu,
 ];
 
