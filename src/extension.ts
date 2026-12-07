@@ -1075,6 +1075,16 @@ async function activateScimax(context: vscode.ExtensionContext) {
     // Register Notebook Commands (uses projectileManager for nb: link resolution)
     activationStep('registerNotebookCommands', () => registerNotebookCommands(context, notebookManager, projectileManager));
 
+    // A notebook config that changes (e.g. Create Project Journal) can give the
+    // active file's notebook a journal: point the journal commands at it.
+    activationStep('notebookJournalRefresh', () => {
+        context.subscriptions.push(notebookManager.onDidChangeNotebooks(() => {
+            const editor = vscode.window.activeTextEditor;
+            if (!editor || editor.document.uri.scheme !== 'file') return;
+            journalManager.setNotebookDirectory(notebookJournalDirectory(editor.document.uri.fsPath));
+        }));
+    });
+
     // Check for pending navigation from notebook links opened in new window
     checkPendingNavigation(context).catch(err => {
         console.error('Failed to check pending navigation:', err);

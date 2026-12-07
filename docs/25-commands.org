@@ -1065,6 +1065,7 @@ Commands for managing journal name abbreviations in BibTeX entries.
 | [[cmd:scimax.notebook.addCollaborator]] | Add Collaborator              | -                  |
 | [[cmd:scimax.notebook.archive]]         | Archive Notebook              | -                  |
 | [[cmd:scimax.notebook.settings]]        | Notebook Settings             | -                  |
+| [[cmd:scimax.notebook.createJournal]]   | Create Project Journal        | -                  |
 | [[cmd:scimax.notebook.index]]           | Index Notebook                | -                  |
 | [[cmd:scimax.notebook.info]]            | Notebook Info                 | -                  |
 | [[cmd:scimax.notebook.remove]]          | Remove Notebook from Tracking | -                  |
