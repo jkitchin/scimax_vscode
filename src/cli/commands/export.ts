@@ -21,6 +21,7 @@ import {
     resolveCustomExporterRouteForContent,
 } from '../../export/customExporter';
 import { marpExportOptionsFromSettings, writeMarpDeck } from '../marpFromOrg';
+import { markdownToOrg, orgPathForMarkdown, CitationSyntax } from '../../parser/markdownToOrg';
 import { findWorkspaceSettings } from './marp';
 import {
     loadBuildProfiles,
@@ -70,11 +71,55 @@ function buildBeamerOptions(exportSettings: ExportSettings): Partial<BeamerExpor
     return opts;
 }
 
+/**
+ * Write the org conversion of a Markdown file. --stdout prints it.
+ */
+function exportMarkdownToOrg(
+    content: string,
+    inputPath: string,
+    outputPath: string | undefined,
+    settingsSyntax: string,
+    flags: Record<string, string | boolean>,
+    json: boolean
+): void {
+    const syntaxes = ['org-ref-v3', 'org-ref-v2', 'org-cite'];
+    const requested = typeof flags.citations === 'string' ? flags.citations : settingsSyntax;
+    if (typeof flags.citations === 'string' && !syntaxes.includes(requested)) {
+        const msg = `Unknown --citations value "${requested}" (use ${syntaxes.join(', ')})`;
+        if (json) console.log(JSON.stringify({ success: false, error: msg }));
+        else console.error(msg);
+        process.exit(1);
+    }
+    const org = markdownToOrg(content, {
+        citationSyntax: (syntaxes.includes(requested) ? requested : 'org-ref-v3') as CitationSyntax,
+        titleFromFirstHeading: !!flags['h1-title'],
+        rewriteMarkdownLinks: !!flags['rewrite-links'],
+    });
+    if (flags.stdout) {
+        process.stdout.write(org);
+        return;
+    }
+    const outPath = outputPath ? path.resolve(outputPath) : orgPathForMarkdown(inputPath);
+    if (outPath === inputPath) {
+        const msg = 'Refusing to overwrite the input file; give --output';
+        if (json) console.log(JSON.stringify({ success: false, error: msg }));
+        else console.error(msg);
+        process.exit(1);
+    }
+    fs.writeFileSync(outPath, org, 'utf-8');
+    if (json) {
+        console.log(JSON.stringify({ success: true, input_file: inputPath, output_path: outPath, format: 'org' }));
+    } else {
+        console.log(`Exported to: ${outPath}`);
+    }
+}
+
 export async function exportCommand(config: CliConfig, args: ParsedArgs): Promise<void> {
     const inputFile = args.args[0];
 
     if (!inputFile && !args.flags['list-exporters']) {
         console.error('Usage: scimax export <file.org> [--format html|latex|pdf|beamer|beamer-pdf|marp] [--exporter <id>] [--output path] [--json]');
+        console.error('       scimax export <file.md> [--output path] [--stdout] [--citations org-ref-v3|org-ref-v2|org-cite] [--h1-title] [--rewrite-links]');
         console.error('       scimax export --list-exporters');
         process.exit(1);
     }
@@ -83,7 +128,9 @@ export async function exportCommand(config: CliConfig, args: ParsedArgs): Promis
     const settings = loadSettings();
 
     const json = args.flags.json === true;
-    const format = (typeof args.flags.format === 'string' ? args.flags.format : 'html').toLowerCase();
+    const markdownInput = typeof inputFile === 'string' && /\.(md|markdown|mdown|mkd|qmd|rmd)$/i.test(inputFile);
+    // A Markdown file exports to org unless another format is asked for.
+    const format = (typeof args.flags.format === 'string' ? args.flags.format : (markdownInput ? 'org' : 'html')).toLowerCase();
     const outputPath = typeof args.flags.output === 'string' ? args.flags.output : undefined;
     const exporterId = typeof args.flags.exporter === 'string' ? args.flags.exporter : undefined;
     // On a failed PDF compile, --show-log / --verbose / -v tails the LaTeX log.
@@ -150,6 +197,12 @@ export async function exportCommand(config: CliConfig, args: ParsedArgs): Promis
     }
 
     const content = fs.readFileSync(inputPath, 'utf-8');
+
+    // Markdown -> org (scimax's own converter, no pandoc)
+    if (format === 'org') {
+        exportMarkdownToOrg(content, inputPath, outputPath, settings.ref.citationSyntax, args.flags, json);
+        return;
+    }
 
     // Custom exporter path (bypasses normal format switch)
     if (exporterId) {

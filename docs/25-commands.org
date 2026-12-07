@@ -431,10 +431,9 @@ in =latex-profiles.json= or settings. See [[file:10-export.org::*Build Profiles]
 | [[cmd:scimax.org.exportMarpOpen]]    | Export to Marp slides and open    | C-c C-e m S        |
 | [[cmd:scimax.org.exportMarpPresent]] | Export to Marp slides and present | C-c C-e m p        |
 
-** ✅ Markdown File Export
-CLOSED: [2026-04-12 Sun 19:49]
+** 👀 Markdown File Export
 
-Export markdown (=.md=) files to other formats via Pandoc. Complements the org-to-markdown export above — these commands operate on markdown source files.
+Export markdown (=.md=) files to org with scimax's own converter, and to other formats via Pandoc. Complements the org-to-markdown export above — these commands operate on markdown source files. See [[file:51-markdown-to-org.org][Markdown to Org]].
 
 | Command ID                             | Description                       | Default Keybinding |
 |----------------------------------------+-----------------------------------+--------------------|
@@ -447,6 +446,8 @@ Export markdown (=.md=) files to other formats via Pandoc. Complements the org-t
 | [[cmd:scimax.markdown.exportPdfOpen]]  | Markdown → PDF and Open           | -                  |
 | [[cmd:scimax.markdown.exportDocx]]     | Markdown → DOCX                   | -                  |
 | [[cmd:scimax.markdown.exportDocxOpen]] | Markdown → DOCX and Open          | -                  |
+| [[cmd:scimax.markdown.exportOrg]]      | Markdown → Org                    | C-c C-e o f        |
+| [[cmd:scimax.markdown.exportOrgOpen]]  | Markdown → Org and Open           | C-c C-e o o        |
 
 Requires Pandoc to be installed on the system.
 

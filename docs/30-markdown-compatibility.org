@@ -453,11 +453,12 @@ date, is in the past. A tag is a =#word= that starts with a letter and follows
 a space or the start of the line, so =#123= and the =#section= part of a URL
 are not tags. Invalid dates such as =@due(2026-02-30)= are ignored.
 
-** Export
+** 👀 Export
 
 =C-c C-e= (~scimax.markdown.exportMenu~) exports the Markdown file with Pandoc
 to HTML, PDF, LaTeX or Word, writing the output next to the source with the
-new extension. This works for =.md=, =.markdown= and other Markdown
+new extension. =C-c C-e o= converts it to org with scimax's own converter (no
+Pandoc): see [[file:51-markdown-to-org.org][Markdown to Org]]. This works for =.md=, =.markdown= and other Markdown
 extensions; the export never writes over the source file. Code blocks are not
 executed during export.
 

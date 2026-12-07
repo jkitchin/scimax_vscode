@@ -1,0 +1,202 @@
+#+TITLE: Markdown to Org Conversion
+#+AUTHOR: Scimax VS Code
+#+DATE: 2026-12-07
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:t
+#+TODO: ⚠️ 👀 | ✅
+
+* ⚠️ Overview
+
+Scimax converts Markdown files to org-mode with its own converter, so Pandoc
+is not needed. It reads CommonMark and GitHub-flavoured Markdown, plus the
+Pandoc, Quarto and Obsidian additions people use most: YAML front matter,
+citations, footnotes, math, callouts and fenced divs.
+
+Use it to bring notes written elsewhere (GitHub READMEs, Obsidian vaults,
+Quarto documents, text pasted from a chat assistant) into org, where they get
+the agenda, Babel execution, org-ref citations and org export.
+
+The converter never writes over the Markdown file: =notes.md= becomes
+=notes.org= beside it.
+
+* ⚠️ In VS Code
+
+Open a Markdown file and press =C-c C-e= (~scimax.markdown.exportMenu~), then
+=o= for the org submenu:
+
+| Key           | Command                           | Does                                        |
+|---------------+-----------------------------------+---------------------------------------------|
+| =C-c C-e o f= | [[cmd:scimax.markdown.exportOrg]]     | Write =notes.org= next to =notes.md=        |
+| =C-c C-e o o= | [[cmd:scimax.markdown.exportOrgOpen]] | Write =notes.org= and open it in the editor |
+
+Both commands are also in the Command Palette as /Scimax: Export Markdown to
+Org/ and /Scimax: Export Markdown to Org and Open/. If =notes.org= already
+exists you are asked before it is overwritten.
+
+Citations are written in the syntax set by ~scimax.ref.citationSyntax~
+(=org-ref-v3= by default; =org-ref-v2= and =org-cite= are the alternatives).
+
+* ⚠️ From the Command Line
+
+=scimax export= converts a Markdown file to org when its name ends in =.md=,
+=.markdown=, =.qmd= or =.Rmd= (=--format org= says so explicitly):
+
+#+begin_src bash
+# notes.md -> notes.org
+scimax export notes.md
+
+# Choose the output file
+scimax export notes.md --output ~/org/notes.org
+
+# Print to stdout instead of writing a file
+scimax export notes.md --stdout
+
+# org-cite citations ([cite:@key]) instead of org-ref (cite:&key)
+scimax export paper.md --citations org-cite
+
+# A README with one "# Title" heading: make it #+TITLE and promote the rest
+scimax export README.md --h1-title
+
+# Point links to other .md files at the .org files you will convert them to
+scimax export index.md --rewrite-links
+
+# Convert a whole folder
+for f in notes/*.md; do scimax export "$f" --rewrite-links; done
+#+end_src
+
+| Option                 | Meaning                                                                          |
+|------------------------+----------------------------------------------------------------------------------|
+| =--output <path>=      | Output file (default: the input with =.org=)                                     |
+| =--stdout=             | Print the org text instead of writing a file                                     |
+| =--citations <syntax>= | =org-ref-v3= (default, or ~scimax.ref.citationSyntax~), =org-ref-v2=, =org-cite= |
+| =--h1-title=           | A lone first level-1 heading becomes =#+TITLE=; other headings move up a level   |
+| =--rewrite-links=      | =[x](other.md)= becomes =[[file:./other.org][x]]=                                                      |
+| =--json=               | Print a JSON result (=success=, =input_file=, =output_path=)                     |
+
+Put the options after the file name: =scimax export --h1-title README.md=
+would read =README.md= as the value of =--h1-title=.
+
+* ⚠️ What Converts to What
+
+** Document
+
+| Markdown                                        | Org                                                                                          |
+|-------------------------------------------------+----------------------------------------------------------------------------------------------|
+| =title:= / =subtitle:= in YAML front matter     | =#+TITLE:= / =#+SUBTITLE:= (inline markup converted)                                         |
+| =author:= (a name or a list)                    | =#+AUTHOR: Ada, Alan=                                                                        |
+| =date:=, =email:=, =lang:=                      | =#+DATE:=, =#+EMAIL:=, =#+LANGUAGE:=                                                         |
+| =tags:= / =categories:=                         | =#+FILETAGS: :a:b:=                                                                          |
+| =keywords:=                                     | =#+KEYWORDS:=                                                                                |
+| =description:= / =abstract:=                    | =#+DESCRIPTION:=                                                                             |
+| =bibliography: refs.bib=                        | =bibliography:refs.bib= at the end (org-cite: =#+BIBLIOGRAPHY:= and =#+PRINT_BIBLIOGRAPHY:=) |
+| any other scalar key                            | =#+KEY: value=                                                                               |
+| =<!-- #+TODO: ... -->= (a keyword in a comment) | =#+TODO: ...=                                                                                |
+
+** Headings
+
+| Markdown                                      | Org                                                |
+|-----------------------------------------------+----------------------------------------------------|
+| =# One=, =## Two=, setext ====== / =-----=    | =* One=, =** Two=                                  |
+| =## Methods {#methods}=                       | =** Methods= with a =:CUSTOM_ID: methods= property |
+| =## TODO [#A] Write it #paper=                | =** TODO [#A] Write it :paper:=                    |
+| =## [DONE] Task=                              | =** DONE Task=                                     |
+| =SCHEDULED: <2026-12-08 Tue>= under a heading | the same planning line                             |
+| a heading inside a list or quote              | bold text (org has no headings there)              |
+
+The task syntax is the one scimax already reads in Markdown files (see
+[[file:30-markdown-compatibility.org::*Tasks, Planning and Hashtags in Markdown][Tasks in Markdown]]),
+so Markdown tasks keep their state, priority, tags and dates.
+
+** Text
+
+| Markdown                                    | Org                                       |
+|---------------------------------------------+-------------------------------------------|
+| =**bold**=, =__bold__=                      | =*bold*=                                  |
+| =*italic*=, =_italic_=                      | =/italic/=                                |
+| =***both***=                                | =*/both/*=                                |
+| =~~strike~~=                                | =+strike+=                                |
+| =`code`=                                    | =~code~= (or ==code== if it has a =~=)    |
+| =H<sub>2</sub>O=, =x<sup>2</sup>=           | =H_{2}O=, =x^{2}=                         |
+| =<kbd>C-c</kbd>=                            | =~C-c~=                                   |
+| =$x^2$=, =$$x$$=                            | =\(x^2\)=, =\[x\]=                        |
+| =\(x\)=, =\[x\]=                            | unchanged                                 |
+| two trailing spaces, a trailing =\=, =<br>= | =\\= line break                           |
+| =&amp;=, =&copy;=, =&#169;=                 | =&=, =©=, =©=                             |
+| =\*= next to text                           | =\ast{}= (so it does not pair up as bold) |
+| other inline HTML                           | =@@html:...@@=                            |
+
+A dollar sign followed by a space or a digit after the closing =$= is not math,
+so "costs $5 and $10" stays as written.
+
+** Links, Images, Footnotes and Citations
+
+| Markdown                                                    | Org                                                                                               |
+|-------------------------------------------------------------+---------------------------------------------------------------------------------------------------|
+| =[text](https://x.org)=                                     | =[[https://x.org][text]]=                                                                                            |
+| =<https://x.org>=, =<me@x.org>=                             | =[[https://x.org]]=, =[[mailto:me@x.org][me@x.org]]=                                                                       |
+| =[text][ref]= with =[ref]: url=                             | =[[url][text]]= (the definition line is dropped)                                                           |
+| =[notes](notes.md#sec)=                                     | =[[file:./notes.md::#sec][notes]]=                                                                                           |
+| =[see](#methods-and-data)=                                  | =[[*Methods and Data][see]]= (GitHub heading anchors)                                                                    |
+| =[see](#methods)= with ={#methods}=                         | =[[#methods][see]]=                                                                                             |
+| =![alt](fig.png)= in a sentence                             | =[[file:./fig.png]]=                                                                                  |
+| =![A plot](fig.png){#fig:1 width=50%}= alone in a paragraph | =#+CAPTION: A plot=, =#+NAME: fig:1=, =#+ATTR_HTML:= / =#+ATTR_ORG: :width 50%=, =[[file:./fig.png]]= |
+| =[![badge](b.svg)](url)=                                    | =[[url][b.svg]]=                                                                                           |
+| =[[Page]]=, and Obsidian's alias form                           | =[[Page]]=, =[[Page][alias]]=                                                                                   |
+| =text[^1]= and =[^1]: note=                                 | =text[fn:1]= and =[fn:1] note=                                                                    |
+| =[@smith2020; @doe2021]=                                    | =cite:&smith2020;&doe2021=                                                                        |
+| =[see @smith2020, p. 3]=                                    | =[[cite:see &smith2020 p. 3]]=                                                                        |
+| =[-@smith2020]=                                             | =citeyear:&smith2020=                                                                             |
+| =@smith2020 says=                                           | =citet:&smith2020 says= (only when there is a =bibliography:=)                                    |
+
+With =org-cite= the citations are =[cite:@a;@b]=, =[cite:see @a p. 3]=,
+=[cite/na:@a]= and =[cite/t:@a]=. A bare =@name= is left alone unless the front
+matter names a bibliography, so e-mail addresses and @mentions are safe.
+
+** Blocks
+
+| Markdown                                         | Org                                                             |
+|--------------------------------------------------+-----------------------------------------------------------------|
+| =```python= ... =```=                            | =#+BEGIN_SRC python= ... =#+END_SRC=                            |
+| =```{r}= (Quarto, R Markdown)                    | =#+BEGIN_SRC R=                                                 |
+| =```py title="x.py"=                             | =#+NAME: x.py= above the block                                  |
+| =```= with no language, =```text=, indented code | =#+BEGIN_EXAMPLE=                                               |
+| =```math=                                        | =\[= ... =\]=                                                   |
+| =$$= on its own lines                            | =\[= ... =\]=                                                   |
+| =\begin{equation}= ... =\end{equation}=          | unchanged (an org LaTeX environment)                            |
+| => quote=                                        | =#+BEGIN_QUOTE=                                                 |
+| => [!NOTE]=, => [!WARNING]= (GitHub alerts)      | =#+BEGIN_NOTE=, =#+BEGIN_WARNING=                               |
+| =::: {.callout-tip title="Hint"}= (Quarto)       | =#+BEGIN_TIP Hint=                                              |
+| =::: warning= (MyST, Pandoc)                     | =#+BEGIN_WARNING=                                               |
+| =- item=, =* item=, =+ item=                     | =- item=                                                        |
+| =3. item= (a list not starting at 1)             | =3. [@3] item=                                                  |
+| =- [ ] task=, =- [x] done=                       | =- [ ] task=, =- [X] done=                                      |
+| GFM table                                        | aligned org table; =:-:= / =-:= columns get a =<c>= / =<r>= row |
+| an escaped pipe in a table cell                  | =\vert{}=                                                       |
+| =---=, =***=, =___=                              | =-----=                                                         |
+| =<div>= ... (an HTML block)                      | =#+BEGIN_EXPORT html= ... =#+END_EXPORT=                        |
+| =<img src="a.png" width="300" alt="A">=          | =#+CAPTION: A=, width attributes, =[[file:./a.png]]=                |
+| =<!-- comment -->=                               | =# comment=                                                     |
+
+Lines in source blocks that start with =*= or =#+= are escaped with a comma, as
+org requires. Common language names are mapped to their org-babel names
+(=py= → =python=, =js= → =js=, =r= → =R=, =cpp= → =C++=, =elisp= → =emacs-lisp=).
+
+* ⚠️ Limitations
+
+- Raw HTML other than the tags listed above is kept as HTML export snippets, so
+  it shows in HTML export only.
+- A =|= inside a code span in a table cell becomes =\vert{}=, which org shows
+  literally inside =~code~=. Org tables have no other way to hold a =|=.
+- Markdown allows emphasis inside a word (=**foo**bar=); org needs a space or
+  punctuation around the markers, so such emphasis may show its markers.
+- Definition lists, Pandoc attributes other than =#id= and =width=, and
+  Liquid/Jinja templates are left as text.
+
+* Related Topics
+
+- [[file:30-markdown-compatibility.org][Markdown Compatibility]] - editing Markdown with scimax, and Pandoc export of Markdown
+- [[file:10-export.org][Export]] - org export to HTML, LaTeX, PDF, Markdown and Word
+- [[file:30-cli.org][Command Line Interface]] - =scimax export= options
+- [[file:19-references.org][References]] - org-ref and org-cite citation syntax
+- [[file:03-todo-items.org][TODO Items]] - task states, priorities and tags
+- [[file:25-commands.org][Command Reference]] - all commands

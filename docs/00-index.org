@@ -243,6 +243,7 @@ This documentation is organized into several sections:
 | [[file:48-crucible.org][Crucible]]                       | Browse and search crucible wikis      |
 | [[file:49-lab-items.org][Lab Items]]                     | Sample/reagent IDs, QR codes, labels  |
 | [[file:50-phone-and-media.org][Phone and Media]]         | Paste/drop images, phone inbox        |
+| [[file:51-markdown-to-org.org][Markdown to Org]]         | Convert .md files to org              |
 
 ** Quick Start
 
@@ -490,6 +491,7 @@ Quick reference to find specific features across documentation.
 | Marp slide editing        | [[file:44-marp.org][Marp Slides]]                    | =d= edits text and layout in the slideshow, saved with =s=                                              |
 | Markdown code blocks      | [[file:30-markdown-compatibility.org::*Code Block Execution][Markdown Compatibility]]         | [[file:07-source-blocks.org][Source Blocks]] - =C-c C-c= / ▶ Run, header args on the fence, shared session                            |
 | Markdown export           | [[file:10-export.org][Export]]                         | Pandoc-backed export of `.md` to HTML, LaTeX, PDF, DOCX                                                 |
+| Markdown to org           | [[file:51-markdown-to-org.org][Markdown to Org]]                | [[file:30-cli.org][CLI]] - C-c C-e o in a .md file, =scimax export notes.md=; citations, tasks, callouts              |
 | Markdown PDF engine       | [[file:26-configuration.org][Configuration]]                  | xelatex by default so Unicode typesets; ~scimax.markdown.export.mainFont~ sets the font                 |
 | Markdown support          | [[file:30-markdown-compatibility.org][Markdown Compatibility]]         | [[file:02-document-structure.org][Document Structure]], [[file:23-speed-commands.org][Speed Commands]], [[file:07-source-blocks.org][Source Blocks]]                                                       |
 | Merge conflicts           | [[file:47-version-control.org::*Resolving Merge Conflicts (smerge mode)][Version Control: smerge mode]]   | [[file:22-hydra-menus.org::*Conflicts Menu (scimax.conflicts)][Conflicts Menu]] - n/p, m/t/b keep mine/theirs/both at a marker line, C-c ^ prefix                        |

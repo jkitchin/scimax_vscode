@@ -6,7 +6,7 @@
  *   scimax agenda [today|week|todos|overdue|custom <key>|store]
  *   scimax search <query> [--semantic]
  *   scimax search headings [query] [-t tag] [--todo STATE]
- *   scimax export <file> [--format html|pdf|latex|beamer|beamer-pdf|marp]
+ *   scimax export <file> [--format html|pdf|latex|beamer|beamer-pdf|marp|org]
  *   scimax cite [extract|check] <file>
  *   scimax db [sync|clear|stats|scan|check|remove|ignore]
  *   scimax journal [date]
@@ -102,7 +102,7 @@ COMMANDS:
     agenda [view]           Show agenda (today, week, todos, overdue, custom <key>, store)
     search <query>          Full-text search across org files
     search headings         Search headings by title, tag, or TODO state
-    export <file>           Export org file to HTML, PDF, LaTeX, or a Marp deck
+    export <file>           Export org file to HTML, PDF, LaTeX, or a Marp deck; Markdown to org
     tangle <file>           Extract source blocks to their :tangle target files
     table align <file>...   Align org/Markdown tables in place (--check, --line, --stdout)
     excalidraw <subcommand> Build, render and check Excalidraw drawings (build, render, check, links, json)
@@ -130,6 +130,8 @@ EXAMPLES:
     scimax export talk.org --format marp
     scimax export memo.org --exporter cmu-memo
     scimax export --list-exporters
+    scimax export notes.md                      # Markdown -> notes.org
+    scimax export README.md --stdout --h1-title
     scimax tangle setup.org
     scimax tangle setup.org --only init,config
     scimax table align notes.org
@@ -169,7 +171,7 @@ OPTIONS:
     --help, -h              Show help for a command
     --db <path>             Override database path
     --json                  Output structured JSON (agenda, search, db stats, cite, export, publish)
-    --format <fmt>          Output format for export (html, pdf, latex, beamer, beamer-pdf, marp)
+    --format <fmt>          Output format for export (html, pdf, latex, beamer, beamer-pdf, marp, org)
     --exporter <id>         Use a custom exporter (e.g., cmu-memo)
     --list-exporters        List available custom exporters
     --output <path>         Output file or directory

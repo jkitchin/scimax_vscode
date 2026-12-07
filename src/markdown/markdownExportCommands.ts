@@ -1,9 +1,12 @@
 /**
- * VS Code commands for markdown export via pandoc
+ * VS Code commands for markdown export: via pandoc, and to org with
+ * scimax's own converter (src/parser/markdownToOrg.ts)
  */
 
 import * as vscode from 'vscode';
+import * as fs from 'fs';
 import * as path from 'path';
+import { markdownToOrg, orgPathForMarkdown, CitationSyntax } from '../parser/markdownToOrg';
 import { exportMarkdown, MarkdownExportFormat, PdfEngine, PdfExportOptions } from './markdownExport';
 import { isMarpText } from '../marp/slideRenderer';
 import { previewedMarkdownDocument } from './previewSource';
@@ -81,6 +84,39 @@ async function doExport(format: MarkdownExportFormat, open: boolean): Promise<vo
 }
 
 /**
+ * Export the active markdown file to an org file beside it (notes.md ->
+ * notes.org) with scimax's own converter (no pandoc needed).
+ */
+async function exportToOrg(open: boolean): Promise<void> {
+    const md = await getActiveMarkdown();
+    if (!md) {
+        return;
+    }
+    const outPath = orgPathForMarkdown(md.filePath);
+    if (fs.existsSync(outPath)) {
+        const choice = await vscode.window.showWarningMessage(
+            `${path.basename(outPath)} already exists. Overwrite it?`, { modal: true }, 'Overwrite');
+        if (choice !== 'Overwrite') {
+            return;
+        }
+    }
+    try {
+        const syntax = vscode.workspace.getConfiguration('scimax.ref').get<string>('citationSyntax', 'org-ref-v3');
+        const org = markdownToOrg(md.content, {
+            citationSyntax: (['org-ref-v3', 'org-ref-v2', 'org-cite'].includes(syntax) ? syntax : 'org-ref-v3') as CitationSyntax,
+        });
+        await fs.promises.writeFile(outPath, org, 'utf-8');
+        if (open) {
+            await vscode.window.showTextDocument(vscode.Uri.file(outPath));
+        } else {
+            vscode.window.showInformationMessage(`Exported to ${path.basename(outPath)}`);
+        }
+    } catch (err: any) {
+        vscode.window.showErrorMessage(`Markdown to org export failed: ${err.message}`);
+    }
+}
+
+/**
  * Register all markdown export commands
  */
 export function registerMarkdownExportCommands(context: vscode.ExtensionContext): void {
@@ -93,6 +129,8 @@ export function registerMarkdownExportCommands(context: vscode.ExtensionContext)
         vscode.commands.registerCommand('scimax.markdown.exportDocxOpen', () => doExport('docx', true)),
         vscode.commands.registerCommand('scimax.markdown.exportLatex', () => doExport('latex', false)),
         vscode.commands.registerCommand('scimax.markdown.exportLatexOpen', () => doExport('latex', true)),
+        vscode.commands.registerCommand('scimax.markdown.exportOrg', () => exportToOrg(false)),
+        vscode.commands.registerCommand('scimax.markdown.exportOrgOpen', () => exportToOrg(true)),
         // The PDF button on the Markdown preview: a Marp deck exports its slides.
         vscode.commands.registerCommand('scimax.markdown.preview.exportPdf', async () => {
             const document = await previewedMarkdownDocument() ?? vscode.window.activeTextEditor?.document;
