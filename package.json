@@ -1931,6 +1931,10 @@
         "title": "Scimax: Notebook Settings"
       },
       {
+        "command": "scimax.notebook.createJournal",
+        "title": "Scimax: Create Project Journal"
+      },
+      {
         "command": "scimax.notebook.index",
         "title": "Scimax: Index Notebook"
       },
@@ -11193,6 +11197,11 @@
         },
         {
           "command": "scimax.notebook.settings",
+          "when": "view == scimax.projects && viewItem == project",
+          "group": "4_manage@1"
+        },
+        {
+          "command": "scimax.notebook.createJournal",
           "when": "view == scimax.projects && viewItem == project",
           "group": "4_manage@1"
         },

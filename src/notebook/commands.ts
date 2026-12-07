@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
 import { NotebookManager, Notebook, Collaborator } from './notebookManager';
+import { createNotebookJournal } from './notebookJournal';
 import { ProjectileManager, Project } from '../projectile/projectileManager';
 import { getDatabase } from '../database/lazyDb';
 import { notebookMapSpec } from '../excalidraw/notebookMap';
@@ -433,6 +434,48 @@ export function registerNotebookCommands(
 
             const doc = await vscode.workspace.openTextDocument(configPath);
             await vscode.window.showTextDocument(doc);
+        })
+    );
+
+    // Create a project journal: journalDirectory in .scimax/config.json
+    context.subscriptions.push(
+        vscode.commands.registerCommand('scimax.notebook.createJournal', async (arg?: NotebookArg) => {
+            const notebook = await getCurrentOrSelectNotebook(notebookManager, arg);
+            if (!notebook) return;
+
+            let journalDirectory = 'journal';
+            if (!notebook.config?.journalDirectory) {
+                const answer = await vscode.window.showInputBox({
+                    prompt: `Journal directory for ${notebook.name} (relative to ${notebook.path})`,
+                    value: 'journal',
+                    validateInput: v => v.trim() ? undefined : 'Enter a directory name'
+                });
+                if (answer === undefined) return;
+                journalDirectory = answer;
+            }
+
+            let result: { directory: string; created: boolean };
+            try {
+                result = createNotebookJournal(notebook.path, journalDirectory);
+            } catch (error) {
+                vscode.window.showErrorMessage(`Could not create the project journal: ${error instanceof Error ? error.message : error}`);
+                return;
+            }
+            // Refreshes the notebook, which also points the journal commands at it
+            notebookManager.reloadConfigs(notebook.path);
+
+            const editor = vscode.window.activeTextEditor;
+            const editingInside = editor?.document.uri.scheme === 'file' &&
+                editor.document.uri.fsPath.startsWith(notebook.path + path.sep);
+            const what = result.created ? 'Created project journal' : `${notebook.name} already has a journal`;
+            if (editingInside) {
+                vscode.window.showInformationMessage(`${what}: ${result.directory}`);
+                await vscode.commands.executeCommand('scimax.journal.today');
+            } else {
+                vscode.window.showInformationMessage(
+                    `${what}: ${result.directory}. The journal commands use it while you edit a file in ${notebook.name}.`
+                );
+            }
         })
     );
 

@@ -104,10 +104,19 @@ directory. A relative path is relative to where it is set: in a project's
 ="journal"= keeps working wherever the project is cloned), and in your user
 settings it is relative to =scimax.directory=.
 
-*** Project journals
+*** 👀 Project journals
 
-A notebook can have its own journal. Set =journalDirectory= in its
-=.scimax/config.json= (see [[file:16-notebook.org::*Configuration Fields][Configuration Fields]]):
+A notebook can have its own journal. The quickest way to make one is
+=Scimax: Create Project Journal= (=scimax.notebook.createJournal=), run from
+a file in the project or from a project's right-click menu in the Projects
+view. It asks for the directory name (default =journal=), adds
+=journalDirectory= to the project's =.scimax/config.json= (creating that file
+if the project has none, and keeping any other fields), creates the
+directory, and opens today's entry in it when you ran it from a file in the
+project. A project that already has a journal keeps it.
+
+You can also set =journalDirectory= in =.scimax/config.json= by hand (see
+[[file:16-notebook.org::*Configuration Fields][Configuration Fields]]):
 
 #+begin_src json
 {

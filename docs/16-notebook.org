@@ -451,7 +451,8 @@ to the project list once, the first time the extension starts.
 | View title bar (...)       | New Notebook                                   |
 | Project row (inline)       | Open Master File, Run Notebook Command         |
 | Project row (right-click)  | Open, Recent Files, Search, Agenda, Index, Run |
-|                            | Command, Notebook Map, Settings, Info,         |
+|                            | Command, Notebook Map, Settings, Create        |
+|                            | Project Journal, Info,                         |
 |                            | Archive, Remove                                |
 | Drawings row (inline)      | Notebook Map                                   |
 | Collaborators row (inline) | Add Collaborator                               |
@@ -652,6 +653,7 @@ Example collaborators in config:
 | Command                                 | Description                         |
 |-----------------------------------------+-------------------------------------|
 | =Scimax: Notebook Settings=             | Edit =.scimax/config.json=          |
+| =Scimax: Create Project Journal=        | Give the notebook its own journal   |
 | =Scimax: Notebook Info=                 | Show notebook metadata              |
 | =Scimax: Add Collaborator=              | Add project collaborator            |
 | =Scimax: Archive Notebook=              | Create zip archive (git repos only) |
@@ -686,6 +688,21 @@ Command Palette → Scimax: Notebook Settings
 Opens `.scimax/config.json' in the editor. If the file doesn't exist, Scimax creates a default configuration first.
 
 After editing, save the file to apply changes.
+
+** ⚠️ Create Project Journal
+
+Give the notebook its own journal:
+
+#+begin_src
+Command Palette → Scimax: Create Project Journal
+#+end_src
+
+Scimax asks for the journal directory (default =journal=, relative to the
+notebook), sets =journalDirectory= in =.scimax/config.json= (creating the
+config if needed), and creates the directory. Run from a file in the
+notebook, it also opens today's journal entry there. From then on the
+journal commands use this journal whenever you edit a file in the notebook.
+See [[file:14-journal.org::*Project journals][Project journals]].
 
 ** Archive Notebook
 
