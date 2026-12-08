@@ -1628,7 +1628,12 @@ function parseTable(state: FastParserState): TableElement {
 function parseList(state: FastParserState): PlainListElement {
     const items: ItemElement[] = [];
     const firstLine = state.lines[state.lineIndex];
-    const listType = firstLine.match(/^\s*\d+[.)]/) ? 'ordered' : 'unordered';
+    // Org: a list is descriptive when its first item is an unordered bullet
+    // whose text has the form `TAG :: DESCRIPTION`.
+    const listType: 'ordered' | 'unordered' | 'descriptive' =
+        firstLine.match(/^\s*\d+[.)]/) ? 'ordered'
+        : firstLine.match(/^\s*[-+*]\s+(?:\[[ Xx-]\]\s+)?.*?\s::(?:\s|$)/) ? 'descriptive'
+        : 'unordered';
     const baseIndent = firstLine.match(/^(\s*)/)?.[1].length || 0;
 
     let currentItem: ItemElement | null = null;
@@ -1688,6 +1693,15 @@ function parseList(state: FastParserState): PlainListElement {
             // Start a new item at the list's base indentation.
             flushItem();
             const checkbox = itemMatch[3] ? (itemMatch[3] === 'X' || itemMatch[3] === 'x' ? 'on' : itemMatch[3] === '-' ? 'trans' : 'off') as 'on' | 'off' | 'trans' : undefined;
+            let itemText = itemMatch[4];
+            let tag: ItemElement['properties']['tag'];
+            if (listType === 'descriptive') {
+                const tagMatch = itemText.match(/^(.*?)\s+::(?:\s+|$)(.*)$/);
+                if (tagMatch) {
+                    tag = parseObjectsFast(tagMatch[1].trim());
+                    itemText = tagMatch[2];
+                }
+            }
             currentItem = {
                 type: 'item',
                 range: { start: 0, end: 0 },
@@ -1696,11 +1710,11 @@ function parseList(state: FastParserState): PlainListElement {
                     bullet: itemMatch[2],
                     counter: undefined,
                     checkbox,
-                    tag: undefined,
+                    tag,
                 },
                 children: [],
             };
-            pendingContent.push(itemMatch[4]);
+            pendingContent.push(itemText);
             state.lineIndex++;
         } else if (indent > baseIndent && currentItem) {
             // Content indented past the bullet belongs to the current item: a
@@ -1730,7 +1744,7 @@ function parseList(state: FastParserState): PlainListElement {
         type: 'plain-list',
         range: { start: 0, end: 0 },
         postBlank: 0,
-        properties: { listType: listType as 'ordered' | 'unordered' | 'descriptive' },
+        properties: { listType },
         children: items,
     };
 }

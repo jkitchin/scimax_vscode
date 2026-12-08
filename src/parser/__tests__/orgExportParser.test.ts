@@ -231,6 +231,30 @@ console.log("js");
             const paragraphs = item.children.filter((c: any) => c.type === 'paragraph');
             expect(paragraphs.length).toBeGreaterThanOrEqual(2);
         });
+
+        it('parses a descriptive list with tags and wrapped descriptions', () => {
+            const content = `- John Kitchin (PI, ChemE) :: structure-property models, autonomous
+  and model-based experiment design.
+- *Chemical disorder* :: a superposition of spectra
+- Empty ::`;
+            const doc = parseOrgFast(content);
+            const list = doc.section?.children.find(c => c.type === 'plain-list') as any;
+            expect(list.properties.listType).toBe('descriptive');
+            expect(list.children).toHaveLength(3);
+            const [first, second, third] = list.children;
+            expect(first.properties.tag.map((o: any) => o.properties?.value ?? '').join('')).toBe('John Kitchin (PI, ChemE)');
+            const firstText = first.children[0].children.map((o: any) => o.properties?.value ?? '').join('');
+            expect(firstText).toBe('structure-property models, autonomous\nand model-based experiment design.');
+            expect(firstText).not.toContain('::');
+            expect(second.properties.tag[0].type).toBe('bold');
+            expect(third.properties.tag).toBeDefined();
+        });
+
+        it('does not treat ordered items with :: as descriptive', () => {
+            const doc = parseOrgFast('1. a :: b');
+            const list = doc.section?.children.find(c => c.type === 'plain-list') as any;
+            expect(list.properties.listType).toBe('ordered');
+        });
     });
 
     describe('Tables', () => {
