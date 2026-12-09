@@ -242,6 +242,24 @@
     "viewsWelcome": [],
     "colors": [
       {
+        "id": "scimax.fuzzySearch.currentLineBackground",
+        "description": "Background of the current line while a fuzzy search (C-s) picker is open",
+        "defaults": {
+          "dark": "#ff8c0040",
+          "light": "#ffb34766",
+          "highContrast": "#ff8c0060"
+        }
+      },
+      {
+        "id": "scimax.fuzzySearch.currentLineBorder",
+        "description": "Border above and below the current line while a fuzzy search (C-s) picker is open",
+        "defaults": {
+          "dark": "#ff8c00",
+          "light": "#e07b00",
+          "highContrast": "#ff8c00"
+        }
+      },
+      {
         "id": "scimax.srcBlockBackground",
         "description": "Background color for source block body",
         "defaults": {

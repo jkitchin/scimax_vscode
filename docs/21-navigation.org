@@ -197,7 +197,7 @@ Fuzzy search provides incremental search with live preview, inspired by Emacs
 Swiper. As you type, matching lines are filtered and the cursor moves to show
 a live preview.
 
-** Search Current File
+** 👀 Search Current File
 
 | Command            | Key Binding  | Description                  |
 |--------------------+--------------+------------------------------|
@@ -206,9 +206,26 @@ a live preview.
 Opens a quick pick showing all non-empty lines in the current file. Features:
 
 - *Live preview* - cursor moves to selected line as you browse
-- *Fuzzy matching* - type space-separated terms, all must match
-- *Match highlighting* - matching terms are highlighted in results
+- *Fuzzy matching* - type space-separated terms, all must match, in any
+  order ("bit view" finds both "bit.ly/a monthly view" and "bit.ly/b weekly view")
+- *Current line marker* - while the picker is open, the current line gets an
+  orange background with a border above and below, an orange =>= in the gutter
+  and a mark in the scrollbar
+- *Match highlighting* - matched terms are highlighted in the editor: strongly
+  (find-match color, bold) on the current line, lightly on every other matching line
 - *Cancel restores position* - press Escape to return to original location
+
+The current-line colors are theme colors you can override in =settings.json=:
+
+#+BEGIN_SRC json
+"workbench.colorCustomizations": {
+  "scimax.fuzzySearch.currentLineBackground": "#ff8c0040",
+  "scimax.fuzzySearch.currentLineBorder": "#ff8c00"
+}
+#+END_SRC
+
+Match highlights use the editor's find colors (=editor.findMatchBackground=,
+=editor.findMatchHighlightBackground=).
 
 Example workflow:
 1. Press C-s (or C-c s) to open fuzzy search
@@ -217,27 +234,29 @@ Example workflow:
 4. Press Enter to jump to selected line
 5. Press Escape to cancel and return to original position
 
-** ✅ Search Open Files
-CLOSED: [2026-01-16 Fri 20:02]
+** 👀 Search Open Files
 
 | Command                     | Key Binding | Description                    |
 |-----------------------------+-------------+--------------------------------|
 | scimax.fuzzySearchOpenFiles | C-c Shift-s | Search lines in all open files |
 
 Like fuzzy search but searches across all open buffers/files. Results are
-grouped by file with file separators.
+grouped by file with file separators. The current-line marker and match
+highlighting appear in the file you started the search from.
 
 Use this to:
 - Find text across multiple open files
 - Navigate between related files quickly
 - Review related code across different modules
 
-** ✅ Search Outline (Headings/Symbols)
-CLOSED: [2026-01-15 Thu 07:45]
+** 👀 Search Outline (Headings/Symbols)
 
 | Command                   | Key Binding | Description                 |
 |---------------------------+-------------+-----------------------------|
 | scimax.fuzzySearchOutline | C-c M-s     | Search headings and symbols |
+
+The outline search uses the same current-line marker and
+match highlighting as =scimax.fuzzySearch=.
 
 Searches only structural elements:
 
