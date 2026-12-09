@@ -388,17 +388,18 @@ In the drawing editor, use the *Show Source* button in the editor title bar
 
 * Links
 
-| Key         | Action                                                            |
-|-------------+-------------------------------------------------------------------|
-| C-c C-l     | Insert link, or edit the link at point                            |
-| C-c C-o     | Open link, or the hashtag at point                                |
-| C-u C-c C-o | Open the link in the other window                                 |
-| C-c #       | Insert a hashtag, with completion                                 |
-| Tab         | After =#= or =#ta=: complete hashtags                             |
-| <return>    | Open link (when on link)                                          |
-| F10         | Insert screenshot                                                 |
-| C-v / Cmd+V | Paste; an image or copied files go to media/ and are linked (org) |
-| C-c C-x C-v | Toggle inline image thumbnails in file                            |
+| Key         | Action                                                                  |
+|-------------+-------------------------------------------------------------------------|
+| C-c C-l     | Insert link, or edit the link at point                                  |
+| C-c C-o     | Open link, or the hashtag at point                                      |
+| C-u C-c C-o | Open the link in the other window                                       |
+| M-o         | File link actions: Finder, terminal, copy path, rename (on a file link) |
+| C-c #       | Insert a hashtag, with completion                                       |
+| Tab         | After =#= or =#ta=: complete hashtags                                   |
+| <return>    | Open link (when on link)                                                |
+| F10         | Insert screenshot                                                       |
+| C-v / Cmd+V | Paste; an image or copied files go to media/ and are linked (org)       |
+| C-c C-x C-v | Toggle inline image thumbnails in file                                  |
 
 *Note:* On macOS, =F10= requires screen recording permission. See [[file:12-image-overlays.org::*Inserting Screenshots][Inserting Screenshots]]. For pasting and dropping images and files, and the phone inbox, see [[file:50-phone-and-media.org][Phone and Media Capture]].
 

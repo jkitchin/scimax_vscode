@@ -3042,6 +3042,10 @@
         "title": "Scimax: Delete File Link (and optionally file)"
       },
       {
+        "command": "scimax.org.fileLinkActions",
+        "title": "Scimax: File Link Actions (Finder, Terminal, Copy Path...)"
+      },
+      {
         "command": "scimax.org.insertFinderLink",
         "title": "Scimax: Insert Link from Finder Selection (macOS)"
       },
@@ -5931,6 +5935,12 @@
         "key": "alt+o",
         "mac": "alt+o",
         "when": "inQuickOpen && scimax.cruciblePickerActive"
+      },
+      {
+        "command": "scimax.org.fileLinkActions",
+        "key": "alt+o",
+        "mac": "alt+o",
+        "when": "editorTextFocus && editorLangId =~ /org|markdown|quarto/ && scimax.onLink && !inQuickOpen"
       },
       {
         "command": "scimax.db.searchHeadingsActions",
@@ -10172,6 +10182,11 @@
         },
         {
           "command": "scimax.org.openLinkOtherWindow",
+          "when": "editorLangId =~ /org|markdown|quarto/ && scimax.onLink",
+          "group": "navigation@0"
+        },
+        {
+          "command": "scimax.org.fileLinkActions",
           "when": "editorLangId =~ /org|markdown|quarto/ && scimax.onLink",
           "group": "navigation@0"
         },

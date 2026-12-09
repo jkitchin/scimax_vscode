@@ -650,6 +650,7 @@ Loaded exporters are also listed in the export dispatcher (=C-c C-e=) under
 | [[cmd:scimax.org.openLinkOtherWindow]]        | Open Link at Point in Other Window        | C-u C-c C-o             |
 | [[cmd:scimax.org.storeLink]]                  | Store Link (for later insertion)          | -                       |
 | [[cmd:scimax.org.deleteFileLink]]             | Delete File Link (and optionally file)    | -                       |
+| [[cmd:scimax.org.fileLinkActions]]            | File Link Actions (Finder, terminal, ...) | M-o (on a file link)    |
 | [[cmd:scimax.org.openExcalidraw]]             | Open Excalidraw Drawing                   | (via link click)        |
 | [[cmd:scimax.excalidraw.newDrawing]]          | New Drawing (link it here and open it)    | -                       |
 | [[cmd:scimax.excalidraw.copyOrgLink]]         | Copy Heading Link for Excalidraw          | -                       |
