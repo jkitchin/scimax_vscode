@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import { getDatabase } from '../database/lazyDb';
 import { isMarkdownLike } from '../shared/markdownLike';
+import { SearchHighlighter, queryTerms, matchesAllTerms } from './searchHighlight';
 
 interface LineItem extends vscode.QuickPickItem {
     filePath: string;
@@ -38,36 +39,21 @@ function getDocumentLines(document: vscode.TextDocument): LineItem[] {
 }
 
 /**
- * Filter lines by search query with highlighting
+ * Filter lines by search query: space-separated terms, all must occur
+ * (any order, case-insensitive).
+ *
+ * Results are marked alwaysShow so VS Code's own quick-pick filter, which
+ * wants the whole query as one fuzzy match against the label, does not hide
+ * lines we matched (e.g. "bit view" on "bit.ly/x weekly view").
  */
 function filterLines(lines: LineItem[], query: string): LineItem[] {
-    if (!query || query.trim().length === 0) {
+    const terms = queryTerms(query);
+    if (terms.length === 0) {
         return lines;
     }
-
-    const lowerQuery = query.toLowerCase();
-    const queryParts = lowerQuery.split(/\s+/).filter(p => p.length > 0);
-
-    return lines.filter(item => {
-        const lowerText = item.lineText.toLowerCase();
-        // All query parts must match (AND logic for space-separated terms)
-        return queryParts.every(part => lowerText.includes(part));
-    }).map(item => {
-        // Highlight matches in the label
-        let highlightedLabel = item.label;
-        for (const part of queryParts) {
-            const regex = new RegExp(`(${escapeRegex(part)})`, 'gi');
-            highlightedLabel = highlightedLabel.replace(regex, '**$1**');
-        }
-        return {
-            ...item,
-            label: highlightedLabel
-        };
-    });
-}
-
-function escapeRegex(str: string): string {
-    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return lines
+        .filter(item => matchesAllTerms(item.lineText, terms))
+        .map(item => ({ ...item, alwaysShow: true }));
 }
 
 /**
@@ -109,7 +95,11 @@ async function fuzzySearch(): Promise<void> {
     quickPick.items = allLines;
 
     // Live preview: navigate to selected line as user browses
+    const highlighter = new SearchHighlighter(editor);
+    let shownLines: number[] = allLines.map(l => l.lineNumber);
+
     quickPick.onDidChangeActive(items => {
+        highlighter.update(quickPick.value, items[0]?.lineNumber, shownLines);
         if (items.length > 0) {
             const item = items[0];
             const position = new vscode.Position(item.lineNumber, 0);
@@ -123,7 +113,10 @@ async function fuzzySearch(): Promise<void> {
 
     // Filter lines as user types
     quickPick.onDidChangeValue(value => {
-        quickPick.items = filterLines(allLines, value);
+        const filtered = filterLines(allLines, value);
+        shownLines = filtered.map(l => l.lineNumber);
+        quickPick.items = filtered;
+        highlighter.update(value, quickPick.activeItems[0]?.lineNumber, shownLines);
     });
 
     // Handle selection
@@ -145,6 +138,7 @@ async function fuzzySearch(): Promise<void> {
                 vscode.TextEditorRevealType.InCenter
             );
         }
+        highlighter.dispose();
         quickPick.dispose();
     });
 
@@ -212,8 +206,20 @@ async function fuzzySearchOpenFiles(): Promise<void> {
     let accepted = false;
     let lastPreviewedFile: string | undefined;
 
+    // Decorations only in the editor the search started from
+    const highlighter = originalEditor ? new SearchHighlighter(originalEditor) : undefined;
+    const originalPath = originalDocument?.uri.fsPath;
+    const linesInOriginal = (lines: LineItem[]) =>
+        lines.filter(l => l.filePath === originalPath).map(l => l.lineNumber);
+    let shownLines = linesInOriginal(allLines);
+    const redraw = (active: LineItem | undefined) => {
+        const current = active?.filePath === originalPath ? active?.lineNumber : undefined;
+        highlighter?.update(quickPick.value, current, shownLines);
+    };
+
     // Live preview: show line in current editor if same file, otherwise just show file name
     quickPick.onDidChangeActive(async items => {
+        redraw(items[0] as LineItem | undefined);
         if (items.length > 0) {
             const item = items[0] as LineItem;
             // Check if this is a real line item (not a separator)
@@ -235,7 +241,9 @@ async function fuzzySearchOpenFiles(): Promise<void> {
     // Filter lines as user types
     quickPick.onDidChangeValue(value => {
         const filtered = filterLines(allLines, value);
+        shownLines = linesInOriginal(filtered);
         quickPick.items = buildItemsWithSeparators(filtered);
+        redraw(quickPick.activeItems[0] as LineItem | undefined);
     });
 
     // Handle selection
@@ -258,6 +266,7 @@ async function fuzzySearchOpenFiles(): Promise<void> {
                 vscode.TextEditorRevealType.InCenter
             );
         }
+        highlighter?.dispose();
         quickPick.dispose();
     });
 
@@ -335,7 +344,11 @@ async function fuzzySearchOutline(): Promise<void> {
     quickPick.matchOnDescription = false;
     quickPick.items = lines;
 
+    const highlighter = new SearchHighlighter(editor);
+    let shownLines: number[] = lines.map(l => l.lineNumber);
+
     quickPick.onDidChangeActive(items => {
+        highlighter.update(quickPick.value, items[0]?.lineNumber, shownLines);
         if (items.length > 0) {
             const item = items[0];
             const position = new vscode.Position(item.lineNumber, 0);
@@ -348,7 +361,10 @@ async function fuzzySearchOutline(): Promise<void> {
     });
 
     quickPick.onDidChangeValue(value => {
-        quickPick.items = filterLines(lines, value);
+        const filtered = filterLines(lines, value);
+        shownLines = filtered.map(l => l.lineNumber);
+        quickPick.items = filtered;
+        highlighter.update(value, quickPick.activeItems[0]?.lineNumber, shownLines);
     });
 
     quickPick.onDidAccept(() => {
@@ -367,6 +383,7 @@ async function fuzzySearchOutline(): Promise<void> {
                 vscode.TextEditorRevealType.InCenter
             );
         }
+        highlighter.dispose();
         quickPick.dispose();
     });
 

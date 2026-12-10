@@ -242,6 +242,24 @@
     "viewsWelcome": [],
     "colors": [
       {
+        "id": "scimax.fuzzySearch.currentLineBackground",
+        "description": "Background of the current line while a fuzzy search (C-s) picker is open",
+        "defaults": {
+          "dark": "#ff8c0040",
+          "light": "#ffb34766",
+          "highContrast": "#ff8c0060"
+        }
+      },
+      {
+        "id": "scimax.fuzzySearch.currentLineBorder",
+        "description": "Border above and below the current line while a fuzzy search (C-s) picker is open",
+        "defaults": {
+          "dark": "#ff8c00",
+          "light": "#e07b00",
+          "highContrast": "#ff8c00"
+        }
+      },
+      {
         "id": "scimax.srcBlockBackground",
         "description": "Background color for source block body",
         "defaults": {
@@ -3022,6 +3040,10 @@
       {
         "command": "scimax.org.deleteFileLink",
         "title": "Scimax: Delete File Link (and optionally file)"
+      },
+      {
+        "command": "scimax.org.fileLinkActions",
+        "title": "Scimax: File Link Actions (Finder, Terminal, Copy Path...)"
       },
       {
         "command": "scimax.org.insertFinderLink",
@@ -5913,6 +5935,12 @@
         "key": "alt+o",
         "mac": "alt+o",
         "when": "inQuickOpen && scimax.cruciblePickerActive"
+      },
+      {
+        "command": "scimax.org.fileLinkActions",
+        "key": "alt+o",
+        "mac": "alt+o",
+        "when": "editorTextFocus && editorLangId =~ /org|markdown|quarto/ && scimax.onLink && !inQuickOpen"
       },
       {
         "command": "scimax.db.searchHeadingsActions",
@@ -10154,6 +10182,11 @@
         },
         {
           "command": "scimax.org.openLinkOtherWindow",
+          "when": "editorLangId =~ /org|markdown|quarto/ && scimax.onLink",
+          "group": "navigation@0"
+        },
+        {
+          "command": "scimax.org.fileLinkActions",
           "when": "editorLangId =~ /org|markdown|quarto/ && scimax.onLink",
           "group": "navigation@0"
         },

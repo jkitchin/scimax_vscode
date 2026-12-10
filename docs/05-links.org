@@ -162,6 +162,42 @@ Click on a link or use this command to:
 - Open files in VS Code (or associated application)
 - Jump to internal targets
 
+** ⚠️ File Link Actions (M-o)
+
+With the cursor on a file link, ~M-o~ (=scimax.org.fileLinkActions=) opens a
+menu of other things to do with the linked file. Press the key in brackets to
+run an action, or pick one with the arrow keys and RET. The menu is also on
+the right-click menu as /File Link Actions/.
+
+- =o= :: Open, as ~C-c C-o~ does
+- =O= :: Open in the other window, as ~C-u C-c C-o~ does
+- =e= :: Open with the system's default app for the file type
+- =f= :: Reveal in Finder (File Explorer on Windows)
+- =t= :: Open an external terminal in the file's folder
+- =i= :: Open a VS Code integrated terminal in the file's folder
+- =d= :: Open the file's folder in dired
+- =w= :: Open the file's folder in a new VS Code window
+- =c= :: Copy the absolute path
+- =n= :: Copy the file name
+- =C= :: Copy the folder path
+- =R= :: Rename or move the file, and update the link to the new path
+- =x= :: Delete the link, and optionally the file (=scimax.org.deleteFileLink=)
+
+"The file's folder" is the folder containing the file; for a link to a
+directory it is that directory. When the linked file does not exist, the
+actions that need it (=e=, =f=, =R=) are left out, and the menu title says so.
+
+M-o works on org links (=[[file:x.pdf]]=, =[[./figs/a.png]]=, =file:~/data=,
+with any =::search= ignored) and markdown links (=[text](docs/a.md)=).
+It does not apply to web, =id:=, heading or citation links.
+
+The external terminal is the one VS Code itself uses. To choose another, set
+=terminal.external.osxExec= (for example ="iTerm.app"=),
+=terminal.external.linuxExec= or =terminal.external.windowsExec=.
+
+When a rename updates the link, the new path is written the same way as the old
+one: relative to this file, absolute, or starting with =~/=.
+
 ** 👀 Link Behavior by Type
 
 | Link Type                 | Behavior                                            |
