@@ -56,6 +56,8 @@ export type FindFileMessageFromWebview =
     | { command: 'navigateInto' }       // Tab on directory
     | { command: 'navigateUp' }         // Backspace or ".."
     | { command: 'open' }               // Enter
+    | { command: 'select'; index: number }  // Click on a row
+    | { command: 'create' }             // C-Enter / M-Enter: create the typed name
     | { command: 'action'; action: FindFileAction }  // Speed key action
     | { command: 'filter'; text: string }
     | { command: 'backspace' }          // Delete character from filter
