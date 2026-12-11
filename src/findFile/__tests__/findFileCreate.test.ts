@@ -51,6 +51,18 @@ describe('find-file create new file (C-x C-f)', () => {
         expect(manager.getSelectedEntry()?.name).toBe('scimax.org');
     });
 
+    it('selects a clicked row so Enter opens it', () => {
+        const i = manager.getState().filteredEntries.findIndex(e => e.name === 'the-best-notes.org');
+        manager.selectIndex(i);
+        expect(manager.getSelectedEntry()?.name).toBe('the-best-notes.org');
+        manager.selectIndex(99);
+        manager.selectIndex(-1);
+        expect(manager.getSelectedEntry()?.name).toBe('the-best-notes.org');
+        manager.setFilter('scmx');
+        manager.selectIndex(-1);
+        expect(manager.isCreateSelected()).toBe(true);
+    });
+
     it('creates the typed file', async () => {
         manager.setFilter('test.org');
         const created = await manager.createFile();

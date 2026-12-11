@@ -128,6 +128,10 @@ export class FindFilePanel {
                     await this.handleOpen();
                     break;
 
+                case 'select':
+                    this.manager.selectIndex(message.index);
+                    break;
+
                 case 'create':
                     await this.handleCreate();
                     break;
@@ -906,8 +910,10 @@ export class FindFilePanel {
 
                     // Event listeners
                     tr.addEventListener('click', () => {
+                        // Tell the extension too, so Enter / M-o act on this row
                         state.selectedIndex = index;
                         render();
+                        vscode.postMessage({ command: 'select', index: index });
                     });
                     tr.addEventListener('dblclick', () => {
                         if (entry.isDirectory) {

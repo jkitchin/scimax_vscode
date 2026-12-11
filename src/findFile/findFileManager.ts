@@ -401,6 +401,21 @@ export class FindFileManager {
         }
     }
 
+    /**
+     * Select a row by index (a click); -1 is the "create new file" row
+     */
+    selectIndex(index: number): void {
+        const top = this.canCreateFile() ? -1 : 0;
+        if (!Number.isInteger(index) || index < top ||
+            index >= this.state.filteredEntries.length) {
+            return;
+        }
+        if (index !== this.state.selectedIndex) {
+            this.state.selectedIndex = index;
+            this.notifyStateChange();
+        }
+    }
+
     selectFirst(): void {
         const top = this.canCreateFile() ? -1 : 0;
         if (this.state.filteredEntries.length > 0 || top < 0) {
