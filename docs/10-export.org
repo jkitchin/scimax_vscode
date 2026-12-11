@@ -1939,7 +1939,7 @@ CLOSED: [2026-01-24 Sat 17:34]
 | \vert{}      | t, nil             | t       | Include tables                                                |
 | ^            | t, nil, {}         | {}      | Sub/superscripts (default: only a_{b}/a^{b}; t: also a_b/a^b) |
 | :            | t, nil             | t       | Include fixed-width sections                                  |
-| \n           | t, nil             | nil     | Preserve line breaks                                          |
+| \n           | t, nil             | nil     | Preserve line breaks (see Line Breaks below)                  |
 
 *** Examples
 
@@ -1998,6 +1998,40 @@ file_name.txt       # → literal: file_name.txt
 H_2O is water.      # → H<sub>2</sub>O is water
 file_name.txt       # → file<sub>name</sub>.txt (probably unwanted)
 #+END_SRC
+
+*** ⚠️ Line Breaks
+
+A blank line separates paragraphs. Inside a paragraph, single newlines are
+joined into flowing text, which suits hard-wrapped prose. There are four ways
+to keep a line break:
+
+- =\\= at the end of a line :: forces one break there. Exports as =\\= in
+  LaTeX, =<br />= in HTML and a line break in Word.
+- =#+OPTIONS: \n:t= :: every newline inside a paragraph in this file becomes a
+  break. Blank lines still start new paragraphs.
+- =scimax.export.preserveLineBreaks= :: the same as =\n:t=, for every file
+  that does not set =\n:= itself. A file's =\n:nil= turns it off again.
+- =#+BEGIN_VERSE= :: keeps the breaks in one block only (addresses, poems).
+
+An explicit =\\= is never doubled: with =\n:t= on, a line that already ends
+in =\\= still gets one break, so files written for the old behavior export
+the same way. (Before this change, the newline after a =\\= made a blank
+line in the LaTeX output, so LaTeX started a new paragraph there. That is
+fixed whether or not =\n:t= is on.)
+
+#+BEGIN_SRC org
+,#+OPTIONS: \n:t
+
+Jane Doe
+Department of Chemical Engineering\\
+Carnegie Mellon University
+
+A new paragraph.
+#+END_SRC
+
+This exports as three lines, then a paragraph break. It works in LaTeX,
+Beamer, HTML, Word and Jupyter exports. Leave =\n:t= off for files whose
+prose is wrapped at a fixed width, or every wrapped line will break.
 
 ** Document Keywords
 

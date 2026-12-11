@@ -8684,6 +8684,11 @@
           "default": "{lastname}-{year}-{title}",
           "markdownDescription": "Pattern for generating BibTeX citation keys. Available placeholders:\n- `{lastname}` - First author's last name (lowercase)\n- `{Lastname}` - First author's last name (capitalized)\n- `{year}` - Publication year\n- `{title}` - First significant word from title\n- `{title:N}` - First N significant words (hyphenated, e.g., `{title:2}`)\n- `{journal}` - Journal abbreviation or name\n- `{keywords}` - First keyword\n- `{type}` - Entry type (article, book, etc.)\n\nExamples:\n- `{lastname}-{year}-{title}` → `kitchin-2015-examples`\n- `{Lastname}{year}` → `Kitchin2015`\n- `{lastname}-{title:2}-{year}` → `kitchin-machine-learning-2015`"
         },
+        "scimax.export.preserveLineBreaks": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Turn every newline inside a paragraph into a hard line break on export (LaTeX, Beamer, HTML, DOCX, Jupyter), as if each file had `#+OPTIONS: \\n:t`. A file's own `\\n:t` or `\\n:nil` overrides this. Blank lines still separate paragraphs, and an explicit `\\\\` is never doubled. Leave this off if you hard-wrap your prose."
+        },
         "scimax.export.latex.customHeader": {
           "type": "string",
           "default": "",

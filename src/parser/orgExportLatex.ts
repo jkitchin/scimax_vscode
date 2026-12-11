@@ -72,6 +72,7 @@ import {
     collectTargets,
     collectFootnotes,
     parseOptionsKeyword,
+    settleLineBreaks,
     shouldRenderAsLiteral,
 } from './orgExport';
 
@@ -801,7 +802,8 @@ export class LatexExportBackend implements ExportBackend {
         const previousAffiliated = state.currentAffiliated;
         state.currentAffiliated = paragraph.affiliated;
 
-        const content = exportObjects(paragraph.children, this, state);
+        const children = settleLineBreaks(paragraph.children, !!state.options.preserveBreaks);
+        const content = exportObjects(children, this, state);
 
         // Restore previous state
         state.currentAffiliated = previousAffiliated;

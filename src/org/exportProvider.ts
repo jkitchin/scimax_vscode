@@ -295,6 +295,13 @@ export function extractMetadata(doc: OrgDocumentNode): Partial<ExportOptions> {
         options.excludeTags.push('noexport');
     }
 
+    // Without \n: in #+OPTIONS, the setting decides whether newlines are line breaks.
+    if (options.preserveBreaks === undefined) {
+        options.preserveBreaks = vscode.workspace
+            .getConfiguration('scimax.export')
+            .get<boolean>('preserveLineBreaks', false);
+    }
+
     // Dialog notes ([fn:note-*]) are meta, not content: excluded from export by default.
     if (options.excludeNoteFootnotes === undefined) {
         options.excludeNoteFootnotes = vscode.workspace
@@ -303,6 +310,20 @@ export function extractMetadata(doc: OrgDocumentNode): Partial<ExportOptions> {
     }
 
     return options;
+}
+
+/**
+ * Whether newlines inside paragraphs become hard line breaks on export.
+ * A `\n:t` / `\n:nil` in the file's #+OPTIONS wins; otherwise the
+ * `scimax.export.preserveLineBreaks` setting decides.
+ */
+export function preserveBreaksFor(doc: OrgDocumentNode): boolean {
+    const fromFile = doc.keywords?.OPTIONS
+        ? parseOptionsKeyword(doc.keywords.OPTIONS).preserveBreaks
+        : undefined;
+    return fromFile ?? vscode.workspace
+        .getConfiguration('scimax.export')
+        .get<boolean>('preserveLineBreaks', false);
 }
 
 /**
@@ -1250,6 +1271,7 @@ async function showExportDispatcher(): Promise<void> {
                         const doc = parseOrgFast(content);
                         const docxOptions: DocxExportOptions = {
                             ...options,
+                            preserveBreaks: preserveBreaksFor(doc),
                             basePath: inputDir,
                             rawContent: content,
                         };
@@ -1265,6 +1287,7 @@ async function showExportDispatcher(): Promise<void> {
                             kernel: config.get<string>('defaultKernel', 'python3'),
                             embedImages: config.get<boolean>('embedImages', true),
                             includeResults: config.get<boolean>('includeResults', true),
+                            preserveBreaks: preserveBreaksFor(doc),
                             basePath: inputDir,
                         });
                         await fs.promises.writeFile(outputPath, result, 'utf-8');
@@ -1278,6 +1301,7 @@ async function showExportDispatcher(): Promise<void> {
                             kernel: config.get<string>('defaultKernel', 'python3'),
                             embedImages: config.get<boolean>('embedImages', true),
                             includeResults: config.get<boolean>('includeResults', true),
+                            preserveBreaks: preserveBreaksFor(doc),
                             basePath: inputDir,
                         });
                         await fs.promises.writeFile(outputPath, result, 'utf-8');
@@ -1998,6 +2022,7 @@ export function registerExportCommands(context: vscode.ExtensionContext): void {
                     kernel: config.get<string>('defaultKernel', 'python3'),
                     embedImages: config.get<boolean>('embedImages', true),
                     includeResults: config.get<boolean>('includeResults', true),
+                    preserveBreaks: preserveBreaksFor(doc),
                     basePath: inputDir,
                 };
 
