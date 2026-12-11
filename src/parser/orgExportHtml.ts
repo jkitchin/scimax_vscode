@@ -78,6 +78,7 @@ import {
     EDITMARK_CSS,
     type EditmarkExportMode,
     parseOptionsKeyword,
+    settleLineBreaks,
     shouldRenderAsLiteral,
 } from './orgExport';
 import { stripNoteFootnotes } from './orgNotes';
@@ -611,7 +612,8 @@ export class HtmlExportBackend implements ExportBackend {
     }
 
     private exportParagraph(paragraph: ParagraphElement, state: ExportState): string {
-        const content = exportObjects(paragraph.children, this, state);
+        const children = settleLineBreaks(paragraph.children, !!state.options.preserveBreaks);
+        const content = exportObjects(children, this, state);
         const affiliated = paragraph.affiliated;
         const caption = this.captionHtml(affiliated, state);
         const id = affiliated?.name ? ` id="${escapeString(affiliated.name, 'html')}"` : '';

@@ -63,6 +63,8 @@ import { stripNoteFootnotes } from './orgNotes';
 import {
     createExportState,
     exportObjects,
+    parseOptionsKeyword,
+    settleLineBreaks,
     shouldExport,
     shouldRenderAsLiteral,
 } from './orgExport';
@@ -276,8 +278,12 @@ export class IpynbExportBackend implements ExportBackend {
      * Export a complete document to Jupyter Notebook format
      */
     exportDocument(doc: OrgDocumentNode, options?: Partial<IpynbExportOptions>): string {
+        // #+OPTIONS: in the file, then explicit options on top (as in the HTML backend)
+        const optionsKeyword = doc.keywords?.['OPTIONS'];
+        const parsedOptions = optionsKeyword ? parseOptionsKeyword(optionsKeyword) : {};
         const opts: IpynbExportOptions = {
             ...DEFAULT_IPYNB_OPTIONS,
+            ...parsedOptions,
             ...options,
             backend: 'ipynb',
         };
@@ -626,7 +632,8 @@ export class IpynbExportBackend implements ExportBackend {
      * Process a paragraph
      */
     private processParagraph(paragraph: ParagraphElement, state: IpynbExportState): void {
-        const text = this.objectsToMarkdown(paragraph.children || [], state);
+        const children = settleLineBreaks(paragraph.children || [], !!state.options.preserveBreaks);
+        const text = this.objectsToMarkdown(children, state);
         if (text.trim()) {
             state.markdownBuffer.push(text);
             state.markdownBuffer.push('');

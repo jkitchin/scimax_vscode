@@ -88,6 +88,12 @@ const DEFAULT_DOCX_OPTIONS: DocxExportOptions = {
 function preprocessOrgForExport(content: string, opts: DocxExportOptions): string {
     let result = content;
 
+    // Pandoc honors org's \n:t (and does not double an explicit \\), so when
+    // line breaks are preserved by setting rather than by the file, say so.
+    if (opts.preserveBreaks) {
+        result = `#+OPTIONS: \\n:t\n${result}`;
+    }
+
     // Remove statistics cookies [1/3] [50%] when includePlanning is false
     if (opts.includePlanning === false) {
         // Match statistics cookies in headlines - they appear after the title text

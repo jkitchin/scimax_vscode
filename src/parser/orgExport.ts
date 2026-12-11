@@ -544,6 +544,85 @@ export function exportObjects(
     return objects.map(obj => backend.exportObject(obj, state)).join('');
 }
 
+/** Inline markup whose text may span source lines. */
+const LINE_SPANNING_MARKUP = new Set(['bold', 'italic', 'underline', 'strike-through']);
+
+/**
+ * Settle the line breaks of a paragraph's inline objects before export.
+ *
+ * An explicit `\\` already ends its line, so the newline that follows it in
+ * the source is dropped (otherwise LaTeX would see `\\` plus a blank line, a
+ * paragraph break). With `preserveBreaks` (`#+OPTIONS: \n:t` or the
+ * `scimax.export.preserveLineBreaks` setting) every other newline inside the
+ * paragraph becomes a line break too, so `\\` and `\n:t` together give one
+ * break, not two. Returns new objects; the input is not changed.
+ */
+export function settleLineBreaks(objects: OrgObject[], preserveBreaks: boolean): OrgObject[] {
+    const inserted = new WeakSet<OrgObject>();
+    const ctx = { afterBreak: false };
+
+    const walk = (list: OrgObject[]): OrgObject[] => {
+        const out: OrgObject[] = [];
+        for (const obj of list) {
+            if (obj.type === 'line-break') {
+                out.push(obj);
+                ctx.afterBreak = true;
+                continue;
+            }
+            if (obj.type === 'plain-text') {
+                const original = (obj as PlainTextObject).properties.value;
+                let value = original;
+                if (ctx.afterBreak) {
+                    value = value.replace(/^[ \t]*\n/, '');
+                }
+                ctx.afterBreak = false;
+                const withValue = (v: string): PlainTextObject => (
+                    v === original ? obj as PlainTextObject
+                        : { ...(obj as PlainTextObject), properties: { ...(obj as PlainTextObject).properties, value: v } }
+                );
+                if (!preserveBreaks || !value.includes('\n')) {
+                    if (value) out.push(withValue(value));
+                    continue;
+                }
+                const lines = value.split('\n');
+                lines.forEach((line, i) => {
+                    if (i > 0) {
+                        const br: OrgObject = { type: 'line-break', range: obj.range, postBlank: 0 };
+                        inserted.add(br);
+                        out.push(br);
+                    }
+                    const text = i < lines.length - 1 ? line.replace(/[ \t]+$/, '') : line;
+                    if (text) out.push(withValue(text));
+                });
+                continue;
+            }
+            ctx.afterBreak = false;
+            if (LINE_SPANNING_MARKUP.has(obj.type) && obj.children) {
+                out.push({ ...obj, children: walk(obj.children) });
+                ctx.afterBreak = false;
+                continue;
+            }
+            out.push(obj);
+        }
+        return out;
+    };
+
+    const result = walk(objects);
+    // A newline at the very end of a paragraph is not a break.
+    while (result.length > 0) {
+        const last = result[result.length - 1];
+        if (inserted.has(last)) {
+            result.pop();
+        } else if (last.type === 'plain-text' && !(last as PlainTextObject).properties.value.trim()
+            && result.length > 1 && inserted.has(result[result.length - 2])) {
+            result.pop();
+        } else {
+            break;
+        }
+    }
+    return result;
+}
+
 // =============================================================================
 // Pre-processing Utilities
 // =============================================================================

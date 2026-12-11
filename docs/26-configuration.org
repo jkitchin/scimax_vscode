@@ -1058,6 +1058,19 @@ inserted in the bracketed form: a plain org link ends at the first space, so
 
 Configure LaTeX and PDF export options.
 
+** ⚠️ scimax.export.preserveLineBreaks
+
+- Type :: boolean
+- Default :: =false=
+- Effect :: turns every newline inside a paragraph into a hard line break on
+  export (LaTeX, Beamer, HTML, Word, Jupyter), as if the file had
+  =#+OPTIONS: \n:t=. A file's own =\n:t= or =\n:nil= wins over the setting.
+  An explicit =\\= is never doubled.
+
+Turn it on if you write one sentence or one line per source line. Leave it off
+if you hard-wrap prose. See [[file:10-export.org::*Line Breaks][Line Breaks]] in
+the export guide.
+
 ** LaTeX Export Settings
 
 | Setting                             | Type   | Default           | Description                      |

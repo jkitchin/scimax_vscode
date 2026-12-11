@@ -311,6 +311,13 @@ function extractMetadata(doc: OrgDocumentNode): Partial<ExportOptions> {
         }
     }
 
+    // Without \n: in #+OPTIONS, the setting decides whether newlines are line breaks.
+    if (options.preserveBreaks === undefined) {
+        options.preserveBreaks = vscode.workspace
+            .getConfiguration('scimax.export')
+            .get<boolean>('preserveLineBreaks', false);
+    }
+
     return options;
 }
 
