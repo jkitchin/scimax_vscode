@@ -26,9 +26,18 @@ jobs:
           cache: 'npm'
 
       - name: Install Pandoc
+        if: runner.os != 'Windows'
         uses: pandoc/actions/setup@v1
         with:
           version: 3.1.11
+
+      # pandoc/actions/setup unzips with `unzip`, which the Windows runner
+      # image no longer ships, so install from Chocolatey there instead.
+      - name: Install Pandoc (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          choco install pandoc --version=3.1.11 -y --no-progress
+          echo "C:\Program Files\Pandoc" >> $env:GITHUB_PATH
 
       - name: Install dependencies
         run: npm ci
