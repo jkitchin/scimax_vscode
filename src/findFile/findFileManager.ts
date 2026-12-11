@@ -208,17 +208,44 @@ export class FindFileManager {
             });
         }
 
-        // Reset selection if out of bounds
-        if (this.state.selectedIndex >= this.state.filteredEntries.length) {
+        // Select the "create new file" row (index -1) when the typed text
+        // reads as a new file name; otherwise keep the selection in bounds.
+        if (this.prefersCreate()) {
+            this.state.selectedIndex = -1;
+        } else if (this.state.selectedIndex < 0 && !this.canCreateFile()) {
+            this.state.selectedIndex = 0;
+        } else if (this.state.selectedIndex >= this.state.filteredEntries.length) {
             this.state.selectedIndex = Math.max(0, this.state.filteredEntries.length - 1);
+        } else if (this.state.selectedIndex < 0) {
+            this.state.selectedIndex = 0;
         }
+    }
+
+    /**
+     * Whether Enter should create the typed file rather than open a match:
+     * nothing matches, or the text looks like a file name (one word with a
+     * dot) that no entry contains, so the matches are only scattered
+     * fuzzy hits such as "test.org" against "the-best-notes.org".
+     */
+    prefersCreate(): boolean {
+        if (!this.canCreateFile()) return false;
+        if (this.state.filteredEntries.length === 0) return true;
+        const text = this.state.filterText.trim().toLowerCase();
+        if (/\s/.test(text) || !text.includes('.') || text === '..') return false;
+        return !this.state.filteredEntries.some(e => e.name.toLowerCase().includes(text));
+    }
+
+    /** Whether the "create new file" row is selected. */
+    isCreateSelected(): boolean {
+        return this.state.selectedIndex < 0 && this.canCreateFile();
     }
 
     /**
      * Check if the current filter would create a new file (no exact match exists)
      */
     canCreateFile(): boolean {
-        if (!this.state.filterText || this.state.filterText.trim() === '') {
+        const text = this.state.filterText.trim();
+        if (text === '' || text === '.' || text === '..') {
             return false;
         }
         // Check if any entry matches the filter text exactly
@@ -362,7 +389,9 @@ export class FindFileManager {
      * Move selection
      */
     moveSelection(delta: number): void {
-        const newIndex = Math.max(0, Math.min(
+        // Index -1 is the "create new file" row above the entries
+        const top = this.canCreateFile() ? -1 : 0;
+        const newIndex = Math.max(top, Math.min(
             this.state.filteredEntries.length - 1,
             this.state.selectedIndex + delta
         ));
@@ -373,8 +402,9 @@ export class FindFileManager {
     }
 
     selectFirst(): void {
-        if (this.state.filteredEntries.length > 0) {
-            this.state.selectedIndex = 0;
+        const top = this.canCreateFile() ? -1 : 0;
+        if (this.state.filteredEntries.length > 0 || top < 0) {
+            this.state.selectedIndex = top;
             this.notifyStateChange();
         }
     }
