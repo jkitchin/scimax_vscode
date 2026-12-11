@@ -17,7 +17,7 @@ Find File provides Emacs-style file navigation in VS Code. It displays a filtera
 
 From a dired buffer, ~C-x C-f~ and ~C-x 5 f~ start in the directory dired shows.
 
-** Navigation
+** 👀 Navigation
 
 | Key                   | Action                                                              |
 |-----------------------+---------------------------------------------------------------------|
@@ -26,6 +26,7 @@ From a dired buffer, ~C-x C-f~ and ~C-x 5 f~ start in the directory dired shows.
 | ~Tab~                 | Enter selected directory (navigate within panel)                    |
 | ~Backspace~           | Go to parent directory (or delete filter character)                 |
 | ~Enter~               | Open file in editor, or open directory as a project in a new window |
+| ~C-Enter~ / ~M-Enter~ | Create a file named by the filter text and open it                  |
 | ~PageUp~ / ~PageDown~ | Move selection by 10                                                |
 | ~Home~ / ~End~        | Jump to first/last entry                                            |
 
@@ -38,6 +39,24 @@ Simply type to filter the file list. The filter uses fuzzy matching - characters
 | /any character/ | Add to filter                                           |
 | ~Backspace~     | Remove last filter character (or go to parent if empty) |
 | ~C-u~           | Clear filter                                            |
+
+** ⚠️ Creating a New File
+
+Type a name that does not exist and press ~Enter~ to create an empty file in
+the current directory and open it.
+
+When the typed name has no exact match, a =[Create new file: NAME]= row sits
+above the matches:
+
+- Selected for you :: when nothing matches, or when the text looks like a file
+  name (one word containing a dot) that no entry contains, e.g. =test.org= when
+  only =the-best-notes.org= fuzzy-matches.  ~Enter~ creates the file.
+- Otherwise :: the first match stays selected (so abbreviations like =scmx=
+  still open =scimax.org=).  Press ~Up~ to reach the create row, or ~C-Enter~ /
+  ~M-Enter~ to create the typed name directly.
+
+Names containing =/= are refused; the file is created only inside the current
+directory.
 
 ** Toggle Hidden Files
 

@@ -128,6 +128,10 @@ export class FindFilePanel {
                     await this.handleOpen();
                     break;
 
+                case 'create':
+                    await this.handleCreate();
+                    break;
+
                 case 'action':
                     await this.executeAction(message.action);
                     break;
@@ -163,21 +167,9 @@ export class FindFilePanel {
     private async handleOpen(): Promise<void> {
         const entry = this.manager.getSelectedEntry();
 
-        // If no entry selected but we have filter text, try to create the file
-        if (!entry || this.manager.getState().filteredEntries.length === 0) {
-            if (this.manager.canCreateFile()) {
-                try {
-                    const filePath = await this.manager.createFile();
-                    if (filePath) {
-                        this.dispose();
-                        await this.openFile(filePath, this.openInNewWindow);
-                        return;
-                    }
-                } catch (error: any) {
-                    this.sendMessage({ command: 'error', message: `Failed to create file: ${error.message}` });
-                    return;
-                }
-            }
+        // The "create new file" row is selected, or nothing matches the typed name
+        if (this.manager.isCreateSelected() || !entry) {
+            await this.handleCreate();
             return;
         }
 
@@ -198,6 +190,30 @@ export class FindFilePanel {
             // Open file in editor and close panel
             this.dispose();
             await this.openFile(entry.path, this.openInNewWindow);
+        }
+    }
+
+    /**
+     * Create a file named by the filter text in the current directory and
+     * open it; reports why when the name is taken or invalid.
+     */
+    private async handleCreate(): Promise<void> {
+        if (!this.manager.canCreateFile()) {
+            const text = this.manager.getState().filterText.trim();
+            this.sendMessage({
+                command: 'info',
+                message: text ? `${text} already exists` : 'Type a file name to create'
+            });
+            return;
+        }
+        try {
+            const filePath = await this.manager.createFile();
+            if (filePath) {
+                this.dispose();
+                await this.openFile(filePath, this.openInNewWindow);
+            }
+        } catch (error: any) {
+            this.sendMessage({ command: 'error', message: `Failed to create file: ${error.message}` });
         }
     }
 
@@ -668,6 +684,7 @@ export class FindFilePanel {
     <div class="status-bar">
         <span class="clickable" id="btn-tab"><kbd>Tab</kbd> enter dir</span> |
         <span class="clickable" id="btn-enter"><kbd>Enter</kbd> open</span> |
+        <span><kbd>C-Enter</kbd> create</span> |
         <span class="clickable" id="btn-actions"><kbd>M-o</kbd> actions</span> |
         <span class="clickable" id="btn-backspace"><kbd>Backspace</kbd> up/clear</span> |
         <span class="clickable" id="btn-hidden"><kbd>.</kbd> hidden</span> |
@@ -833,10 +850,10 @@ export class FindFilePanel {
             const tbody = document.getElementById('file-body');
             tbody.innerHTML = '';
 
-            // Show "Create new file" option if applicable
-            if (state.canCreateFile && state.filteredEntries.length === 0) {
+            // "Create new file" row above the matches (selectedIndex -1)
+            if (state.canCreateFile) {
                 const tr = document.createElement('tr');
-                tr.className = 'file-row selected create-new';
+                tr.className = 'file-row create-new' + (state.selectedIndex < 0 ? ' selected' : '');
                 tr.dataset.createNew = 'true';
 
                 const iconTd = document.createElement('td');
@@ -855,14 +872,12 @@ export class FindFilePanel {
                 tr.appendChild(sizeTd);
 
                 tr.addEventListener('click', () => {
-                    vscode.postMessage({ command: 'open' });
-                });
-                tr.addEventListener('dblclick', () => {
-                    vscode.postMessage({ command: 'open' });
+                    vscode.postMessage({ command: 'create' });
                 });
 
                 tbody.appendChild(tr);
-            } else {
+            }
+            {
                 state.filteredEntries.forEach((entry, index) => {
                     const tr = document.createElement('tr');
                     tr.className = 'file-row' + (index === state.selectedIndex ? ' selected' : '');
@@ -973,7 +988,14 @@ export class FindFilePanel {
                 return;
             }
 
-            // Enter - open
+            // C-Enter / M-Enter - create the typed name even when files match
+            if (e.key === 'Enter' && (e.ctrlKey || e.altKey || e.metaKey)) {
+                e.preventDefault();
+                vscode.postMessage({ command: 'create' });
+                return;
+            }
+
+            // Enter - open (or create, on the create row)
             if (e.key === 'Enter') {
                 e.preventDefault();
                 vscode.postMessage({ command: 'open' });
