@@ -943,13 +943,13 @@ This package almost achieves feature parity with Emacs Scimax. If there are feat
 
 | Metric              | Count    |
 |---------------------|----------|
-| TypeScript files    | 647      |
-| Lines of TypeScript | ~248,000 |
-| Test files          | 236      |
-| Unit tests          | 4523     |
-| Documentation files | 58       |
-| Commands            | 1660     |
-| Keybindings         | 539      |
+| TypeScript files    | 682      |
+| Lines of TypeScript | ~259,000 |
+| Test files          | 253      |
+| Unit tests          | 4743     |
+| Documentation files | 61       |
+| Commands            | 1701     |
+| Keybindings         | 544      |
 
 ### Supported Languages (Babel Execution)
 

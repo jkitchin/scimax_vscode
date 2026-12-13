@@ -242,7 +242,7 @@ Deep Learning Overview (score: 10.21)
   "...introduction to machine learning and..."
 #+end_example
 
-** 👀 Export
+** Export
 
 Export org files to HTML, LaTeX, PDF, Beamer, or a Marp deck, and convert
 Markdown files to org.

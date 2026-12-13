@@ -639,7 +639,7 @@ Creates structure:
 [2026-01-13 Mon 14:35]
 #+end_src
 
-* ⚠️ Capture From the Browser
+* Capture From the Browser
 
 Three bookmarklets send the page you are reading in the browser to
 Scimax, the way org-protocol does for Emacs. Each opens a
@@ -647,7 +647,7 @@ Scimax, the way org-protocol does for Emacs. Each opens a
 to open Visual Studio Code, and then Scimax shows you what it will insert
 before it inserts anything.
 
-** ⚠️ The Bookmarklets
+** The Bookmarklets
 
 - Scimax Capture :: Selected text becomes a =#+begin_quote= block under a
   heading that links to the page, with the date and time. Select nothing
@@ -674,7 +674,7 @@ New entries go to the first file in =scimax.ref.bibliographyFiles=, or
 else to an open =.bib= file. The citation uses your
 =scimax.ref.citationSyntax= and =scimax.ref.defaultCiteStyle= settings.
 
-** ⚠️ Installing a Bookmarklet
+** Installing a Bookmarklet
 
 1. Run =Scimax: Copy Browser Capture Bookmarklet=
    (=scimax.capture.copyBookmarklet=) and pick one. It is copied to the
@@ -704,7 +704,7 @@ Scimax Store Link:
 javascript:(()=>{const d={url:location.href,title:document.title,text:String(getSelection()).slice(0,20000)};const b=new TextEncoder().encode(JSON.stringify(d));let s='';b.forEach(c=>{s+=String.fromCharCode(c)});location.href='vscode://jkitchin.scimax-vscode/store-link?data='+btoa(s).replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'');})()
 #+end_src
 
-** ⚠️ What the Links Carry
+** What the Links Carry
 
 The bookmarklet packs the page address, title, selected text and DOI into
 one =data= parameter: UTF-8 JSON in base64url. That survives VS Code
@@ -717,7 +717,7 @@ or =%=:
 vscode://jkitchin.scimax-vscode/store-link?url=https://orgmode.org&title=Org
 #+end_example
 
-** ⚠️ Safety
+** Safety
 
 Any web page can open a =vscode://= link, so Scimax treats these links as
 untrusted:
@@ -1277,7 +1277,7 @@ All captured content is indexed and searchable via the database.
 
 See [[file:18-database-search.org][Database Search Documentation]] for details.
 
-** 👀 Quick Links
+** Quick Links
 
 - [[file:19-references.org][References]] (where the Cite bookmarklet adds papers)
 - [[file:05-links.org][Links]] (stored links and Insert Link)

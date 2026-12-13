@@ -197,7 +197,7 @@ Fuzzy search provides incremental search with live preview, inspired by Emacs
 Swiper. As you type, matching lines are filtered and the cursor moves to show
 a live preview.
 
-** 👀 Search Current File
+** Search Current File
 
 | Command            | Key Binding  | Description                  |
 |--------------------+--------------+------------------------------|
@@ -234,7 +234,7 @@ Example workflow:
 4. Press Enter to jump to selected line
 5. Press Escape to cancel and return to original position
 
-** 👀 Search Open Files
+** Search Open Files
 
 | Command                     | Key Binding | Description                    |
 |-----------------------------+-------------+--------------------------------|
@@ -249,7 +249,7 @@ Use this to:
 - Navigate between related files quickly
 - Review related code across different modules
 
-** 👀 Search Outline (Headings/Symbols)
+** Search Outline (Headings/Symbols)
 
 | Command                   | Key Binding | Description                 |
 |---------------------------+-------------+-----------------------------|

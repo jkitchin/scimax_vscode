@@ -1999,7 +1999,7 @@ H_2O is water.      # → H<sub>2</sub>O is water
 file_name.txt       # → file<sub>name</sub>.txt (probably unwanted)
 #+END_SRC
 
-*** ⚠️ Line Breaks
+*** Line Breaks
 
 A blank line separates paragraphs. Inside a paragraph, single newlines are
 joined into flowing text, which suits hard-wrapped prose. There are four ways

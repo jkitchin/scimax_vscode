@@ -378,7 +378,7 @@ Maintenance:
 2. Press s to perform full-text search
 3. Enter your search query
 
-** 👀 Applications Menu (scimax.applications)
+** Applications Menu (scimax.applications)
 
 Open things outside the editor, mirroring the applications hydra from Emacs
 scimax.

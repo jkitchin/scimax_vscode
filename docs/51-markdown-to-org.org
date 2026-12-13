@@ -5,7 +5,7 @@
 #+OPTIONS: toc:2 num:t
 #+TODO: ⚠️ 👀 | ✅
 
-* ⚠️ Overview
+* Overview
 
 Scimax converts Markdown files to org-mode with its own converter, so Pandoc
 is not needed. It reads CommonMark and GitHub-flavoured Markdown, plus the
@@ -19,7 +19,7 @@ the agenda, Babel execution, org-ref citations and org export.
 The converter never writes over the Markdown file: =notes.md= becomes
 =notes.org= beside it.
 
-* ⚠️ In VS Code
+* In VS Code
 
 Open a Markdown file and press =C-c C-e= (~scimax.markdown.exportMenu~), then
 =o= for the org submenu:
@@ -36,7 +36,7 @@ exists you are asked before it is overwritten.
 Citations are written in the syntax set by ~scimax.ref.citationSyntax~
 (=org-ref-v3= by default; =org-ref-v2= and =org-cite= are the alternatives).
 
-* ⚠️ From the Command Line
+* From the Command Line
 
 =scimax export= converts a Markdown file to org when its name ends in =.md=,
 =.markdown=, =.qmd= or =.Rmd= (=--format org= says so explicitly):
@@ -76,7 +76,7 @@ for f in notes/*.md; do scimax export "$f" --rewrite-links; done
 Put the options after the file name: =scimax export --h1-title README.md=
 would read =README.md= as the value of =--h1-title=.
 
-* ⚠️ What Converts to What
+* What Converts to What
 
 ** Document
 
@@ -181,7 +181,7 @@ Lines in source blocks that start with =*= or =#+= are escaped with a comma, as
 org requires. Common language names are mapped to their org-babel names
 (=py= → =python=, =js= → =js=, =r= → =R=, =cpp= → =C++=, =elisp= → =emacs-lisp=).
 
-* ⚠️ Limitations
+* Limitations
 
 - Raw HTML other than the tags listed above is kept as HTML export snippets, so
   it shows in HTML export only.

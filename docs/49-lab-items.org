@@ -2,7 +2,7 @@
 #+STARTUP: showall
 #+TODO: ⚠️ 👀 | ✅
 
-* ⚠️ Lab Items
+* Lab Items
 
 Physical things in a lab (samples, reagents, instruments, cell lines, ...)
 get short IDs such as =S-7K3QX9=. Each item has a record: an org heading
@@ -25,7 +25,7 @@ that copy the ID or link or print a label. Print labels, stick them on the
 vials, and a scan of the QR code gives back the ID (or a URL, see
 "What the QR Code Holds" below).
 
-** ⚠️ ID Format
+** ID Format
 
 An ID is a kind prefix, a hyphen and six random characters: =S-7K3QX9=,
 =R-E30Q97=, =INST-MDEMYQ=.
@@ -43,7 +43,7 @@ An ID is a kind prefix, a hyphen and six random characters: =S-7K3QX9=,
 =item:= links also accept IDs made elsewhere (letters, digits, =.=, =_=
 and =-=), so you can link items whose IDs came from another system.
 
-** ⚠️ Making IDs
+** Making IDs
 
 | Command                    | What it does                                                                                                                                    |
 |----------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -59,7 +59,7 @@ copies its link instead.
 Choose *Other prefix…* in the kind list for a one-off prefix. To make it a
 kind, add it to ~scimax.item.kinds~.
 
-*** ⚠️ Many at Once
+*** Many at Once
 
 [[cmd:scimax.item.newBatch]] asks for a kind, how many (up to 500) and a
 title pattern, then writes one record heading per item:
@@ -82,7 +82,7 @@ notification offers to print all the labels on one page.
 ...
 #+end_src
 
-** ⚠️ Hover, Follow and Copy
+** Hover, Follow and Copy
 
 Hovering over an =item:= link, or the ID on an =:ITEM_ID:= line, shows:
 
@@ -115,7 +115,7 @@ reads the org and Markdown files in the workspace instead.
 These commands use the item at the cursor. Elsewhere they show the known
 items to pick from; you can also type or scan an ID into the picker.
 
-*** ⚠️ Where Used
+*** Where Used
 
 [[cmd:scimax.item.whereUsed]] is the item's history: the record first, then
 each link to it in org and Markdown files, labelled with the heading the
@@ -123,7 +123,7 @@ link is under (an experiment, a journal day) and showing the line. A
 journal entry for each experiment that links the samples it used gives a
 full chain of custody for free.
 
-** ⚠️ Scanning Labels
+** Scanning Labels
 
 A USB or Bluetooth barcode scanner types what the QR code holds and presses
 Enter, like a keyboard. Two commands keep an input open so you can scan one
@@ -140,7 +140,7 @@ of it), or an =item:= link. Text that holds no ID is reported and nothing
 happens. Typing an ID works too, and [[cmd:scimax.item.goto]] accepts a
 scanned label the same way.
 
-** ⚠️ Duplicate and Missing IDs
+** Duplicate and Missing IDs
 
 Two problems are flagged in the editor (Problems panel and squiggles):
 
@@ -161,7 +161,7 @@ flagged when the database is available, since records in files that are
 not open cannot be seen without it. Turn both checks off with
 ~scimax.item.diagnostics~.
 
-** ⚠️ Printing Labels
+** Printing Labels
 
 [[cmd:scimax.item.printLabels]] writes a page of labels and opens it in your
 browser, with the print dialog open (turn that off with
@@ -176,7 +176,7 @@ record's title and any extra fields. Which items it prints:
 Print at 100% scale (turn off "fit to page"). The dashed outlines on screen
 do not print.
 
-*** ⚠️ Layouts
+*** Layouts
 
 ~scimax.item.label.layout~ chooses how labels sit on the paper:
 
@@ -197,7 +197,7 @@ differ by a millimetre or so.
 For a label printer (Brother, Dymo, Zebra), choose =roll=, set the width
 and height to the label's, and pick the same paper size in the print dialog.
 
-*** ⚠️ Label Content
+*** Label Content
 
 Labels narrower than about 1.6 times their height (tube tops, cap labels)
 put the QR code above the ID; wider ones put the ID and text beside it.
@@ -208,7 +208,7 @@ title. For example ~["ITEM_KIND", "OWNER", "DATE"]~ prints the kind, the
 owner and the =DATE= property; =DATE= prints today's date when the record
 has no =DATE= property.
 
-** ⚠️ What the QR Code Holds
+** What the QR Code Holds
 
 By default the QR code holds the bare ID, so a scanner types =S-7K3QX9=
 into whatever has the focus: a search box, a spreadsheet, or VS Code.
@@ -225,7 +225,7 @@ replaced by the ID:
 In a URL the ID is percent-encoded. Change the template before printing
 labels: it is baked into the printed codes.
 
-** ⚠️ Export
+** Export
 
 An =item:= link exports as the ID in monospace (=<code>= in HTML,
 =\texttt= in LaTeX), or as its description when it has one. It is not a
@@ -233,7 +233,7 @@ hyperlink, since the record usually is not part of the exported document.
 A bare =item:S-7K3QX9.= at the end of a sentence leaves the period out of
 the ID.
 
-** ⚠️ Settings
+** Settings
 
 | Setting                       | Default                                    | Description                                     |
 |-------------------------------+--------------------------------------------+-------------------------------------------------|

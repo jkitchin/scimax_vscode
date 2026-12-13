@@ -1058,7 +1058,7 @@ inserted in the bracketed form: a plain org link ends at the first space, so
 
 Configure LaTeX and PDF export options.
 
-** ⚠️ scimax.export.preserveLineBreaks
+** scimax.export.preserveLineBreaks
 
 - Type :: boolean
 - Default :: =false=
@@ -1551,7 +1551,7 @@ Configure the project-based notebook system.
   open in VS Code, TODO status on linked shapes); =pomdtr= is the Excalidraw
   Editor extension. =.excalidraw.png= always opens in the extension.
 
-*** ⚠️ scimax.links.openExternally
+*** scimax.links.openExternally
 
 - *Type*: array of strings
 - *Default*: Office, OpenDocument and iWork documents, Visio, Publisher,
@@ -1658,7 +1658,7 @@ Configure the Hydra menu system for quick command access.
 }
 #+end_src
 
-* 👀 Highlighting Settings
+* Highlighting Settings
 
 Configure the visual decoration of org headings, tables and source blocks.
 
@@ -1703,7 +1703,7 @@ The matching foreground colors for each heading level are exposed as the
 =orgHeading1= ... =orgHeading6= semantic token types and can be themed via
 =editor.semanticTokenColorCustomizations=.
 
-*** ⚠️ scimax.highlighting.tableStripes
+*** scimax.highlighting.tableStripes
 
 - *Type*: boolean
 - *Default*: =true=
@@ -1715,7 +1715,7 @@ The color is the theme color =scimax.tableStripeBackground=, drawn over
 =scimax.tableBackground=. It is translucent black by default, so it darkens
 the row.
 
-*** ⚠️ scimax.highlighting.tableCurrentRow
+*** scimax.highlighting.tableCurrentRow
 
 - *Type*: boolean
 - *Default*: =true=
@@ -2122,6 +2122,22 @@ CLOSED: [2026-10-02 Fri 06:59]
 }
 #+end_src
 
+*** ⚠️ scimax.team.defaultCapacity
+
+- *Type*: string
+- *Default*: empty
+- *Description*: Capacity the team view assumes for a =:person:= heading
+  without a =:CAPACITY:= property, such as =40h/week=, =4d/week= or =80%=.
+  Empty means unknown: the person's load is shown without a capacity to
+  compare it to. See [[file:03.6-project-management.org][Project Management]].
+
+*Example*:
+#+begin_src json
+{
+  "scimax.team.defaultCapacity": "40h/week"
+}
+#+end_src
+
 * Image Overlay Settings
 
 Configure inline image thumbnails in org-mode files.
@@ -2497,7 +2513,7 @@ See [[file:44-marp.org::*Writing Slides in Org][Writing Slides in Org]].
 
 See [[file:37-dired.org::*Git Status and Version Control][Dired: Git Status and Version Control]].
 
-* ⚠️ Media and Phone Inbox Settings
+* Media and Phone Inbox Settings
 
 | Setting                     | Type    | Default | Description                                                       |
 |-----------------------------+---------+---------+-------------------------------------------------------------------|
@@ -2510,7 +2526,7 @@ See [[file:37-dired.org::*Git Status and Version Control][Dired: Git Status and 
 
 See [[file:50-phone-and-media.org][Phone and Media Capture]].
 
-* ⚠️ Lab Item Settings
+* Lab Item Settings
 
 | Setting                     | Type    | Default                              | Description                                                  |
 |-----------------------------+---------+--------------------------------------+--------------------------------------------------------------|

@@ -162,7 +162,7 @@ Click on a link or use this command to:
 - Open files in VS Code (or associated application)
 - Jump to internal targets
 
-** ⚠️ File Link Actions (M-o)
+** File Link Actions (M-o)
 
 With the cursor on a file link, ~M-o~ (=scimax.org.fileLinkActions=) opens a
 menu of other things to do with the linked file. Press the key in brackets to
@@ -198,7 +198,7 @@ The external terminal is the one VS Code itself uses. To choose another, set
 When a rename updates the link, the new path is written the same way as the old
 one: relative to this file, absolute, or starting with =~/=.
 
-** 👀 Link Behavior by Type
+** Link Behavior by Type
 
 | Link Type                 | Behavior                                            |
 |---------------------------+-----------------------------------------------------|
@@ -339,7 +339,7 @@ dired ([[cmd:scimax.dired.open]]) instead of the "this is a directory" page VS
 Code would otherwise show. This works for Ctrl+click, =C-c C-o=, and links in
 the agenda hover preview.
 
-** ⚠️ Office Documents and Other Files VS Code Cannot Open
+** Office Documents and Other Files VS Code Cannot Open
 :PROPERTIES:
 :CUSTOM_ID: open-externally
 :END:
@@ -371,7 +371,7 @@ for example =pdf= to read PDFs in Preview or Acrobat rather than in VS Code:
 
 Setting the list replaces the default, so include every extension you want.
 
-*** ⚠️ Opening from the Explorer
+*** Opening from the Explorer
 
 Clicking one of these files in the Explorer, or opening it with Quick Open,
 also sends it to the system's default app instead of showing VS Code's "The

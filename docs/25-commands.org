@@ -431,7 +431,7 @@ in =latex-profiles.json= or settings. See [[file:10-export.org::*Build Profiles]
 | [[cmd:scimax.org.exportMarpOpen]]    | Export to Marp slides and open    | C-c C-e m S        |
 | [[cmd:scimax.org.exportMarpPresent]] | Export to Marp slides and present | C-c C-e m p        |
 
-** 👀 Markdown File Export
+** Markdown File Export
 
 Export markdown (=.md=) files to org with scimax's own converter, and to other formats via Pandoc. Complements the org-to-markdown export above — these commands operate on markdown source files. See [[file:51-markdown-to-org.org][Markdown to Org]].
 
@@ -818,7 +818,7 @@ CLOSED: [2026-11-09 Mon 08:15]
 | [[cmd:scimax.db.searchByProperty]]| Search by Property          | -                  |
 | [[cmd:scimax.db.searchAdvanced]] | Advanced Search (Full Pipeline) | -               |
 
-** ⚠️ Lab Items
+** Lab Items
 
 See [[file:49-lab-items.org][Lab Items]].
 
@@ -1521,7 +1521,7 @@ CLOSED: [2026-01-21 Wed 11:36]
 | [[cmd:scimax.checkLatexTools]] | Check LaTeX Tools Availability  | -                  |
 | [[cmd:scimax.latexCacheStats]] | Show LaTeX Cache Statistics     | -                  |
 
-* 👀 Capture
+* Capture
 
 | Command ID                         | Description                      | Default Keybinding |
 |------------------------------------+----------------------------------+--------------------|
@@ -1772,7 +1772,7 @@ Commands for checking org-mode document quality.
 | [[cmd:scimax.org.lint]]        | Run Linter         | -                  |
 | [[cmd:scimax.org.lintCheckers]]| Show Lint Checkers | -                  |
 
-** 👀 scimax.org.lint
+** scimax.org.lint
 
 Runs the org-mode linter on the current document. The linter checks for:
 - Duplicate IDs

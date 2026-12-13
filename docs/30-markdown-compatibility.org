@@ -453,7 +453,7 @@ date, is in the past. A tag is a =#word= that starts with a letter and follows
 a space or the start of the line, so =#123= and the =#section= part of a URL
 are not tags. Invalid dates such as =@due(2026-02-30)= are ignored.
 
-** 👀 Export
+** Export
 
 =C-c C-e= (~scimax.markdown.exportMenu~) exports the Markdown file with Pandoc
 to HTML, PDF, LaTeX or Word, writing the output next to the source with the

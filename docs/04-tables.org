@@ -176,7 +176,7 @@ Example with separators:
 | Total    | 25.00 |
 #+END_SRC
 
-* ⚠️ Table Appearance
+* Table Appearance
 
 Org tables have a tinted background (theme color =scimax.tableBackground=).
 On top of it:

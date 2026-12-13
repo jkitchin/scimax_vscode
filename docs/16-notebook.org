@@ -689,7 +689,7 @@ Opens `.scimax/config.json' in the editor. If the file doesn't exist, Scimax cre
 
 After editing, save the file to apply changes.
 
-** ⚠️ Create Project Journal
+** Create Project Journal
 
 Give the notebook its own journal:
 

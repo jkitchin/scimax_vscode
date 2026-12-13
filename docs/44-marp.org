@@ -112,7 +112,7 @@ default).
 The command has no default keybinding. To add one, open Keyboard Shortcuts
 and search for ~scimax.marp.revealInPreview~.
 
-* 👀 Slide Preview
+* Slide Preview
 
 The slide preview shows the slide under the editor cursor, fitted to its
 tab, and follows the cursor as you move and type. Open it with the preview
@@ -1557,7 +1557,7 @@ Fragment sections (~***~ headings) are raw HTML. A deck with ~presenter: true~
 (the default) always allows HTML. For other decks, turn on
 ~scimax.marp.enableHtml~, or the section shows all at once.
 
-** ⚠️ Pausing
+** Pausing
 :PROPERTIES:
 :CUSTOM_ID: marp-pausing
 :END:
@@ -1598,7 +1598,7 @@ still gets its ~<div>~.
 A pause lasts to the end of its slide. After a ~-----~ slide break, the next
 slide shows at once up to its own ~#+PAUSE:~.
 
-** ⚠️ Columns
+** Columns
 
 A ~***~ heading with a column width sits beside its neighbours instead of
 below them, as in Beamer. Give the width with ~:MARP_COL:~ or Beamer's own
@@ -1633,7 +1633,7 @@ a column. Columns are raw HTML, like fragment sections: a deck with
 ~presenter: true~ (the default) allows it; for others turn on
 ~scimax.marp.enableHtml~.
 
-*** ⚠️ Columns from keywords
+*** Columns from keywords
 
 For two columns without ~***~ headings or property drawers, mark them with
 keywords in the slide's text:
@@ -1682,7 +1682,7 @@ Marp's split background on the image instead:
 - Point two
 #+end_example
 
-** 👀 Keywords
+** Keywords
 
 Keywords in the file override the [[*Org export settings][settings]].
 

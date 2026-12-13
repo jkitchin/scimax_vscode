@@ -2,7 +2,7 @@
 #+STARTUP: showall
 #+TODO: ⚠️ 👀 | ✅
 
-* ⚠️ Phone and Media Capture
+* Phone and Media Capture
 
 Two ways to bring photos, recordings and files into a notebook:
 
@@ -17,9 +17,9 @@ they were captured (=2026-12-06-143012-IMG_4021.jpg=; a name that already
 holds a date, like the Lab Photo Shortcut's, is kept), so the notebook owns
 its files.
 
-** ⚠️ Paste and Drop
+** Paste and Drop
 
-*** ⚠️ Pasting
+*** Pasting
 
 In an org file, Ctrl+V (Cmd+V on macOS) works as before for text. When the
 clipboard holds an image instead, scimax saves it to =media/= and inserts:
@@ -53,7 +53,7 @@ Turn the Ctrl/Cmd+V behaviour off with ~scimax.media.smartPaste~;
 [[cmd:scimax.media.pasteImage]] still works, in org and Markdown. With the Vim
 extension active, Ctrl+V is left to Vim.
 
-*** ⚠️ Dropping
+*** Dropping
 
 Hold Shift while dragging files into an org file (VS Code asks for Shift so
 an ordinary drag does not change the text). For each file:
@@ -66,14 +66,14 @@ Images show inline, recordings and videos get a labelled link, and other
 files a link with the file name. In Markdown files, VS Code's own paste and
 drop do the same job.
 
-*** ⚠️ Getting Files Off an iPhone
+*** Getting Files Off an iPhone
 
 | From the iPhone to    | How                                                                 |
 |-----------------------+---------------------------------------------------------------------|
 | A Mac                 | Universal Clipboard (copy, then paste), or AirDrop then drag        |
 | A Windows or Linux PC | The phone inbox below, or LocalSend (an AirDrop-like app) then drag |
 
-** ⚠️ The Phone Inbox
+** The Phone Inbox
 
 The phone saves into a folder in iCloud Drive; VS Code reads the same folder
 on the computer:
@@ -89,7 +89,7 @@ Any synced folder works (Dropbox, OneDrive, Google Drive): set
 time you run [[cmd:scimax.media.insertFromInbox]] it offers to create the
 folder.
 
-*** ⚠️ Bringing Captures In
+*** Bringing Captures In
 
 | Command                                | What it does                                                             |
 |----------------------------------------+--------------------------------------------------------------------------|
@@ -135,7 +135,7 @@ converted to JPEG on macOS. On Windows they cannot be converted, so set the
 iPhone to JPEG (Settings, Camera, Formats, *Most Compatible*) or add the
 Convert Image step below.
 
-*** ⚠️ The iOS Shortcuts
+*** The iOS Shortcuts
 
 Make these in the Shortcuts app on the iPhone. In every *Save File* action,
 turn off /Ask Where to Save/, set the destination to =iCloud Drive/Scimax
@@ -193,7 +193,7 @@ beside =New Recording 5.m4a=); scimax then puts the transcript under the
 recording's link. A transcript with a different name comes in as a separate
 note.
 
-*** ⚠️ Timing and Troubleshooting
+*** Timing and Troubleshooting
 
 - iCloud usually takes a few seconds to sync, longer on busy networks. If
   the phone was offline, captures arrive when it reconnects.
@@ -203,7 +203,7 @@ note.
 - On Windows, install iCloud for Windows and turn on iCloud Drive; the
   folder appears under your user folder.
 
-** ⚠️ Settings
+** Settings
 
 | Setting                       | Default  | Description                                                       |
 |-------------------------------+----------+-------------------------------------------------------------------|
@@ -214,10 +214,10 @@ note.
 | ~scimax.media.moveFromInbox~  | true     | Move captures out of the inbox (false: copy)                      |
 | ~scimax.media.inboxStatusBar~ | true     | Show the waiting count in the status bar                          |
 
-** ⚠️ Commands
+** Commands
 
-| Command                                | Description                         | Keybinding           |
-|----------------------------------------+-------------------------------------+----------------------|
+| Command                                    | Description                         | Keybinding           |
+|--------------------------------------------+-------------------------------------+----------------------|
 | [[cmd:scimax.media.smartPaste]]            | Paste, with images and files in org | Ctrl+V / Cmd+V (org) |
 | [[cmd:scimax.media.pasteImage]]            | Paste Image or File from Clipboard  | -                    |
 | [[cmd:scimax.media.insertFromInbox]]       | Insert from Phone Inbox             | status bar           |

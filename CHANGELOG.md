@@ -7,8 +7,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-13
+
 ### Added
 
+- Lab item IDs: samples, reagents, instruments and other lab things get short
+  IDs (`S-7K3QX9`) kept in a heading's `:ITEM_ID:`, and `item:` links refer to
+  them from org or Markdown. Hover shows a QR code, the record and where the
+  item is used. Commands create, assign, scan, go to and batch-create items
+  and print QR labels (including Avery sheets); duplicate and missing IDs are
+  reported with quick fixes (`scimax.item.*`, `docs/49-lab-items.org`).
+- Paste or Shift+drop images and files into org: they are saved to the note's
+  `media/` folder and linked. This includes screenshots and iPhone photos from
+  Universal Clipboard (`scimax.media.smartPaste`).
+- Phone inbox: insert photos, recordings, captions and transcripts captured on
+  a phone into a synced folder, with a status bar count of waiting captures
+  (`scimax.media.insertFromInbox`, `docs/50-phone-and-media.org`).
+- Capture from the browser: bookmarklets that capture the selected text as a
+  quote, cite the page's DOI, or store a link to the page for *Insert Link*.
+- Markdown to org conversion: `C-c C-e o` in a Markdown file, or
+  `scimax export notes.md`. Handles GFM and common Pandoc, Quarto and Obsidian
+  syntax, including citations (`docs/51-markdown-to-org.org`).
+- `M-o` on a file link opens a menu: open in another window or the default
+  app, reveal, terminal, dired, copy path, rename or move the file and update
+  the link, or delete the link.
+- Links to Office documents and other files VS Code cannot show open in the
+  system's default app, as does opening one from the Explorer or Quick Open
+  (`scimax.links.openExternally`).
+- Org tables shade every other data row and the row under the cursor
+  (`scimax.highlighting.tableStripes`, `scimax.highlighting.tableCurrentRow`).
+- `scimax.export.preserveLineBreaks` keeps single newlines in a paragraph as
+  line breaks in exports; a file's `#+OPTIONS: \n:t` or `\n:nil` wins.
+- `scimax export talk.org --format marp` writes a Marp deck, and
+  `scimax marp build talk.org` goes from org to HTML slides in one step
+  (issue #108).
+- Marp export: `#+PAUSE:` reveals the content after it as one step, like
+  Beamer's `\pause` (issue #97).
+- Marp export: `#+MARP_LEFT_COL:`, `#+MARP_RIGHT_COL:` and `#+MARP_END_COL:`
+  lay out two columns without headings or property drawers.
+- Links in the Marp slide preview are clickable.
+- org-lint reports body text that directly follows a heading or its planning
+  line or drawer, with an *Insert blank line* quick fix.
+- *Scimax: Create Project Journal* (`scimax.notebook.createJournal`) sets up a
+  journal for a notebook.
 - Marp export from org: `***` headings with `:MARP_COL:` or Beamer's
   `:BEAMER_col:` become side-by-side columns with those widths, so Beamer
   column layouts export unchanged (issue #97).
@@ -58,6 +99,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Repeated `#+MARP_STYLE:` lines add up in order instead of the last winning.
+- `C-x C-f` shows a *[Create new file]* row whenever no file matches the name
+  exactly, so a new name that only resembles existing files no longer opens
+  one of them on Enter.
 - Notebooks and projects share one registry: a notebook is a known project
   (the projectile list) with an optional `.scimax/config.json`. The separate
   *Notebooks* view is gone; each row of the *Projects* view expands into the
@@ -109,6 +154,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `#+OPTIONS: \n:t` was ignored by every export backend.
+- An explicit `\\` line break in LaTeX export no longer also starts a new
+  paragraph.
+- Descriptive lists (`- term :: text`) export as description lists instead of
+  bullets with a literal `::`.
+- `C-s` search finds lines containing all the terms in any position, and
+  highlights the current line and the matches.
+- `C-x C-f`: clicking a row selects it, so Enter and `M-o` act on that row.
+- *Open External Terminal Here* and *Reveal in File Manager* (`F12 a b`,
+  `F12 a f`) work when the active tab is not a text editor.
 - Theme rules for org timestamps, block delimiters (`#+BEGIN_...`/`#+END_...`),
   drawers, tags and verbatim text named scopes the org grammar never
   produces, so in plain TextMate highlighting those kept generic colours. The
@@ -133,6 +188,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   levels 1 to 3 differed from body text only by being bold.
 - Gantt SVG, PNG and PDF exports no longer draw two month labels over each
   other when a chart starts at the end of a month.
+
+### Security
+
+- Updated `ws` (GHSA-37g9-w4hg-h9qr, high) and `minimatch`
+  (GHSA-3924-r96c-gp9w, low).
 
 ## [0.17.0] - 2026-11-21
 
