@@ -19,6 +19,7 @@ import { processIncludes, hasIncludes } from '../parser/orgInclude';
 import { exportOrgToLatexWithMappings, storeSyncData, orgForwardSync, orgInverseSync, hasSyncData, getSyncData } from './orgPdfSync';
 import { PdfViewerPanel } from '../latex/pdfViewerPanel';
 import { getSyncTeXFilePath } from '../latex/synctexUtils';
+import { removeBuildArtifacts } from '../latex/buildArtifacts';
 import { parseBibTeX } from '../references/bibtexParser';
 import type { BibEntry } from '../references/bibtexParser';
 import { parseOptionsKeyword, type ExportOptions } from '../parser/orgExport';
@@ -848,36 +849,16 @@ async function exportPdf(
     // Compile (build profile if the document has one, else compiler settings)
     await runLatexBuild(texPath, tempDir, baseName, pdfConfig, content);
 
-    // Check if PDF was created
-    const pdfCreated = fs.existsSync(outputPath);
-
-    // Clean up auxiliary files if configured
-    // Note: Keep .tex and .synctex.gz for bidirectional sync with PDF viewer
-    if (pdfConfig.cleanAuxFiles) {
-        const auxFiles = ['.aux', '.bbl', '.blg', '.fdb_latexmk', '.fls', '.out', '.toc', '.run.xml', '.bcf'];
-        for (const ext of auxFiles) {
-            try {
-                await fs.promises.unlink(path.join(tempDir, `${baseName}${ext}`));
-            } catch {
-                // Ignore cleanup errors
-            }
-        }
-    }
-
-    if (!pdfCreated) {
+    if (!fs.existsSync(outputPath)) {
         // Keep the log and tex file for debugging, return log path
         // The caller will handle opening the log if configured
         return logPath;
     }
 
-    // Clean up log on success (if cleanAuxFiles is enabled)
-    // Note: Keep .tex file for SyncTeX to work
+    // The .tex and SyncTeX data are disposable here: only the PDF panel syncs
+    // with the source, and it does its own export (see exportPdfWithSync)
     if (pdfConfig.cleanAuxFiles) {
-        try {
-            await fs.promises.unlink(path.join(tempDir, `${baseName}.log`));
-        } catch {
-            // Ignore cleanup errors
-        }
+        await removeBuildArtifacts(tempDir, baseName);
     }
 
     return undefined;
@@ -905,44 +886,14 @@ async function exportBeamerPdf(
 
     await runLatexBuild(texPath, tempDir, baseName, pdfConfig, content);
 
-    const pdfCreated = fs.existsSync(outputPath);
-
-    if (pdfConfig.cleanAuxFiles) {
-        const auxFiles = ['.aux', '.bbl', '.blg', '.fdb_latexmk', '.fls', '.nav', '.snm', '.out', '.toc', '.vrb', '.run.xml', '.bcf'];
-        for (const ext of auxFiles) {
-            try {
-                await fs.promises.unlink(path.join(tempDir, `${baseName}${ext}`));
-            } catch {
-                // ignore
-            }
-        }
-        // Beamer numbered per-frame verbatim caches: <baseName>.<N>.vrb
-        try {
-            const escaped = baseName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const vrbPattern = new RegExp(`^${escaped}\\.\\d+\\.vrb$`);
-            const entries = await fs.promises.readdir(tempDir);
-            for (const entry of entries) {
-                if (vrbPattern.test(entry)) {
-                    try {
-                        await fs.promises.unlink(path.join(tempDir, entry));
-                    } catch {
-                        // ignore
-                    }
-                }
-            }
-        } catch {
-            // Ignore directory read errors
-        }
+    if (!fs.existsSync(outputPath)) {
+        // Keep the log and tex file for debugging, return log path
+        // The caller will handle opening the log if configured
+        return logPath;
     }
 
-    if (!pdfCreated) return logPath;
-
     if (pdfConfig.cleanAuxFiles) {
-        try {
-            await fs.promises.unlink(path.join(tempDir, `${baseName}.log`));
-        } catch {
-            // ignore
-        }
+        await removeBuildArtifacts(tempDir, baseName);
     }
 
     return undefined;

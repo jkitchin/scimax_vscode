@@ -29,6 +29,7 @@ import {
     runBuildProfile,
     readBuildKeywords,
 } from '../../latex/buildProfiles';
+import { removeBuildArtifacts } from '../../latex/buildArtifacts';
 
 interface CliConfig {
     dbPath: string;
@@ -681,34 +682,9 @@ async function compilePdf(
         process.exit(1);
     }
 
-    // Clean auxiliary files if configured
+    // Remove the .tex, SyncTeX and auxiliary files if configured
     if (exportSettings.pdf.cleanAuxFiles) {
-        const auxExtensions = [
-            '.aux', '.log', '.out', '.toc', '.lof', '.lot', '.fls', '.fdb_latexmk',
-            // Beamer-specific
-            '.nav', '.snm', '.vrb',
-        ];
-        for (const ext of auxExtensions) {
-            const auxPath = path.join(dir, `${basename}${ext}`);
-            if (fs.existsSync(auxPath)) {
-                try {
-                    fs.unlinkSync(auxPath);
-                } catch {
-                    // Ignore cleanup errors
-                }
-            }
-        }
-        // Beamer numbered per-frame verbatim caches: <basename>.<N>.vrb
-        try {
-            const vrbPattern = new RegExp(`^${basename.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\.\\d+\\.vrb$`);
-            for (const entry of fs.readdirSync(dir)) {
-                if (vrbPattern.test(entry)) {
-                    try { fs.unlinkSync(path.join(dir, entry)); } catch { /* ignore */ }
-                }
-            }
-        } catch {
-            // Ignore directory read errors
-        }
+        await removeBuildArtifacts(dir, basename);
     }
 
     // Move PDF to output location if different

@@ -1022,6 +1022,21 @@ describe('Exporter Routing (#+LATEX_CLASS -> custom exporter)', () => {
             expect(route.latexClass).toBe('cmu-memo');
         });
 
+        it('routes EXPORT_BACKEND, which the CMU templates wrote', () => {
+            const route = resolveCustomExporterRouteForContent(
+                '#+TITLE: Memo\n#+EXPORT_BACKEND: cmu-memo\n\nBody\n', {}, installed(['cmu-memo'])
+            );
+            expect(route.exporterId).toBe('cmu-memo');
+            expect(route.reason).toBe('keyword');
+        });
+
+        it('prefers EXPORTER over EXPORT_BACKEND', () => {
+            const route = resolveCustomExporterRoute(
+                { EXPORTER: 'none', EXPORT_BACKEND: 'cmu-memo' }, {}, installed(['cmu-memo'])
+            );
+            expect(route.reason).toBe('opt-out');
+        });
+
         it('maps a class to a differently named exporter', () => {
             const route = resolveCustomExporterRoute(
                 { LATEX_CLASS: 'letter' },

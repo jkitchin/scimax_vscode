@@ -10,7 +10,7 @@
 #+ACKNOWLEDGEMENTS: ${5:I would like to thank...}
 #+ADVISOR: ${6:Advisor Name}
 #+DEPARTMENT: Department of Chemical Engineering
-#+EXPORT_BACKEND: cmu-ms-report
+#+EXPORTER: cmu-ms-report
 
 * Introduction
 

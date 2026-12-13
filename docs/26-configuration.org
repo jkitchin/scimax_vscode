@@ -1289,11 +1289,14 @@ See [[file:extension-points.org][Extension Points]] for how to define custom exp
 - *Default*: `true'
 - *Description*: Automatically open the log file when PDF compilation fails
 
-*** scimax.export.pdf.cleanAuxFiles
+*** 👀 scimax.export.pdf.cleanAuxFiles
 
 - *Type*: boolean
 - *Default*: `true'
-- *Description*: Clean up auxiliary files (.aux, .bbl, .blg, etc.) after successful compilation
+- *Description*: After a successful PDF export, remove the generated =.tex=,
+  =.synctex.gz= and auxiliary files (=.aux=, =.bbl=, =.log=, etc.). Exports shown
+  in the PDF panel keep =.tex= and =.synctex.gz=, which sync needs. Set to
+  =false= to keep everything.
 
 *** ✅ scimax.export.pdf.profile
 CLOSED: [2026-10-02 Fri 06:58]

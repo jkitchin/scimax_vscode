@@ -5,7 +5,7 @@
 #+ACKNOWLEDGEMENTS: I would like to thank my advisor, Professor John Kitchin, for his guidance and support throughout this project. I also thank my committee members for their valuable feedback. This work was supported by the Department of Energy under grant DE-SC0019441.
 #+ADVISOR: John R. Kitchin
 #+DEPARTMENT: Department of Chemical Engineering
-#+EXPORT_BACKEND: cmu-ms-report
+#+EXPORTER: cmu-ms-report
 
 * Introduction
 
