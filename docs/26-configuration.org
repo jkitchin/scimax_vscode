@@ -2122,7 +2122,7 @@ CLOSED: [2026-10-02 Fri 06:59]
 }
 #+end_src
 
-*** ⚠️ scimax.team.defaultCapacity
+*** scimax.team.defaultCapacity
 
 - *Type*: string
 - *Default*: empty
