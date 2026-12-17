@@ -13,7 +13,7 @@
 #+CC: ${6:}
 #+DEPARTMENT: Department of Chemical Engineering
 #+SIGNATURE_LINES: ${7:false}
-#+EXPORT_BACKEND: cmu-memo
+#+EXPORTER: cmu-memo
 
 * ${8:Summary}
 

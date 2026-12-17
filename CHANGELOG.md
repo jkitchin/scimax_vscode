@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- PDF export removes the generated `.tex` and `.synctex.gz` after a successful
+  compile, along with the other auxiliary files. Failed exports keep them, as
+  does the PDF panel, which needs them for sync. Set
+  `scimax.export.pdf.cleanAuxFiles` to `false` to keep them always.
+
+### Fixed
+
+- `#+EXPORT_BACKEND: <id>`, written by the CMU memo and MS report templates,
+  now selects the custom exporter like `#+EXPORTER:`. It was ignored, so
+  `C-c C-e l o` used the built-in LaTeX export. The templates now write
+  `#+EXPORTER:`.
+
 ## [0.18.0] - 2026-12-13
 
 ### Added

@@ -210,6 +210,9 @@ Per-document control (=#+EXPORTER= needs no configuration, and is what
 | =#+EXPORTER: cmu-memo= | Use this exporter regardless of =#+LATEX_CLASS=  |
 | =#+EXPORTER: none=     | Force the built-in LaTeX backend for this file   |
 
+=#+EXPORT_BACKEND:= is accepted as an alias for =#+EXPORTER:=. Documents made
+from older CMU memo and report templates use it.
+
 Routing applies to `l l' (writes the rendered =.tex=), `l p' (compiles the PDF)
 and `l o' (compiles and opens it), plus =scimax export --format latex|pdf= on
 the command line. Body-only exports are never routed. If the mapped exporter is
@@ -619,14 +622,25 @@ When =scimax export --format pdf= fails, it does not fail silently:
 - With =--json=, the failure object includes =latex_error=, =tex_line=, =log_file=,
   and =removed_partial_pdf=.
 
-*** ✅ The generated .tex is disposable
-CLOSED: [2026-10-02 Fri 06:49]
+*** 👀 The generated .tex is disposable
 
 The *org file is the source of truth*; the =report.tex= produced during PDF export
 is a *disposable build artifact*. Every =scimax export --format pdf= run
 regenerates =report.tex= from =report.org=, overwriting any manual edits to the
 =.tex=. (The converted =*.svg.pdf= files from SVG figures are disposable in the
 same way.)
+
+After a successful export the =.tex=, =.synctex.gz= and auxiliary files are
+removed, leaving only the PDF. They stay when:
+
+- the export fails, so you can read the =.tex= and =.log=
+- =scimax.export.pdf.cleanAuxFiles= is =false=
+- the PDF is shown in the PDF panel (=scimax.org.viewPdfPanel=,
+  =scimax.org.jumpToPdf=), which needs =.tex= and =.synctex.gz= for sync
+
+To keep a =.tex= file, export to LaTeX (=C-c C-e l l=) under another name, or
+turn off =cleanAuxFiles=: a PDF export to the same name overwrites and then
+removes it.
 
 Practical consequences:
 
@@ -639,7 +653,7 @@ Practical consequences:
   =.tex= from =.org=; where that exists, running =latexmk= on the =.tex= regenerates
   it too, so a =.tex=-level patch is doubly futile.
 - If you truly need a one-off from an edited =.tex= (e.g. to test a fix for an
-  export bug), compile it *directly* with the LaTeX engine and do **not** re-run
+  export bug), set =cleanAuxFiles= to =false=, compile it *directly* with the LaTeX engine and do **not** re-run
   =scimax export= (which would regenerate it):
   #+BEGIN_SRC bash
   lualatex -interaction=nonstopmode report.tex

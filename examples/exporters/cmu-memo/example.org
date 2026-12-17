@@ -8,7 +8,7 @@
 #+CC: Department Head, Associate Dean
 #+DEPARTMENT: Department of Chemical Engineering
 #+SIGNATURE_LINES: true
-#+EXPORT_BACKEND: cmu-memo
+#+EXPORTER: cmu-memo
 
 * Summary
 

@@ -838,7 +838,8 @@ const ROUTE_OPT_OUT = new Set(['none', 'nil', 'default', 'off', 'no']);
  * Decide which custom exporter should handle a document.
  *
  * Resolution order:
- *   1. `#+EXPORTER: <id>` in the document (use `none` to force the built-in backend)
+ *   1. `#+EXPORTER: <id>` in the document (use `none` to force the built-in backend).
+ *      `#+EXPORT_BACKEND: <id>` is an alias: the CMU templates shipped with it.
  *   2. `#+LATEX_CLASS: <class>` looked up in `classMap` (case-insensitive)
  *   3. `#+LATEX_CLASS: <class>` naming a loaded exporter directly
  *
@@ -854,7 +855,7 @@ export function resolveCustomExporterRoute(
     classMap: Record<string, string> | undefined,
     isRegistered: (id: string) => boolean = (id) => ExporterRegistry.getInstance().has(id)
 ): ExporterRoute {
-    const explicit = keywords?.EXPORTER?.trim();
+    const explicit = keywords?.EXPORTER?.trim() || keywords?.EXPORT_BACKEND?.trim();
     if (explicit) {
         if (ROUTE_OPT_OUT.has(explicit.toLowerCase())) {
             return { reason: 'opt-out', requested: explicit };

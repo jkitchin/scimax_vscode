@@ -20,6 +20,7 @@ import {
 } from './customExporter';
 import { parseOrgFast } from '../parser/orgExportParser';
 import { resolveProfileForDocument, runProfile, readBuildKeywords } from '../latex/buildProfileService';
+import { removeBuildArtifacts } from '../latex/buildArtifacts';
 import { createLogger, getLoggingService } from '../utils/logger';
 
 const log = createLogger('Export');
@@ -413,33 +414,6 @@ export async function tryRouteCustomExport(
 }
 
 /**
- * Auxiliary file extensions to clean up after successful PDF compilation
- */
-const LATEX_AUX_EXTENSIONS = [
-    '.aux', '.log', '.out', '.toc', '.lof', '.lot',
-    '.bbl', '.blg', '.bcf', '.run.xml',
-    '.nav', '.snm', '.vrb',
-    '.fdb_latexmk', '.fls', '.synctex.gz',
-    '.idx', '.ilg', '.ind',
-];
-
-/**
- * Clean up auxiliary files after successful PDF compilation
- */
-async function cleanupAuxFiles(texPath: string): Promise<void> {
-    const basePath = texPath.replace(/\.tex$/, '');
-
-    for (const ext of LATEX_AUX_EXTENSIONS) {
-        const auxPath = basePath + ext;
-        try {
-            await fs.promises.unlink(auxPath);
-        } catch {
-            // File doesn't exist or can't be deleted - ignore
-        }
-    }
-}
-
-/**
  * Compile LaTeX to PDF using system LaTeX compiler
  *
  * When the source document selects a build profile, its command sequence runs
@@ -468,7 +442,7 @@ async function compileToPdf(
             .getConfiguration('scimax.export.pdf')
             .get<boolean>('cleanAuxFiles', true);
         if (cleanAux) {
-            await cleanupAuxFiles(texPath);
+            await removeBuildArtifacts(path.dirname(texPath), path.basename(texPath, '.tex'));
         }
         return;
     }
@@ -545,7 +519,7 @@ async function compileToPdf(
             if (code === 0 || fs.existsSync(pdfPath)) {
                 // Clean up auxiliary files if enabled and PDF was created
                 if (cleanAuxFiles && fs.existsSync(pdfPath)) {
-                    await cleanupAuxFiles(texPath);
+                    await removeBuildArtifacts(path.dirname(texPath), path.basename(texPath, '.tex'));
                 }
                 resolve();
             } else {

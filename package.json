@@ -8841,7 +8841,7 @@
         "scimax.export.pdf.cleanAuxFiles": {
           "type": "boolean",
           "default": true,
-          "description": "Clean up auxiliary files (.aux, .bbl, .blg, etc.) after successful compilation"
+          "description": "After a successful PDF export, remove the generated .tex, .synctex.gz and auxiliary files (.aux, .bbl, .log, etc.). Exports shown in the PDF panel keep the .tex and .synctex.gz, which sync needs."
         },
         "scimax.export.pdf.shellEscape": {
           "type": "string",
