@@ -130,20 +130,30 @@ takes over and pushes the VSIX to the Marketplace automatically.
 ## Automated Marketplace publishing
 
 The intended flow: pushing a GitHub release fires a workflow that builds the
-extension and runs `vsce publish --packagePath`. This avoids manual `vsce`
-invocations from developer machines and keeps the Marketplace token off local
-disks.
+extension and runs `vsce publish --oidc --packagePath`. This avoids manual
+`vsce` invocations from developer machines, and no Marketplace token is stored
+anywhere.
 
-### Required secrets
+### Trusted Publishing
 
-Add one repository secret under *Settings → Secrets and variables → Actions*:
+The workflow authenticates with Marketplace Trusted Publishing: GitHub issues
+a short-lived OIDC token for the run, and the Marketplace accepts it because it
+matches a policy on the `jkitchin` publisher. This replaced the `VSCE_PAT`
+secret; Azure DevOps retires global PATs on January 27, 2027.
 
-| Secret | Purpose |
+The policy is under *Trusted Publishing* on the
+[publisher page](https://marketplace.visualstudio.com/manage/publishers/jkitchin):
+
+| Field | Value |
 | --- | --- |
-| `VSCE_PAT` | Azure DevOps PAT with `Marketplace (Manage)` scope for the `jkitchin` publisher |
+| Repository owner | `jkitchin` |
+| Repository | `scimax_vscode` |
+| Workflow | `publish.yml` |
+| Environment | empty |
 
-Generate the PAT from <https://dev.azure.com> → *User Settings → Personal
-Access Tokens*, scoped to *Marketplace (Manage)*. Rotate annually.
+Renaming the repository or the workflow file, or adding an `environment:` to
+the job, breaks publishing until the policy is updated to match. The workflow
+also needs the `id-token: write` permission and `@vscode/vsce` 4.1.0 or later.
 
 ### Workflow
 
@@ -151,25 +161,19 @@ The automated publish lives in
 [`.github/workflows/publish.yml`](.github/workflows/publish.yml). It fires on
 `release: published`, verifies that the release tag matches
 `package.json` version, runs the test suite, packages the VSIX, pushes it to
-the Marketplace with `vsce publish`, and attaches the VSIX to the GitHub
+the Marketplace with `vsce publish --oidc`, and attaches the VSIX to the GitHub
 release as a downloadable asset.
 
 The version guard means: if you push a tag `v0.4.1` but forgot to bump
 `package.json` from `0.4.0`, the workflow fails before publishing — no stale
 Marketplace builds.
 
-### First-time setup
+### If the publish step fails
 
-The first automated publish will fail without the `VSCE_PAT` secret. Steps to
-bootstrap:
-
-1. Create the Azure DevOps PAT described above.
-2. Add `VSCE_PAT` as a repository secret.
-3. Manually run `npx vsce login jkitchin` once locally so the publisher is
-   verified on your machine. This is not required for the workflow but makes
-   local emergency publishes possible.
-4. Cut a patch release (e.g., `0.4.0 → 0.4.1`) with a trivial changelog entry
-   to test the full pipeline end-to-end.
+`--oidc` does not fall back to a PAT. Check that the policy matches the table
+above, then re-run the workflow. To get a release out in the meantime, upload
+the VSIX by hand on the publisher page (*... → Update* on the extension). Build
+it with `npm run package`, so it has every platform's libsql binary.
 
 ## Rolling back
 

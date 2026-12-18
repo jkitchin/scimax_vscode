@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      # Lets vsce get a GitHub OIDC token for Marketplace Trusted Publishing
+      id-token: write
 
     steps:
       - name: Checkout code
@@ -58,9 +60,7 @@ jobs:
         run: node scripts/libsql-binaries.js check scimax-vscode-${{ steps.version.outputs.version }}.vsix
 
       - name: Publish to VS Code Marketplace
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx vsce publish --packagePath scimax-vscode-${{ steps.version.outputs.version }}.vsix
+        run: npx vsce publish --oidc --packagePath scimax-vscode-${{ steps.version.outputs.version }}.vsix
 
       - name: Attach VSIX to GitHub release
         env:
