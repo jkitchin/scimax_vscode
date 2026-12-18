@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   compile, along with the other auxiliary files. Failed exports keep them, as
   does the PDF panel, which needs them for sync. Set
   `scimax.export.pdf.cleanAuxFiles` to `false` to keep them always.
+- Releases are published with Marketplace Trusted Publishing instead of a
+  personal access token, and `@vscode/vsce` is now 4.1.
 
 ### Fixed
 
