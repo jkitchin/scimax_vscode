@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.1] - 2026-12-18
+
 ### Changed
 
 - PDF export removes the generated `.tex` and `.synctex.gz` after a successful
