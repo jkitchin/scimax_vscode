@@ -564,7 +564,10 @@ Task headings are coloured as in org: TODO keywords red, done keywords
 green, and the priority, =:tags:= and the SCHEDULED / DEADLINE / CLOSED line
 with its timestamps in the theme's org colours. They are semantic tokens
 (=orgTodo=, =orgDone=, =orgPriority=, =orgTag=, =orgPlanning=,
-=orgTimestamp=), so =editor.semanticTokenColorCustomizations= can change them.
+=orgTimestamp=), so =editor.semanticTokenColorCustomizations= can change them,
+except the TODO and done keywords: as in org, those are drawn in the theme
+colours =scimax.todoForeground= and =scimax.doneForeground= (see
+[[file:26-configuration.org::*scimax.highlighting.keywordColors][scimax.highlighting.keywordColors]]).
 
 ** Keywords
 

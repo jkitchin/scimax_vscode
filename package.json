@@ -895,7 +895,7 @@
       },
       {
         "id": "scimax.todoForeground",
-        "description": "Colour of not-done TODO keywords (TODO, NEXT, WAIT, ...) in org headings",
+        "description": "Colour of not-done TODO keywords (TODO, NEXT, WAIT, ...) in org and Markdown headings",
         "defaults": {
           "dark": "#FF6B6B",
           "light": "#D32F2F",
@@ -905,7 +905,7 @@
       },
       {
         "id": "scimax.doneForeground",
-        "description": "Colour of done TODO keywords (DONE, CANCELLED, ...) in org headings",
+        "description": "Colour of done TODO keywords (DONE, CANCELLED, ...) in org and Markdown headings",
         "defaults": {
           "dark": "#4CAF50",
           "light": "#2E7D32",
@@ -8051,7 +8051,7 @@
         "scimax.highlighting.keywordColors": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Colour TODO and done keywords, citations, links, cross-references and labels in org files with scimax's colours: the `scimax.todoForeground`, `scimax.doneForeground`, `scimax.citationForeground`, `scimax.linkForeground`, `scimax.refForeground` and `scimax.labelForeground` theme colours, which a theme or `workbench.colorCustomizations` can change. Turn off to use the colour theme's own."
+          "markdownDescription": "Colour TODO and done keywords, citations, links, cross-references and labels in org files, and TODO and done keywords in Markdown headings, with scimax's colours: the `scimax.todoForeground`, `scimax.doneForeground`, `scimax.citationForeground`, `scimax.linkForeground`, `scimax.refForeground` and `scimax.labelForeground` theme colours, which a theme or `workbench.colorCustomizations` can change. Turn off to use the colour theme's own."
         },
         "scimax.journal.directory": {
           "type": "string",
