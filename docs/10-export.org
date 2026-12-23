@@ -622,7 +622,7 @@ When =scimax export --format pdf= fails, it does not fail silently:
 - With =--json=, the failure object includes =latex_error=, =tex_line=, =log_file=,
   and =removed_partial_pdf=.
 
-*** 👀 The generated .tex is disposable
+*** The generated .tex is disposable
 
 The *org file is the source of truth*; the =report.tex= produced during PDF export
 is a *disposable build artifact*. Every =scimax export --format pdf= run

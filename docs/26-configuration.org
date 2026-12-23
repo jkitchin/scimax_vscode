@@ -1289,7 +1289,7 @@ See [[file:extension-points.org][Extension Points]] for how to define custom exp
 - *Default*: `true'
 - *Description*: Automatically open the log file when PDF compilation fails
 
-*** 👀 scimax.export.pdf.cleanAuxFiles
+*** scimax.export.pdf.cleanAuxFiles
 
 - *Type*: boolean
 - *Default*: `true'
