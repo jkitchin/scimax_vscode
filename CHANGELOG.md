@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- TODO and done keywords in Markdown and Quarto headings are red and green on
+  any theme, as in org files, instead of taking the theme's heading colour.
+
 ## [0.18.1] - 2026-12-18
 
 ### Changed

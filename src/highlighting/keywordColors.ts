@@ -17,12 +17,19 @@
  * settings and so override every theme. Everything else (headings,
  * tags, timestamps) takes the theme's colours through semanticTokenScopes.
  *
- * The ranges come from the semantic token provider, so the two always agree.
+ * In Markdown and Quarto files only the TODO and done keywords of task
+ * headings (`## TODO Title`) are coloured; otherwise they would take the
+ * theme's heading colour wherever its semantic tokens do not apply.
+ *
+ * The ranges come from the same functions as the semantic tokens
+ * (collectTokens, markdownTaskTokens), so the two always agree.
  * `scimax.highlighting.keywordColors` turns the decorations off.
  */
 
 import * as vscode from 'vscode';
-import { OrgSemanticTokenProvider, tokenTypeIndex } from './semanticTokenProvider';
+import { markdownTaskTokens } from '../parser/markdownTasks';
+import { isMarkdownLike } from '../shared/markdownLike';
+import { OrgSemanticTokenProvider, tokenTypeIndex, type TokenMatch } from './semanticTokenProvider';
 
 /** Each coloured token type, its theme colour, and whether it is bold. */
 const STYLES: Array<{ type: string; color: string; bold?: boolean }> = [
@@ -56,14 +63,27 @@ function disposeDecorationTypes(): void {
     decorations = undefined;
 }
 
-function isOrg(editor: vscode.TextEditor): boolean {
-    return editor.document.languageId === 'org' && editor.document.uri.scheme === 'file';
+function isColoured(document: vscode.TextDocument): boolean {
+    return (document.languageId === 'org' || isMarkdownLike(document.languageId)) && document.uri.scheme === 'file';
+}
+
+/** The tokens to colour: all of org's, or a Markdown document's TODO and done keywords. */
+export function keywordTokens(document: vscode.TextDocument): Array<Omit<TokenMatch, 'tokenModifiers'>> {
+    if (!isMarkdownLike(document.languageId)) return provider.collectTokens(document);
+    return markdownTaskTokens(document.getText())
+        .filter(t => t.kind === 'todo' || t.kind === 'done')
+        .map(t => ({
+            line: t.line,
+            startChar: t.start,
+            length: t.length,
+            tokenType: tokenTypeIndex(t.kind === 'done' ? 'orgDone' : 'orgTodo'),
+        }));
 }
 
 function update(editor: vscode.TextEditor): void {
-    if (!decorations || !isOrg(editor)) return;
+    if (!decorations || !isColoured(editor.document)) return;
     const ranges = new Map<number, vscode.Range[]>([...decorations.keys()].map(k => [k, []]));
-    for (const t of provider.collectTokens(editor.document)) {
+    for (const t of keywordTokens(editor.document)) {
         ranges.get(t.tokenType)?.push(new vscode.Range(t.line, t.startChar, t.line, t.startChar + t.length));
     }
     for (const [type, decoration] of decorations) editor.setDecorations(decoration, ranges.get(type)!);
@@ -91,7 +111,7 @@ export function registerKeywordColors(context: vscode.ExtensionContext): void {
     context.subscriptions.push(
         vscode.window.onDidChangeVisibleTextEditors(updateVisible),
         vscode.workspace.onDidChangeTextDocument(e => {
-            if (decorations && e.document.languageId === 'org') schedule(e.document);
+            if (decorations && isColoured(e.document)) schedule(e.document);
         }),
         vscode.workspace.onDidChangeConfiguration(e => {
             if (!e.affectsConfiguration('scimax.highlighting.keywordColors')) return;

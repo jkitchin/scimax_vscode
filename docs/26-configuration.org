@@ -1746,7 +1746,8 @@ See [[file:04-tables.org::*Table Appearance][Tables: Table Appearance]].
 - *Type*: boolean
 - *Default*: =true=
 - *Description*: Colour these with scimax's own colours, on any colour
-  theme. Turn it off to use the theme's colours for them too.
+  theme. Turn it off to use the theme's colours for them too. In Markdown and
+  Quarto files only the TODO and done keywords in headings are coloured.
 
 | Theme colour                | Colours                                           | Default   |
 |-----------------------------+---------------------------------------------------+-----------|
@@ -1785,7 +1786,7 @@ and *Modus Operandi* (light) and *Modus Vivendi* (dark), after Protesilaos
 Stavrou's [[https://protesilaos.com/emacs/modus-themes][Modus themes]]. Choose
 one with /Preferences: Color Theme/.
 
-** ⚠️ Block Backgrounds
+** Block Backgrounds
 
 Every block in an org file has a shaded background, and its =#+begin_= and
 =#+end_= lines are a little darker than its body. Each kind of block has its
@@ -1813,7 +1814,7 @@ still typing does not shade the rest of the file.
 }
 #+end_src
 
-** ⚠️ Inline HTML
+** Inline HTML
 
 HTML tags written in org text, as in Marp slides, are highlighted:
 
@@ -1834,7 +1835,7 @@ Only real HTML element names count as tags (=div=, =span=, =p=, =br=, =img=,
 links (=<https://...>=) and targets (=<<name>>=) are not mistaken for HTML. A
 tag must fit on one line.
 
-** ⚠️ Related Topics
+** Related Topics
 
 - [[file:07-source-blocks.org][Source Code Blocks]]
 - [[file:04-tables.org::*Table Appearance][Tables: Table Appearance]]
