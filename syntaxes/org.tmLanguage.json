@@ -669,7 +669,7 @@
     },
     "example-blocks": {
       "name": "meta.block.example.org",
-      "begin": "(?i)^(\\s*)(#\\+BEGIN_EXAMPLE)(.*)$",
+      "begin": "(?i)^(\\s*)(#\\+BEGIN_EXAMPLE)(?=\\s|$)(.*)$",
       "end": "(?i)^(\\1)(#\\+END_EXAMPLE)\\s*$",
       "beginCaptures": {
         "2": { "name": "keyword.control.block.begin.org" },
@@ -682,7 +682,7 @@
     },
     "quote-blocks": {
       "name": "meta.block.quote.org",
-      "begin": "(?i)^(\\s*)(#\\+BEGIN_QUOTE)(.*)$",
+      "begin": "(?i)^(\\s*)(#\\+BEGIN_QUOTE)(?=\\s|$)(.*)$",
       "end": "(?i)^(\\1)(#\\+END_QUOTE)\\s*$",
       "beginCaptures": {
         "2": { "name": "keyword.control.block.begin.org" },
@@ -696,7 +696,7 @@
     },
     "center-blocks": {
       "name": "meta.block.center.org",
-      "begin": "(?i)^(\\s*)(#\\+BEGIN_CENTER)(.*)$",
+      "begin": "(?i)^(\\s*)(#\\+BEGIN_CENTER)(?=\\s|$)(.*)$",
       "end": "(?i)^(\\1)(#\\+END_CENTER)\\s*$",
       "beginCaptures": {
         "2": { "name": "keyword.control.block.begin.org" },
@@ -709,7 +709,7 @@
     },
     "verse-blocks": {
       "name": "meta.block.verse.org",
-      "begin": "(?i)^(\\s*)(#\\+BEGIN_VERSE)(.*)$",
+      "begin": "(?i)^(\\s*)(#\\+BEGIN_VERSE)(?=\\s|$)(.*)$",
       "end": "(?i)^(\\1)(#\\+END_VERSE)\\s*$",
       "beginCaptures": {
         "2": { "name": "keyword.control.block.begin.org" },
@@ -737,7 +737,7 @@
     },
     "comment-blocks": {
       "name": "comment.block.org",
-      "begin": "(?i)^(\\s*)(#\\+BEGIN_COMMENT)(.*)$",
+      "begin": "(?i)^(\\s*)(#\\+BEGIN_COMMENT)(?=\\s|$)(.*)$",
       "end": "(?i)^(\\1)(#\\+END_COMMENT)\\s*$",
       "beginCaptures": {
         "2": { "name": "keyword.control.block.begin.org" },
@@ -751,7 +751,7 @@
       "patterns": [
         {
           "name": "meta.block.admonition.warning.org",
-          "begin": "(?i)^(\\s*)(#\\+BEGIN_WARNING)(.*)$",
+          "begin": "(?i)^(\\s*)(#\\+BEGIN_WARNING)(?=\\s|$)(.*)$",
           "end": "(?i)^(\\1)(#\\+END_WARNING)\\s*$",
           "beginCaptures": {
             "2": { "name": "keyword.control.block.begin.warning.org" },
@@ -764,7 +764,7 @@
         },
         {
           "name": "meta.block.admonition.note.org",
-          "begin": "(?i)^(\\s*)(#\\+BEGIN_NOTE)(.*)$",
+          "begin": "(?i)^(\\s*)(#\\+BEGIN_NOTE)(?=\\s|$)(.*)$",
           "end": "(?i)^(\\1)(#\\+END_NOTE)\\s*$",
           "beginCaptures": {
             "2": { "name": "keyword.control.block.begin.note.org" },
@@ -777,7 +777,7 @@
         },
         {
           "name": "meta.block.admonition.tip.org",
-          "begin": "(?i)^(\\s*)(#\\+BEGIN_TIP)(.*)$",
+          "begin": "(?i)^(\\s*)(#\\+BEGIN_TIP)(?=\\s|$)(.*)$",
           "end": "(?i)^(\\1)(#\\+END_TIP)\\s*$",
           "beginCaptures": {
             "2": { "name": "keyword.control.block.begin.tip.org" },
@@ -790,7 +790,7 @@
         },
         {
           "name": "meta.block.admonition.important.org",
-          "begin": "(?i)^(\\s*)(#\\+BEGIN_IMPORTANT)(.*)$",
+          "begin": "(?i)^(\\s*)(#\\+BEGIN_IMPORTANT)(?=\\s|$)(.*)$",
           "end": "(?i)^(\\1)(#\\+END_IMPORTANT)\\s*$",
           "beginCaptures": {
             "2": { "name": "keyword.control.block.begin.important.org" },
@@ -803,7 +803,7 @@
         },
         {
           "name": "meta.block.admonition.caution.org",
-          "begin": "(?i)^(\\s*)(#\\+BEGIN_CAUTION)(.*)$",
+          "begin": "(?i)^(\\s*)(#\\+BEGIN_CAUTION)(?=\\s|$)(.*)$",
           "end": "(?i)^(\\1)(#\\+END_CAUTION)\\s*$",
           "beginCaptures": {
             "2": { "name": "keyword.control.block.begin.caution.org" },
@@ -816,7 +816,7 @@
         },
         {
           "name": "meta.block.sidebar.org",
-          "begin": "(?i)^(\\s*)(#\\+BEGIN_SIDEBAR)(.*)$",
+          "begin": "(?i)^(\\s*)(#\\+BEGIN_SIDEBAR)(?=\\s|$)(.*)$",
           "end": "(?i)^(\\1)(#\\+END_SIDEBAR)\\s*$",
           "beginCaptures": {
             "2": { "name": "keyword.control.block.begin.sidebar.org" },
@@ -829,7 +829,7 @@
         },
         {
           "name": "meta.block.details.org",
-          "begin": "(?i)^(\\s*)(#\\+BEGIN_DETAILS)(.*)$",
+          "begin": "(?i)^(\\s*)(#\\+BEGIN_DETAILS)(?=\\s|$)(.*)$",
           "end": "(?i)^(\\1)(#\\+END_DETAILS)\\s*$",
           "beginCaptures": {
             "2": { "name": "keyword.control.block.begin.details.org" },
@@ -844,11 +844,10 @@
     },
     "generic-blocks": {
       "name": "meta.block.generic.org",
-      "begin": "(?i)^(\\s*)(#\\+BEGIN_(\\w+))(.*)$",
+      "begin": "(?i)^(\\s*)(#\\+BEGIN_(\\S+))(.*)$",
       "end": "(?i)^(\\1)(#\\+END_\\3)\\s*$",
       "beginCaptures": {
         "2": { "name": "keyword.control.block.begin.org" },
-        "3": { "name": "entity.name.type.block.org" },
         "4": { "name": "meta.block.header.org" }
       },
       "endCaptures": {
@@ -1092,6 +1091,7 @@
     },
     "inline-elements": {
       "patterns": [
+        { "include": "#html-tags" },
         { "include": "#timestamps" },
         { "include": "#citations" },
         { "include": "#links" },
@@ -1108,6 +1108,95 @@
         { "include": "#line-break" },
         { "include": "#target" },
         { "include": "#radio-target" }
+      ]
+    },
+    "html-tags": {
+      "patterns": [
+        {
+          "comment": "An HTML element whose opening tag, text and closing tag are all on one line. The text is scoped so themes can dim it; org markup inside it is still highlighted.",
+          "name": "meta.tag.inline.html.org",
+          "match": "(?i)(?<!<)(<)(a|abbr|aside|audio|b|blockquote|br|button|caption|center|cite|code|col|colgroup|dd|del|details|dfn|div|dl|dt|em|embed|figcaption|figure|font|footer|h[1-6]|header|hr|i|iframe|img|input|ins|kbd|label|li|link|main|mark|meta|nav|object|ol|p|picture|pre|q|s|samp|script|section|small|source|span|strike|strong|style|sub|summary|sup|svg|table|tbody|td|tfoot|th|thead|tr|tt|u|ul|var|video|wbr)\\b((?:\\s+[A-Za-z_:][\\w:.-]*(?:\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s\"'<>=`]+))?)*)\\s*(>)(.*?)(</)(\\2)\\s*(>)(?!>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.html"
+            },
+            "2": {
+              "name": "entity.name.tag.html"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "match": "([A-Za-z_:][\\w:.-]*)(?:\\s*(=)\\s*(\"[^\"]*\"|'[^']*'|[^\\s\"'<>=`]+))?",
+                  "captures": {
+                    "1": {
+                      "name": "entity.other.attribute-name.html"
+                    },
+                    "2": {
+                      "name": "punctuation.separator.key-value.html"
+                    },
+                    "3": {
+                      "name": "string.quoted.html"
+                    }
+                  }
+                }
+              ]
+            },
+            "4": {
+              "name": "punctuation.definition.tag.end.html"
+            },
+            "5": {
+              "name": "meta.html.content.org",
+              "patterns": [
+                {
+                  "include": "#inline-elements"
+                }
+              ]
+            },
+            "6": {
+              "name": "punctuation.definition.tag.begin.html"
+            },
+            "7": {
+              "name": "entity.name.tag.html"
+            },
+            "8": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          }
+        },
+        {
+          "comment": "One inline HTML tag on one line (e.g. <div class=\"small\">, </div>, <br/>). Only real element names, so timestamps, angle links, targets and comparisons are not matched.",
+          "name": "meta.tag.inline.html.org",
+          "match": "(?i)(?<!<)(</?)(a|abbr|aside|audio|b|blockquote|br|button|caption|center|cite|code|col|colgroup|dd|del|details|dfn|div|dl|dt|em|embed|figcaption|figure|font|footer|h[1-6]|header|hr|i|iframe|img|input|ins|kbd|label|li|link|main|mark|meta|nav|object|ol|p|picture|pre|q|s|samp|script|section|small|source|span|strike|strong|style|sub|summary|sup|svg|table|tbody|td|tfoot|th|thead|tr|tt|u|ul|var|video|wbr)\\b((?:\\s+[A-Za-z_:][\\w:.-]*(?:\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s\"'<>=`]+))?)*)\\s*(/?>)(?!>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.html"
+            },
+            "2": {
+              "name": "entity.name.tag.html"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "match": "([A-Za-z_:][\\w:.-]*)(?:\\s*(=)\\s*(\"[^\"]*\"|'[^']*'|[^\\s\"'<>=`]+))?",
+                  "captures": {
+                    "1": {
+                      "name": "entity.other.attribute-name.html"
+                    },
+                    "2": {
+                      "name": "punctuation.separator.key-value.html"
+                    },
+                    "3": {
+                      "name": "string.quoted.html"
+                    }
+                  }
+                }
+              ]
+            },
+            "4": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          }
+        }
       ]
     },
     "timestamps": {

@@ -11,6 +11,11 @@ let srcBlockDecoration: vscode.TextEditorDecorationType;
 let srcBlockHeaderDecoration: vscode.TextEditorDecorationType;
 let exampleBlockDecoration: vscode.TextEditorDecorationType;
 let quoteBlockDecoration: vscode.TextEditorDecorationType;
+let otherBlockDecoration: vscode.TextEditorDecorationType;
+// Begin/end lines of example, quote and other blocks (darker than the body)
+let exampleBlockHeaderDecoration: vscode.TextEditorDecorationType;
+let quoteBlockHeaderDecoration: vscode.TextEditorDecorationType;
+let otherBlockHeaderDecoration: vscode.TextEditorDecorationType;
 let resultsDecoration: vscode.TextEditorDecorationType;
 let tableDecoration: vscode.TextEditorDecorationType;
 let tableStripeDecoration: vscode.TextEditorDecorationType;
@@ -21,6 +26,31 @@ const tableLinesByDocument = new WeakMap<vscode.TextDocument, Set<number>>();
 
 /** A table rule line: |---+---| */
 const TABLE_RULE = /^\s*\|-/;
+
+/**
+ * The name of the block a #+begin_NAME line opens (lower-cased), or null.
+ * The whole name is taken, so #+begin_notes is "notes", not "note".
+ * Dynamic blocks (#+BEGIN: name) are not matched.
+ */
+export function blockBeginName(line: string): string | null {
+    const m = line.match(/^\s*#\+begin_(\S+)/i);
+    return m ? m[1].toLowerCase() : null;
+}
+
+/**
+ * The line of the #+end_NAME that closes the block opened at `start`,
+ * or -1 if it is never closed.
+ */
+export function findBlockEnd(lines: readonly string[], start: number, name: string): number {
+    const lower = name.toLowerCase();
+    for (let j = start + 1; j < lines.length; j++) {
+        const m = lines[j].match(/^\s*#\+end_(\S+)\s*$/i);
+        if (m && m[1].toLowerCase() === lower) {
+            return j;
+        }
+    }
+    return -1;
+}
 
 /**
  * Which rows of one table get the stripe: every other data row, counting
@@ -80,6 +110,10 @@ function createDecorationTypes(): void {
     srcBlockHeaderDecoration?.dispose();
     exampleBlockDecoration?.dispose();
     quoteBlockDecoration?.dispose();
+    otherBlockDecoration?.dispose();
+    exampleBlockHeaderDecoration?.dispose();
+    quoteBlockHeaderDecoration?.dispose();
+    otherBlockHeaderDecoration?.dispose();
     resultsDecoration?.dispose();
     tableDecoration?.dispose();
     tableStripeDecoration?.dispose();
@@ -140,6 +174,27 @@ function createDecorationTypes(): void {
     // Quote block - uses theme color 'scimax.quoteBlockBackground'
     quoteBlockDecoration = vscode.window.createTextEditorDecorationType({
         backgroundColor: new vscode.ThemeColor('scimax.quoteBlockBackground'),
+        isWholeLine: true,
+    });
+
+    // Any other #+begin_NAME block (center, verse, notes, note, tip, ...)
+    // - uses theme color 'scimax.blockBackground'
+    otherBlockDecoration = vscode.window.createTextEditorDecorationType({
+        backgroundColor: new vscode.ThemeColor('scimax.blockBackground'),
+        isWholeLine: true,
+    });
+
+    // Begin/end lines, like the source block header/footer
+    exampleBlockHeaderDecoration = vscode.window.createTextEditorDecorationType({
+        backgroundColor: new vscode.ThemeColor('scimax.exampleBlockHeaderBackground'),
+        isWholeLine: true,
+    });
+    quoteBlockHeaderDecoration = vscode.window.createTextEditorDecorationType({
+        backgroundColor: new vscode.ThemeColor('scimax.quoteBlockHeaderBackground'),
+        isWholeLine: true,
+    });
+    otherBlockHeaderDecoration = vscode.window.createTextEditorDecorationType({
+        backgroundColor: new vscode.ThemeColor('scimax.blockHeaderBackground'),
         isWholeLine: true,
     });
 
@@ -241,6 +296,10 @@ function updateDecorations(editor: vscode.TextEditor): void {
 
     const exampleBlocks: vscode.DecorationOptions[] = [];
     const quoteBlocks: vscode.DecorationOptions[] = [];
+    const otherBlocks: vscode.DecorationOptions[] = [];
+    const exampleBlockHeaders: vscode.DecorationOptions[] = [];
+    const quoteBlockHeaders: vscode.DecorationOptions[] = [];
+    const otherBlockHeaders: vscode.DecorationOptions[] = [];
     const resultsBlocks: vscode.DecorationOptions[] = [];
     const tableRows: vscode.DecorationOptions[] = [];
     const tableStripes: vscode.DecorationOptions[] = [];
@@ -336,13 +395,13 @@ function updateDecorations(editor: vscode.TextEditor): void {
         }
 
         // Example blocks
-        if (lineLower.match(/^#\+begin_example/i)) {
-            exampleBlocks.push({
+        if (lineLower.match(/^#\+begin_example(?=\s|$)/i)) {
+            exampleBlockHeaders.push({
                 range: new vscode.Range(i, 0, i, line.length),
             });
             i++;
 
-            while (i < lines.length && !lines[i].toLowerCase().match(/^#\+end_example/i)) {
+            while (i < lines.length && !lines[i].toLowerCase().match(/^#\+end_example\s*$/i)) {
                 exampleBlocks.push({
                     range: new vscode.Range(i, 0, i, lines[i].length),
                 });
@@ -350,7 +409,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
             }
 
             if (i < lines.length) {
-                exampleBlocks.push({
+                exampleBlockHeaders.push({
                     range: new vscode.Range(i, 0, i, lines[i].length),
                 });
             }
@@ -359,13 +418,13 @@ function updateDecorations(editor: vscode.TextEditor): void {
         }
 
         // Quote blocks
-        if (lineLower.match(/^#\+begin_quote/i)) {
-            quoteBlocks.push({
+        if (lineLower.match(/^#\+begin_quote(?=\s|$)/i)) {
+            quoteBlockHeaders.push({
                 range: new vscode.Range(i, 0, i, line.length),
             });
             i++;
 
-            while (i < lines.length && !lines[i].toLowerCase().match(/^#\+end_quote/i)) {
+            while (i < lines.length && !lines[i].toLowerCase().match(/^#\+end_quote\s*$/i)) {
                 quoteBlocks.push({
                     range: new vscode.Range(i, 0, i, lines[i].length),
                 });
@@ -373,7 +432,7 @@ function updateDecorations(editor: vscode.TextEditor): void {
             }
 
             if (i < lines.length) {
-                quoteBlocks.push({
+                quoteBlockHeaders.push({
                     range: new vscode.Range(i, 0, i, lines[i].length),
                 });
             }
@@ -434,6 +493,23 @@ function updateDecorations(editor: vscode.TextEditor): void {
             continue;
         }
 
+        // Any other block: #+begin_center, #+begin_verse, #+begin_notes, ...
+        // Shaded only when closed, so an unfinished block does not shade
+        // the rest of the file while it is being typed.
+        const otherName = blockBeginName(line);
+        if (otherName && otherName !== 'src') {
+            const end = findBlockEnd(lines, i, otherName);
+            if (end >= 0) {
+                otherBlockHeaders.push({ range: new vscode.Range(i, 0, i, lines[i].length) });
+                for (let k = i + 1; k < end; k++) {
+                    otherBlocks.push({ range: new vscode.Range(k, 0, k, lines[k].length) });
+                }
+                otherBlockHeaders.push({ range: new vscode.Range(end, 0, end, lines[end].length) });
+                i = end + 1;
+                continue;
+            }
+        }
+
         // Tables (not inside results blocks)
         if (line.match(/^\s*\|/)) {
             i = scanTable(i, row => tableRows.push({
@@ -467,6 +543,10 @@ function updateDecorations(editor: vscode.TextEditor): void {
     // Apply other block decorations
     editor.setDecorations(exampleBlockDecoration, exampleBlocks);
     editor.setDecorations(quoteBlockDecoration, quoteBlocks);
+    editor.setDecorations(otherBlockDecoration, otherBlocks);
+    editor.setDecorations(exampleBlockHeaderDecoration, exampleBlockHeaders);
+    editor.setDecorations(quoteBlockHeaderDecoration, quoteBlockHeaders);
+    editor.setDecorations(otherBlockHeaderDecoration, otherBlockHeaders);
     editor.setDecorations(resultsDecoration, resultsBlocks);
     editor.setDecorations(tableDecoration, tableRows);
     editor.setDecorations(tableStripeDecoration, tableStripes);
@@ -548,6 +628,10 @@ export function registerBlockDecorations(context: vscode.ExtensionContext): void
             srcBlockHeaderDecoration?.dispose();
             exampleBlockDecoration?.dispose();
             quoteBlockDecoration?.dispose();
+            otherBlockDecoration?.dispose();
+            exampleBlockHeaderDecoration?.dispose();
+            quoteBlockHeaderDecoration?.dispose();
+            otherBlockHeaderDecoration?.dispose();
             resultsDecoration?.dispose();
             tableDecoration?.dispose();
             tableStripeDecoration?.dispose();
