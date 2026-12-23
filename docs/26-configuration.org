@@ -1785,6 +1785,61 @@ and *Modus Operandi* (light) and *Modus Vivendi* (dark), after Protesilaos
 Stavrou's [[https://protesilaos.com/emacs/modus-themes][Modus themes]]. Choose
 one with /Preferences: Color Theme/.
 
+** ⚠️ Block Backgrounds
+
+Every block in an org file has a shaded background, and its =#+begin_= and
+=#+end_= lines are a little darker than its body. Each kind of block has its
+own pair of theme colours:
+
+- Source blocks :: =scimax.srcBlockBackground=, =scimax.srcBlockHeaderBackground=
+  (and per-language colours such as =scimax.srcBlock.pythonBackground=)
+- Example blocks :: =scimax.exampleBlockBackground=,
+  =scimax.exampleBlockHeaderBackground=
+- Quote blocks :: =scimax.quoteBlockBackground=, =scimax.quoteBlockHeaderBackground=
+- Every other block :: =scimax.blockBackground=, =scimax.blockHeaderBackground=.
+  This covers =#+begin_center=, =#+begin_verse=, admonitions such as
+  =#+begin_note= and =#+begin_tip=, and any =#+begin_NAME= of your own, such as
+  =#+begin_notes=.
+
+A block is shaded only once its =#+end_NAME= line is there, so a block you are
+still typing does not shade the rest of the file.
+
+#+begin_src json
+{
+  "workbench.colorCustomizations": {
+    "scimax.blockBackground": "#F0EAF8B0",
+    "scimax.blockHeaderBackground": "#DED4ECB0"
+  }
+}
+#+end_src
+
+** ⚠️ Inline HTML
+
+HTML tags written in org text, as in Marp slides, are highlighted:
+
+#+begin_example
+<div class="small">Pickup i, drop-off n+i. Cordeau (2006).</div>
+#+end_example
+
+- Tags :: the tag name, attributes and values take the theme's HTML colours.
+  In the bundled themes, =<=, =>=, =</= and === are grey.
+- Text between tags :: when the opening tag, the text and the matching closing
+  tag are on one line, the bundled themes show the text in a lighter grey, so
+  a caption sits back from the slide. Org markup in it (bold, links,
+  citations) keeps its own colours. Other themes can colour it through the
+  TextMate scope =meta.html.content.org=.
+
+Only real HTML element names count as tags (=div=, =span=, =p=, =br=, =img=,
+=small=, =sub=, =sup=, =table=, ...), so timestamps (=<2026-01-14 Wed>=), angle
+links (=<https://...>=) and targets (=<<name>>=) are not mistaken for HTML. A
+tag must fit on one line.
+
+** ⚠️ Related Topics
+
+- [[file:07-source-blocks.org][Source Code Blocks]]
+- [[file:04-tables.org::*Table Appearance][Tables: Table Appearance]]
+- [[file:44-marp.org][Marp Slides]]
+
 * Jump Navigation Settings
 
 Configure the avy-style jump commands (=scimax.jump.*=). See

@@ -132,6 +132,10 @@
     "scimax.tableBackground": "#1E1E1E",
     "scimax.exampleBlockBackground": "#1E1E1E",
     "scimax.quoteBlockBackground": "#1E1E1E",
+    "scimax.blockBackground": "#1E1E1E",
+    "scimax.exampleBlockHeaderBackground": "#2D2D2D",
+    "scimax.quoteBlockHeaderBackground": "#2D2D2D",
+    "scimax.blockHeaderBackground": "#2D2D2D",
     "scimax.resultsBackground": "#1E1E1E",
 
     "scimax.srcBlock.pythonBackground": "#1E1E1E",
@@ -178,6 +182,23 @@
     "scimax.srcBlock.javaHeaderBackground": "#2D2D2D"
   },
   "tokenColors": [
+    {
+      "name": "Org inline HTML element text, dimmed",
+      "scope": ["meta.html.content.org"],
+      "settings": {
+        "foreground": "#989898"
+      }
+    },
+    {
+      "name": "Org inline HTML tag punctuation (< > </ /> =), dimmed",
+      "scope": [
+        "meta.tag.inline.html.org punctuation.definition.tag",
+        "meta.tag.inline.html.org punctuation.separator.key-value"
+      ],
+      "settings": {
+        "foreground": "#8A8A8A"
+      }
+    },
     {
       "name": "Comment",
       "scope": ["comment", "punctuation.definition.comment"],

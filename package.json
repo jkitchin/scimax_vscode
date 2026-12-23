@@ -390,12 +390,48 @@
         }
       },
       {
+        "id": "scimax.exampleBlockHeaderBackground",
+        "description": "Background color for example block begin/end lines (#+BEGIN_EXAMPLE, #+END_EXAMPLE)",
+        "defaults": {
+          "dark": "#1e2a3e60",
+          "light": "#ADD8E650",
+          "highContrast": "#0000FF30"
+        }
+      },
+      {
         "id": "scimax.quoteBlockBackground",
         "description": "Background color for quote blocks",
         "defaults": {
           "dark": "#3e3a1e40",
           "light": "#FFFFE030",
           "highContrast": "#FFFF0020"
+        }
+      },
+      {
+        "id": "scimax.quoteBlockHeaderBackground",
+        "description": "Background color for quote block begin/end lines (#+BEGIN_QUOTE, #+END_QUOTE)",
+        "defaults": {
+          "dark": "#3e3a1e60",
+          "light": "#FFFFE050",
+          "highContrast": "#FFFF0030"
+        }
+      },
+      {
+        "id": "scimax.blockBackground",
+        "description": "Background color for other blocks (center, verse, notes, note/tip/warning, and any #+begin_NAME block)",
+        "defaults": {
+          "dark": "#2e2a3e40",
+          "light": "#E6E0F530",
+          "highContrast": "#80008020"
+        }
+      },
+      {
+        "id": "scimax.blockHeaderBackground",
+        "description": "Background color for the begin/end lines of other blocks (#+begin_center, #+end_center, ...)",
+        "defaults": {
+          "dark": "#2e2a3e60",
+          "light": "#E6E0F550",
+          "highContrast": "#80008030"
         }
       },
       {

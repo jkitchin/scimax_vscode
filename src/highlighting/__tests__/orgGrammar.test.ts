@@ -86,6 +86,118 @@ describe('org TextMate grammar', () => {
         });
     });
 
+    describe('a block whose name extends a known one is not mistaken for it', () => {
+        // #+begin_notes used to match the NOTE admonition rule, whose end
+        // (#+END_NOTE) never matches #+end_notes, so the block swallowed the
+        // rest of the file and nothing after it was highlighted.
+        const outsideBlock = (tokens: Awaited<ReturnType<typeof tokenizeOrg>>, line: number) =>
+            tokens.filter(t => t.line === line).every(t => !t.scopes.some(s => /^meta\.block/.test(s)));
+
+        for (const name of ['notes', 'quotes', 'centered', 'examples', 'verses', 'comments',
+            'warnings', 'tips', 'importants', 'cautions', 'sidebars', 'detailsx']) {
+            it(`#+begin_${name} ends at #+end_${name}`, async () => {
+                const tokens = await tokenizeOrg(
+                    `#+begin_${name}\nbody\n#+end_${name}\n#+TITLE: after`
+                );
+                expect(hasScopeFor(tokens, `#+end_${name}`, /keyword\.control\.block\.end/)).toBe(true);
+                expect(outsideBlock(tokens, 3)).toBe(true);
+                expect(hasScopeFor(tokens, '#+TITLE:', /keyword\.other\.title\.org/)).toBe(true);
+            });
+        }
+
+        it('colours a generic block\'s begin line as one delimiter, like its end line', async () => {
+            const tokens = await tokenizeOrg('#+begin_notes\nbody\n#+end_notes');
+            const begin = tokens.filter(t => t.line === 0 && t.text);
+            expect(begin.map(t => t.text)).toEqual(['#+begin_notes']);
+            expect(begin[0].scopes).toContain('keyword.control.block.begin.org');
+            expect(begin[0].scopes.some(s => s.startsWith('entity.name'))).toBe(false);
+        });
+
+        it('closes a block with a hyphenated name', async () => {
+            const tokens = await tokenizeOrg('#+begin_my-block\nbody\n#+end_my-block\nafter');
+            expect(hasScopeFor(tokens, '#+end_my-block', /keyword\.control\.block\.end/)).toBe(true);
+            expect(outsideBlock(tokens, 3)).toBe(true);
+        });
+
+        it('still recognizes the admonition and center blocks themselves', async () => {
+            const tokens = await tokenizeOrg(
+                '#+begin_note\nn\n#+end_note\n#+begin_center\ncentered text\n#+end_center\n#+BEGIN_QUOTE  \nquoted text\n#+END_QUOTE'
+            );
+            expect(hasScopeFor(tokens, '#+begin_note', /keyword\.control\.block\.begin\.note\.org/)).toBe(true);
+            expect(hasScopeFor(tokens, 'centered text', /meta\.block\.center\.org/)).toBe(true);
+            expect(hasScopeFor(tokens, 'quoted text', /markup\.quote\.org/)).toBe(true);
+        });
+    });
+
+    describe('inline HTML tags', () => {
+        it('colours the tag, attributes and value, and leaves the content as org', async () => {
+            const tokens = await tokenizeOrg(
+                '<div class="small">k: call, P_k paths, *bold* text.</div>'
+            );
+            expect(hasScopeFor(tokens, 'div', /entity\.name\.tag\.html/)).toBe(true);
+            expect(hasScopeFor(tokens, 'class', /entity\.other\.attribute-name\.html/)).toBe(true);
+            expect(hasScopeFor(tokens, '"small"', /string\.quoted\.html/)).toBe(true);
+            expect(hasScopeFor(tokens, 'bold', /markup\.bold/)).toBe(true);
+            expect(hasScopeFor(tokens, 'k: call', /\.html$/)).toBe(false);
+            expect(tokens.filter(t => /entity\.name\.tag\.html/.test(t.scopes.join(' '))).map(t => t.text))
+                .toEqual(['div', 'div']);
+        });
+
+        it('handles self-closing, unquoted and valueless attributes', async () => {
+            const tokens = await tokenizeOrg('a<br/>b <img src=fig.png width=300 hidden> <BR>');
+            expect(tokens.filter(t => t.scopes.includes('entity.name.tag.html')).map(t => t.text))
+                .toEqual(['br', 'img', 'BR']);
+            expect(hasScopeFor(tokens, 'hidden', /entity\.other\.attribute-name\.html/)).toBe(true);
+        });
+
+        it('does not mistake other org uses of < for tags', async () => {
+            const tokens = await tokenizeOrg(
+                '<2026-12-23 Wed> <https://example.com> <<a>> <<<b>>> x < 5 and y > 3, a<b, <divider> a<b>>c'
+            );
+            expect(tokens.some(t => t.scopes.some(s => /\.html$/.test(s)))).toBe(false);
+            expect(hasScopeFor(tokens, '2026-12-23', /timestamp/)).toBe(true);
+        });
+
+        it('scopes the text of a one-line element so themes can dim it', async () => {
+            const tokens = await tokenizeOrg(
+                '<div class="small">Pickup i, drop-off n+i, B service start, Q load. Cordeau (2006).</div>'
+            );
+            expect(hasScopeFor(tokens, 'Pickup i', /meta\.html\.content\.org/)).toBe(true);
+            expect(hasScopeFor(tokens, 'Cordeau (2006).', /meta\.html\.content\.org/)).toBe(true);
+            expect(hasScopeFor(tokens, 'small', /meta\.html\.content\.org/)).toBe(false);
+            expect(tokens.filter(t => t.scopes.includes('entity.name.tag.html')).map(t => t.text))
+                .toEqual(['div', 'div']);
+        });
+
+        it('keeps org markup inside the element, and matches the closing tag in any case', async () => {
+            const tokens = await tokenizeOrg('<SPAN>a *bold* word</span> after');
+            expect(hasScopeFor(tokens, 'bold', /markup\.bold/)).toBe(true);
+            expect(hasScopeFor(tokens, 'bold', /meta\.html\.content\.org/)).toBe(true);
+            expect(hasScopeFor(tokens, 'after', /meta\.html\.content\.org/)).toBe(false);
+        });
+
+        it('does not dim text when the closing tag is missing, different, or on another line', async () => {
+            const tokens = await tokenizeOrg(
+                '<div class="small">no close here\n<div>mismatched</span>\n<div>wraps\nonto here</div>'
+            );
+            expect(tokens.some(t => t.scopes.includes('meta.html.content.org'))).toBe(false);
+            // The tags themselves are still coloured.
+            expect(tokens.filter(t => t.scopes.includes('entity.name.tag.html')).length).toBe(5);
+        });
+
+        it('stays on one line', async () => {
+            const tokens = await tokenizeOrg('<div class="a\nb">\nafter');
+            expect(tokens.some(t => t.scopes.includes('entity.name.tag.html'))).toBe(false);
+        });
+
+        it('is fast on a long malformed tag', async () => {
+            const line = '<div' + ' a=b'.repeat(2000) + ' "unclosed';
+            const start = Date.now();
+            await tokenizeOrg(line);
+            expect(Date.now() - start).toBeLessThan(500);
+        });
+    });
+
     describe('latex environments and fragments end even if the TeX inside is unfinished', () => {
         // The stub text.tex.latex opens math at "$" and only closes at the next
         // "$", so a stray "$" inside swallows the org closer unless the grammar
