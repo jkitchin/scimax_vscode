@@ -2458,6 +2458,10 @@
         "title": "Scimax: Fuzzy Search (Outline)"
       },
       {
+        "command": "scimax.fuzzySearchActions",
+        "title": "Scimax: Fuzzy Search Actions (find & replace, ...)"
+      },
+      {
         "command": "scimax.fuzzySearchRecentFiles",
         "title": "Scimax: Recent Files"
       },
@@ -5768,6 +5772,12 @@
         "key": "ctrl+s",
         "mac": "ctrl+s",
         "when": "editorTextFocus && !terminalFocus"
+      },
+      {
+        "command": "scimax.fuzzySearchActions",
+        "key": "alt+o",
+        "mac": "alt+o",
+        "when": "inQuickOpen && scimax.lineSearchActive"
       },
       {
         "command": "scimax.fuzzySearchOpenFiles",
