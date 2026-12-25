@@ -234,6 +234,29 @@ Example workflow:
 4. Press Enter to jump to selected line
 5. Press Escape to cancel and return to original position
 
+*** ⚠️ Search Actions (M-o)
+
+While the C-s picker is open, press M-o (=scimax.fuzzySearchActions=) for a
+menu of actions on what you typed. Escape in that menu returns you to the
+search with your query intact.
+
+- Find and replace :: opens VS Code's find/replace widget seeded with the
+  query (literal, case-insensitive), at the match nearest the current line,
+  so you can step through and replace one at a time
+- Replace all in file... :: prompts for replacement text and replaces every
+  occurrence of the query in one edit (one undo); empty text deletes them
+- Edit matches with multiple cursors :: puts a cursor on every highlighted
+  match, so typing edits them all at once; Escape returns to one cursor
+- Search in project :: runs the query in the Search view, which can also
+  replace across files
+- Copy matching lines :: copies every line the search shows to the clipboard
+- Delete matching lines :: deletes every line the search shows (like Emacs
+  =flush-lines=); undo with C-/
+
+Find and replace acts on the whole query as one phrase: "foo bar" replaces
+the text "foo bar", not every "foo" and "bar". The multiple-cursor and line
+actions use the terms separately, the same way the search matches lines.
+
 ** Search Open Files
 
 | Command                     | Key Binding | Description                    |

@@ -448,12 +448,13 @@ Inline previews of math fragments, like org's =org-latex-preview=. See [[file:11
 
 ** Fuzzy Search (Swiper-style)
 
-| Key     | Action                         |
-|---------+--------------------------------|
-| C-s     | Fuzzy search in current buffer |
-| C-c s   | Fuzzy search in current buffer |
-| C-c S-s | Fuzzy search in open files     |
-| C-c M-s | Fuzzy search outline/headings  |
+| Key     | Action                                                  |
+|---------+---------------------------------------------------------|
+| C-s     | Fuzzy search in current buffer                          |
+| M-o     | Search actions (in C-s): replace, multiple cursors, ... |
+| C-c s   | Fuzzy search in current buffer                          |
+| C-c S-s | Fuzzy search in open files                              |
+| C-c M-s | Fuzzy search outline/headings                           |
 
 ** Jump (Avy-style)
 

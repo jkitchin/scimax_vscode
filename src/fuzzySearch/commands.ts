@@ -3,6 +3,9 @@ import * as path from 'path';
 import { getDatabase } from '../database/lazyDb';
 import { isMarkdownLike } from '../shared/markdownLike';
 import { SearchHighlighter, queryTerms, matchesAllTerms } from './searchHighlight';
+import {
+    LineMatch, matchingLines, phraseMatches, replacePhrase, termMatches
+} from './searchActions';
 
 interface LineItem extends vscode.QuickPickItem {
     filePath: string;
@@ -71,11 +74,18 @@ async function goToLine(filePath: string, lineNumber: number): Promise<void> {
     );
 }
 
+/** The C-s picker that is open, so M-o (scimax.fuzzySearchActions) can reach it. */
+let activeLineSearch: { showActions: () => Promise<void> } | undefined;
+
 /**
  * Fuzzy search current file with live preview
- * Shows all matching lines as you type
+ * Shows all matching lines as you type. M-o offers actions on the query
+ * (find & replace, multiple cursors, ...); cancelling those comes back here.
  */
-async function fuzzySearch(): Promise<void> {
+async function fuzzySearch(
+    initialValue = '',
+    startPosition?: vscode.Position
+): Promise<void> {
     const editor = vscode.window.activeTextEditor;
     if (!editor) {
         vscode.window.showWarningMessage('No active editor');
@@ -86,17 +96,19 @@ async function fuzzySearch(): Promise<void> {
     const allLines = getDocumentLines(document);
 
     // Save original position to restore if cancelled
-    const originalPosition = editor.selection.active;
+    const originalPosition = startPosition ?? editor.selection.active;
+    // Set when the picker closes for M-o, so the position is not restored
+    let leavingForActions = false;
 
     const quickPick = vscode.window.createQuickPick<LineItem>();
-    quickPick.placeholder = 'Search current file (type to filter)';
+    quickPick.placeholder = 'Search current file (type to filter). RET goes to line, M-o for actions';
     quickPick.matchOnDescription = false;
     quickPick.matchOnDetail = false;
-    quickPick.items = allLines;
+    quickPick.items = filterLines(allLines, initialValue);
 
     // Live preview: navigate to selected line as user browses
     const highlighter = new SearchHighlighter(editor);
-    let shownLines: number[] = allLines.map(l => l.lineNumber);
+    let shownLines: number[] = quickPick.items.map(l => l.lineNumber);
 
     quickPick.onDidChangeActive(items => {
         highlighter.update(quickPick.value, items[0]?.lineNumber, shownLines);
@@ -128,9 +140,30 @@ async function fuzzySearch(): Promise<void> {
         quickPick.hide();
     });
 
+    const picker = {
+        showActions: async () => {
+            const query = quickPick.value;
+            const activeLine = quickPick.activeItems[0]?.lineNumber;
+            leavingForActions = true;
+            quickPick.hide();
+            const ran = await showLineSearchActions(editor, query, activeLine);
+            if (!ran) {
+                // Cancelled: back to the search where we left it
+                await vscode.window.showTextDocument(editor.document, editor.viewColumn);
+                await fuzzySearch(query, originalPosition);
+            }
+        }
+    };
+    activeLineSearch = picker;
+    void vscode.commands.executeCommand('setContext', 'scimax.lineSearchActive', true);
+
     // Restore position if cancelled
     quickPick.onDidHide(() => {
-        if (quickPick.selectedItems.length === 0) {
+        if (activeLineSearch === picker) {
+            activeLineSearch = undefined;
+            void vscode.commands.executeCommand('setContext', 'scimax.lineSearchActive', false);
+        }
+        if (quickPick.selectedItems.length === 0 && !leavingForActions) {
             // Cancelled - restore original position
             editor.selection = new vscode.Selection(originalPosition, originalPosition);
             editor.revealRange(
@@ -142,7 +175,157 @@ async function fuzzySearch(): Promise<void> {
         quickPick.dispose();
     });
 
+    quickPick.value = initialValue;
     quickPick.show();
+}
+
+interface LineSearchAction extends vscode.QuickPickItem {
+    run: () => Promise<void>;
+}
+
+/** Document text split into lines, in document order. */
+function documentLineTexts(document: vscode.TextDocument): string[] {
+    const lines: string[] = [];
+    for (let i = 0; i < document.lineCount; i++) {
+        lines.push(document.lineAt(i).text);
+    }
+    return lines;
+}
+
+function toRange(m: LineMatch): vscode.Range {
+    return new vscode.Range(m[0], m[1], m[0], m[2]);
+}
+
+/**
+ * The M-o menu of the C-s search. Returns false when the user cancels,
+ * so the caller can reopen the search.
+ */
+async function showLineSearchActions(
+    editor: vscode.TextEditor,
+    query: string,
+    activeLine: number | undefined
+): Promise<boolean> {
+    const phrase = replacePhrase(query);
+    if (phrase.length === 0) {
+        vscode.window.showInformationMessage('Type a search first, then M-o for actions');
+        return false;
+    }
+    const document = editor.document;
+    const texts = documentLineTexts(document);
+    const lines = matchingLines(texts, query);
+    const quoted = `"${phrase}"`;
+    const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+    const actions: LineSearchAction[] = [
+        {
+            label: '$(replace) Find and replace',
+            description: `step through ${quoted} in the replace widget`,
+            run: async () => {
+                await vscode.window.showTextDocument(document, editor.viewColumn);
+                // Select the match at (or after) the current line so the widget
+                // seeds from it rather than from the word at the cursor.
+                const matches = phraseMatches(texts, phrase);
+                const first = matches.find(m => activeLine === undefined || m[0] >= activeLine)
+                    ?? matches[0];
+                if (first) {
+                    const r = toRange(first);
+                    editor.selection = new vscode.Selection(r.start, r.end);
+                    editor.revealRange(r, vscode.TextEditorRevealType.InCenter);
+                }
+                await vscode.commands.executeCommand('editor.actions.findWithArgs', {
+                    searchString: phrase,
+                    isRegex: false,
+                    isCaseSensitive: false,
+                    matchWholeWord: false
+                });
+                await vscode.commands.executeCommand('editor.action.startFindReplaceAction');
+            }
+        },
+        {
+            label: '$(replace-all) Replace all in file...',
+            description: `replace every ${quoted} (case-insensitive)`,
+            run: async () => {
+                const replacement = await vscode.window.showInputBox({
+                    prompt: `Replace ${quoted} with`,
+                    placeHolder: 'replacement text (empty deletes)'
+                });
+                if (replacement === undefined) return;
+                const matches = phraseMatches(texts, phrase);
+                if (matches.length === 0) {
+                    vscode.window.showInformationMessage(`No occurrences of ${quoted}`);
+                    return;
+                }
+                await vscode.window.showTextDocument(document, editor.viewColumn);
+                const ok = await editor.edit(edit => {
+                    for (const m of matches) edit.replace(toRange(m), replacement);
+                });
+                if (ok) {
+                    vscode.window.showInformationMessage(
+                        `Replaced ${plural(matches.length, 'occurrence')} of ${quoted}`
+                    );
+                }
+            }
+        },
+        {
+            label: '$(multiple-windows) Edit matches with multiple cursors',
+            description: 'a cursor on every highlighted match',
+            run: async () => {
+                const matches = termMatches(texts, query);
+                if (matches.length === 0) return;
+                await vscode.window.showTextDocument(document, editor.viewColumn);
+                // Put the match on the current line first so it stays in view
+                const firstIdx = Math.max(0, matches.findIndex(
+                    m => activeLine !== undefined && m[0] >= activeLine));
+                const ordered = [...matches.slice(firstIdx), ...matches.slice(0, firstIdx)];
+                editor.selections = ordered.map(m => {
+                    const r = toRange(m);
+                    return new vscode.Selection(r.start, r.end);
+                });
+                editor.revealRange(toRange(ordered[0]), vscode.TextEditorRevealType.InCenter);
+                vscode.window.setStatusBarMessage(
+                    `${plural(matches.length, 'cursor')} (Escape to leave)`, 4000);
+            }
+        },
+        {
+            label: '$(search) Search in project',
+            description: `find (and replace) ${quoted} in all files`,
+            run: async () => {
+                await vscode.commands.executeCommand('workbench.action.findInFiles', {
+                    query: phrase,
+                    isRegex: false,
+                    isCaseSensitive: false,
+                    triggerSearch: true
+                });
+            }
+        },
+        {
+            label: '$(copy) Copy matching lines',
+            description: plural(lines.length, 'line'),
+            run: async () => {
+                await vscode.env.clipboard.writeText(lines.map(l => texts[l]).join('\n') + '\n');
+                vscode.window.setStatusBarMessage(`Copied ${plural(lines.length, 'line')}`, 3000);
+            }
+        },
+        {
+            label: '$(trash) Delete matching lines',
+            description: `${plural(lines.length, 'line')} (undo with C-/)`,
+            run: async () => {
+                if (lines.length === 0) return;
+                await vscode.window.showTextDocument(document, editor.viewColumn);
+                await editor.edit(edit => {
+                    for (const l of lines) edit.delete(document.lineAt(l).rangeIncludingLineBreak);
+                });
+                vscode.window.setStatusBarMessage(`Deleted ${plural(lines.length, 'line')}`, 3000);
+            }
+        }
+    ];
+
+    const choice = await vscode.window.showQuickPick(actions, {
+        placeHolder: `Action for ${quoted} (${plural(lines.length, 'matching line')})`
+    });
+    if (!choice) return false;
+    await choice.run();
+    return true;
 }
 
 /**
@@ -483,7 +666,9 @@ function formatRelativeTime(ms: number): string {
  */
 export function registerFuzzySearchCommands(context: vscode.ExtensionContext): void {
     context.subscriptions.push(
-        vscode.commands.registerCommand('scimax.fuzzySearch', fuzzySearch),
+        vscode.commands.registerCommand('scimax.fuzzySearch', () => fuzzySearch()),
+        // M-o in the C-s search: actions on the query (find & replace, ...)
+        vscode.commands.registerCommand('scimax.fuzzySearchActions', () => activeLineSearch?.showActions()),
         vscode.commands.registerCommand('scimax.fuzzySearchOpenFiles', fuzzySearchOpenFiles),
         vscode.commands.registerCommand('scimax.fuzzySearchOutline', fuzzySearchOutline),
         vscode.commands.registerCommand('scimax.fuzzySearchRecentFiles', () => fuzzySearchRecentFiles()),
